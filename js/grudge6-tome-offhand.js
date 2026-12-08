@@ -167,10 +167,23 @@ export async function createTomeOffhand(THREE, loaders, kitRoot, opts = {}) {
     findSocket(kitRoot, 'off_hand') ||
     shoulder;
 
-  // Pivot lives under shoulder for rest; we reparent on cast transitions
-  const pivot = new THREE.Group();
-  pivot.name = 'tome_offhand_pivot';
-  shoulder.add(pivot);
+  // Pivot lives under shoulder for rest; we reparent on cast transitions.
+  // Bones sit under Bip001 (Unity 2.54) x the SI-fitted root, so their world
+  // scale is ~2.7: without compensation the 0.28 m tome renders ~0.76 m and
+  // the REST/CAST offsets (metres) are 2.7x too large. Each pivot divides the
+  // parent's world scale back out so everything below it is in metres.
+  const _ws = new THREE.Vector3();
+  const makeMetrePivot = (parent, name) => {
+    const g = new THREE.Group();
+    g.name = name;
+    parent.add(g);
+    parent.updateWorldMatrix(true, false);
+    parent.getWorldScale(_ws);
+    g.scale.setScalar(_ws.x > 1e-6 ? 1 / _ws.x : 1);
+    return g;
+  };
+  const pivot = makeMetrePivot(shoulder, 'tome_offhand_pivot');
+  const castPivot = makeMetrePivot(castSocket, 'tome_cast_pivot');
   pivot.add(root);
   root.position.set(REST_LOCAL.pos.x, REST_LOCAL.pos.y, REST_LOCAL.pos.z);
   root.rotation.set(REST_LOCAL.euler.x, REST_LOCAL.euler.y, REST_LOCAL.euler.z);
@@ -224,8 +237,8 @@ export async function createTomeOffhand(THREE, loaders, kitRoot, opts = {}) {
     state.mode = 'casting';
     state.t = 0;
     // Reparent to cast socket while preserving world transform
-    if (castSocket && root.parent !== castSocket) {
-      castSocket.attach(root);
+    if (castPivot && root.parent !== castPivot) {
+      castPivot.attach(root);
       // re-apply local cast blend from current
     }
     if (castAction) {
@@ -240,8 +253,8 @@ export async function createTomeOffhand(THREE, loaders, kitRoot, opts = {}) {
   function endCast() {
     state.mode = 'rest';
     state.t = 0;
-    if (shoulder && root.parent !== shoulder) {
-      shoulder.attach(root);
+    if (pivot && root.parent !== pivot) {
+      pivot.attach(root);
     }
     if (castAction) {
       castAction.fadeOut(0.2);
@@ -270,6 +283,7 @@ export async function createTomeOffhand(THREE, loaders, kitRoot, opts = {}) {
   function dispose() {
     if (root.parent) root.parent.remove(root);
     if (pivot.parent) pivot.parent.remove(pivot);
+    if (castPivot.parent) castPivot.parent.remove(castPivot);
     root.traverse((o) => {
       if (o.geometry) o.geometry.dispose?.();
       if (o.material) {
@@ -282,6 +296,7 @@ export async function createTomeOffhand(THREE, loaders, kitRoot, opts = {}) {
   return {
     root,
     pivot,
+    castPivot,
     def,
     beginCast,
     endCast,

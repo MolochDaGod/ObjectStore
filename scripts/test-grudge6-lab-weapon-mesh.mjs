@@ -9,6 +9,11 @@
  *   2. shaft points along the same world direction as the kit weapon
  *   3. hand grips the weapon at gripAlong * length (not at the pommel)
  *   4. re-attaching the same weapon is idempotent
+ *   5. kit/lab exclusivity (shield + clone hidden for left-hand lab weapons)
+ *   6. export: lab weapons export in authored frame; skinned armor exports the rig
+ *   7. kit EquipmentManager: unmatched meshes stay visible (single-mesh *_female GLBs),
+ *      unlettered spear/pick resolve for equipWeapon(slot, '_default')
+ *   8. tome off-hand is metre-sized under the scaled shoulder/hand sockets
  *
  * Needs `three` (not a repo dependency):
  *   npm i --no-save three@0.185.0
@@ -31,6 +36,9 @@ try {
   process.exit(0);
 }
 const lw = await import(pathToFileURL(path.join(ROOT, 'js/grudge6-lab-weapons.js')).href);
+const kitMod = await import(pathToFileURL(path.join(ROOT, 'js/grudge6-kit.js')).href);
+const tomeMod = await import(pathToFileURL(path.join(ROOT, 'js/grudge6-tome-offhand.js')).href);
+const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
 
 let passed = 0;
 let failed = 0;
@@ -192,6 +200,174 @@ console.log('Tome');
   const s = shaftInfo(t);
   ok(`tome world length ≈ 0.28m (${s.len.toFixed(2)})`, Math.abs(s.len - 0.28) < 0.02);
   ok('tome not re-oriented', t.userData.labAttachSlot === 'off_hand');
+}
+
+
+/** ---------- kit-rig fixtures for 5-8 ---------- */
+function kitRigWithMeshes(names) {
+  const rig = syntheticRig();
+  const bip = rig.getObjectByName('Bip001');
+  for (const n of names) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), new THREE.MeshBasicMaterial());
+    m.name = n;
+    // weapons/shield live under the hand containers like the Toon RTS GLBs
+    const parent = /weapon_(staff|bow)/i.test(n)
+      ? rig.getObjectByName('L_hand_container')
+      : /weapon_/i.test(n)
+        ? rig.getObjectByName('R_hand_container')
+        : /shield/i.test(n)
+          ? rig.getObjectByName('L_hand_container')
+          : bip;
+    parent.add(m);
+  }
+  rig.updateMatrixWorld(true);
+  return rig;
+}
+
+console.log('Kit / lab exclusivity');
+{
+  const rig = kitRigWithMeshes(['WK_Units_Body_A', 'WK_weapon_sword_A', 'WK_weapon_staff_A', 'WK_Shield_A']);
+  const eq = new kitMod.EquipmentManager('WK_');
+  eq.catalog(rig);
+  eq.equip('shield', 'A');
+  eq.equipWeapon('staff', 'A');
+  const shield = eq.slots.shield.A;
+  lw.hideKitWeaponsForLab(eq, 'off_hand');
+  ok('lab off-hand hides the kit shield', shield.visible === false && !eq.equipped.shield);
+  ok('lab off-hand hides the kit staff/bow', eq.slots.staff.A.visible === false);
+  eq.equip('shield', 'A');
+  lw.hideKitWeaponsForLab(eq, 'staff');
+  ok('lab staff/bow hides the kit shield (same hand)', shield.visible === false);
+  eq.equip('sword', 'A');
+  lw.hideKitWeaponsForLab(eq, 'main_hand');
+  ok('lab main hand hides kit R weapons only', eq.slots.sword.A.visible === false);
+}
+
+console.log('Export');
+{
+  globalThis.FileReader ??= class {
+    readAsArrayBuffer(b) {
+      b.arrayBuffer().then((r) => ((this.result = r), this.onloadend?.()));
+    }
+    readAsDataURL(b) {
+      b.arrayBuffer().then((r) => {
+        this.result = 'data:application/octet-stream;base64,' + Buffer.from(r).toString('base64');
+        this.onloadend?.();
+      });
+    }
+  };
+  const exportJson = (node) =>
+    new Promise((res, rej) => new GLTFExporter().parse(node, res, rej, { binary: false }));
+
+  // Lab weapon: exported node is back in the authored frame
+  const rig = syntheticRig();
+  const wr = syntheticWeapon(1.05, 'sword');
+  lw.prepareLabWeaponRoot(THREE, wr, { kind: 'sword', id: 'sword_t1' });
+  const fitScale = wr.scale.x;
+  lw.attachToSocket(rig, wr, 'main_hand', { main: null, off: null }, { kind: 'sword' });
+  const ex = lw.labWeaponExportNode(wr);
+  ok(
+    `lab export scale = authored fit scale (${ex.scale.x.toFixed(3)} vs ${fitScale})`,
+    Math.abs(ex.scale.x - fitScale) < 1e-6,
+  );
+  ok('lab export rotation back to identity', Math.abs(Math.abs(ex.quaternion.w) - 1) < 1e-6);
+  ok('lab export position back to origin', ex.position.length() < 1e-6);
+  ok('live weapon node untouched by export helper', wr.scale.x < fitScale / 2);
+
+  // Skinned armor: alone => null joints; prepareExportNode => valid rig export
+  const bones = [new THREE.Bone(), new THREE.Bone()];
+  bones[1].position.y = 1;
+  bones[0].add(bones[1]);
+  const geo = new THREE.BoxGeometry(0.2, 1, 0.2, 1, 2, 1);
+  const n = geo.attributes.position.count;
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Array(n * 4).fill(0), 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(Array.from({ length: n * 4 }, (_, i) => (i % 4 ? 0 : 1)), 4));
+  const body = new THREE.SkinnedMesh(geo, new THREE.MeshBasicMaterial());
+  body.name = 'WK_Units_Body_A';
+  const other = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), new THREE.MeshBasicMaterial());
+  other.name = 'WK_Units_Legs_A';
+  const skRig = new THREE.Group();
+  skRig.add(bones[0], body, other);
+  body.bind(new THREE.Skeleton(bones));
+  skRig.updateMatrixWorld(true);
+
+  const alone = await exportJson(body);
+  ok(
+    'baseline: SkinnedMesh exported alone has unresolved joints (the bug)',
+    alone.skins?.[0]?.joints?.some((j) => j == null),
+  );
+  const { node, undo } = lw.prepareExportNode(skRig, body);
+  const full = await exportJson(node);
+  ok('rig export: every joint resolves', full.skins?.[0]?.joints?.every((j) => Number.isInteger(j)));
+  ok('rig export: only the selected mesh is exported', full.meshes?.length === 1);
+  undo();
+  ok('visibility restored after export', other.visible === true && body.visible === true);
+}
+
+console.log('Kit EquipmentManager');
+{
+  // Single-mesh *_female anatomy GLB: no slot matches -> must stay visible
+  const fem = new THREE.Group();
+  const anatomy = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial());
+  anatomy.name = 'mesh_0';
+  fem.add(anatomy);
+  const eq = new kitMod.EquipmentManager('WK_');
+  eq.catalog(fem);
+  eq.applyDefaultLoadout();
+  eq.hardenVisibility();
+  ok('unmatched mesh (female anatomy) stays visible after harden', anatomy.visible === true);
+  eq.applyMeshIds([]);
+  ok('unmatched mesh stays visible after applyMeshIds([])', anatomy.visible === true);
+
+  // spear/pick are '_DEFAULT', bow/bag are '_default'
+  const rig = kitRigWithMeshes(['WK_weapon_spear', 'WK_weapon_Bow', 'WK_Units_Body_A']);
+  const eq2 = new kitMod.EquipmentManager('WK_');
+  eq2.catalog(rig);
+  ok('spear variant key is unlettered', !!eq2.slots.spear?._DEFAULT);
+  eq2.equipWeapon('spear'); // default arg '_default'
+  ok('equipWeapon(spear) with default variant shows the spear', eq2.slots.spear._DEFAULT.visible === true);
+  eq2.equipWeapon('bow', '_default');
+  ok('equipWeapon(bow,_default) still works', eq2.slots.bow._default.visible === true);
+  // armor still exclusive
+  const rig3 = kitRigWithMeshes(['WK_Units_Body_A', 'WK_Units_Body_B']);
+  const eq3 = new kitMod.EquipmentManager('WK_');
+  eq3.catalog(rig3);
+  eq3.applyDefaultLoadout();
+  eq3.hardenVisibility();
+  ok('armor variants stay exclusive', eq3.slots.body.A.visible && !eq3.slots.body.B.visible);
+}
+
+console.log('Tome off-hand');
+{
+  const rig = kitRigWithMeshes(['WK_Units_Body_A']);
+  const bip = rig.getObjectByName('Bip001');
+  const clav = new THREE.Group();
+  clav.name = 'Bip001 L Clavicle';
+  clav.position.set(0.1, 0.9, 0);
+  bip.add(clav);
+  rig.updateMatrixWorld(true);
+  const tomeScene = new THREE.Group();
+  const book = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.2), new THREE.MeshBasicMaterial());
+  tomeScene.add(book);
+  class FakeLoader {
+    loadAsync() {
+      return Promise.resolve({ scene: tomeScene, animations: [] });
+    }
+  }
+  const ctl = await tomeMod.createTomeOffhand(THREE, { GLTFLoader: FakeLoader }, rig, { variant: 'arcanist' });
+  ctl.update(0.016);
+  rig.updateMatrixWorld(true);
+  const sRest = ctl.root.getWorldScale(new THREE.Vector3()).x;
+  ok(`tome world scale at rest ~1 (${sRest.toFixed(3)}; was ~2.7)`, Math.abs(sRest - 1) < 0.02);
+  ctl.beginCast();
+  for (let i = 0; i < 60; i++) ctl.update(0.016);
+  rig.updateMatrixWorld(true);
+  const sCast = ctl.root.getWorldScale(new THREE.Vector3()).x;
+  ok(`tome world scale while casting ~1 (${sCast.toFixed(3)})`, Math.abs(sCast - 1) < 0.02);
+  ok('cast pose parented under the metre pivot', ctl.root.parent === ctl.castPivot);
+  ctl.endCast();
+  ok('end cast returns to the shoulder pivot', ctl.root.parent === ctl.pivot);
+  ctl.dispose();
 }
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

@@ -20,6 +20,7 @@ import {
   prepareLabWeaponRoot,
   attachToSocket,
   hideKitWeaponsForLab,
+  prepareExportNode,
   resolveLabAttachSlot,
   kindMeta,
 } from './grudge6-lab-weapons.js';
@@ -1056,9 +1057,11 @@ export class Grudge6Editor {
       obj.name = obj.name || file.name.replace(/\.\w+$/, '');
       // Attach to main hand by default for weapon-like imports
       const slot = 'main_hand';
-      prepareLabWeaponRoot(THREE, obj, { id: obj.name, kind: 'sword', meshId: `import:${obj.name}` });
+      const entry = { id: obj.name, kind: 'sword', meshId: `import:${obj.name}` };
+      prepareLabWeaponRoot(THREE, obj, entry);
+      obj.userData.kind = entry.kind;
       hideKitWeaponsForLab(this.equip, 'main_hand');
-      attachToSocket(this.root, obj, 'main_hand', this.labHeld);
+      attachToSocket(this.root, obj, 'main_hand', this.labHeld, entry);
       this.selectObject(obj);
       this.refreshHierarchy();
       this.status(`Imported ${file.name}`);
@@ -1130,9 +1133,11 @@ export class Grudge6Editor {
 
   _exportObject(target, baseName) {
     const exporter = new GLTFExporter();
+    const { node, undo } = prepareExportNode(this.root, target);
     exporter.parse(
-      target,
+      node,
       (result) => {
+        undo();
         const blob =
           result instanceof ArrayBuffer
             ? new Blob([result], { type: 'model/gltf-binary' })
@@ -1144,7 +1149,10 @@ export class Grudge6Editor {
         URL.revokeObjectURL(a.href);
         this.status(`Exported ${a.download} (local — does not write CDN/R2)`);
       },
-      (err) => this.status(`Export failed: ${err?.message || err}`),
+      (err) => {
+        undo();
+        this.status(`Export failed: ${err?.message || err}`);
+      },
       { binary: true },
     );
   }

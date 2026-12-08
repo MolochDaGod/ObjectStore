@@ -312,8 +312,83 @@ export function applyGripTransform(weaponRoot, entry, socketScale = 1) {
     // Slide the weapon back so the hand holds it at gripAlong * length,
     // not at the pommel (socket-local units = metres / socket world scale).
     const len = Number(weaponRoot.userData?.labLengthM) || meta.targetLenM || 1;
-    weaponRoot.position.x -= ((meta.gripAlong ?? 0) * len) / sc;
+    const shift = ((meta.gripAlong ?? 0) * len) / sc;
+    weaponRoot.position.x -= shift;
+    // Remembered so labWeaponExportNode() can undo exactly this adjustment.
+    weaponRoot.userData.labAlign = true;
+    weaponRoot.userData.labGripShift = shift;
+  } else {
+    weaponRoot.userData.labAlign = false;
+    weaponRoot.userData.labGripShift = 0;
   }
+  weaponRoot.userData.labSocketScale = sc;
+}
+
+/**
+ * Choose what to give GLTFExporter for `target`.
+ *  - attached lab weapon  -> labWeaponExportNode clone (no socket compensation)
+ *  - skinned mesh / armor -> the whole rig with every other mesh hidden, since a
+ *    SkinnedMesh exported alone has joints pointing at bones outside the
+ *    exported subtree (invalid glTF). GLTFExporter skips hidden nodes.
+ *  - anything else        -> target as-is
+ * Call undo() from the exporter's success AND error callback.
+ * @returns {{ node: object, undo: () => void }}
+ */
+export function prepareExportNode(rig, target) {
+  let node = target;
+  if (target?.userData?.labWeapon) node = labWeaponExportNode(target);
+  const restore = [];
+  let hasSkin = false;
+  node.traverse((o) => {
+    if (o.isSkinnedMesh) hasSkin = true;
+  });
+  if (hasSkin && rig && node === target) {
+    const inside = (o) => {
+      for (let p = o; p; p = p.parent) if (p === target) return true;
+      return false;
+    };
+    rig.traverse((o) => {
+      if (o.isMesh && !inside(o)) {
+        restore.push([o, o.visible]);
+        o.visible = false;
+      }
+    });
+    restore.push([target, target.visible]);
+    target.visible = true;
+    node = rig;
+  }
+  return { node, undo: () => restore.forEach(([o, v]) => (o.visible = v)) };
+}
+
+/**
+ * Node to hand to GLTFExporter for an attached lab weapon. The live node
+ * carries the hand-socket compensation (scale / lab->kit rotation / grip
+ * slide); exporting it as-is would bake those into the .glb and make the file
+ * the wrong size and orientation on re-import. Returns a clone in the same
+ * authored frame as the source GLB (user gizmo edits are kept as a delta).
+ */
+export function labWeaponExportNode(weaponRoot) {
+  if (!weaponRoot?.userData?.labWeapon || weaponRoot.userData.labSocketScale == null) {
+    return weaponRoot;
+  }
+  const u = weaponRoot.userData;
+  const c = weaponRoot.clone(true);
+  if (u.labAlign) {
+    const inv = c.quaternion
+      .clone()
+      .set(
+        LAB_TO_KIT_BASE_QUAT.x,
+        LAB_TO_KIT_BASE_QUAT.y,
+        LAB_TO_KIT_BASE_QUAT.z,
+        LAB_TO_KIT_BASE_QUAT.w,
+      )
+      .invert();
+    c.quaternion.multiply(inv);
+    c.position.x += u.labGripShift || 0;
+  }
+  c.scale.multiplyScalar(u.labSocketScale);
+  c.updateMatrix();
+  return c;
 }
 
 /**
@@ -356,7 +431,13 @@ export function attachToSocket(kitRoot, weaponRoot, slot, held, entry) {
 export function hideKitWeaponsForLab(equip, slot) {
   if (!equip) return;
   if (slot === 'main_hand') equip.hideGroup?.('weapon_r');
-  if (slot === 'staff' || slot === 'off_hand') equip.hideGroup?.('weapon_l');
+  if (slot === 'staff' || slot === 'off_hand') {
+    // Everything that lives on the left hand: kit staff/bow, a kit shield
+    // (L_shield_container sits on the same hand) and the dual-wield clone.
+    equip.hideGroup?.('weapon_l');
+    equip.hideGroup?.('shield');
+    equip.clearOffhandClone?.();
+  }
 }
 
 /**
