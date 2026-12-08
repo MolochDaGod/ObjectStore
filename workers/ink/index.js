@@ -46,10 +46,17 @@ const GAMES = [
 const BANK = "https://grudgewarlords.com";
 const ID = "https://id.grudge-studio.com/login";
 
+const HERO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function playUrl(game, characterId) {
   const url = new URL(game.play);
-  if (characterId) url.searchParams.set("characterId", characterId);
+  const id = HERO_UUID.test(String(characterId || "")) ? String(characterId) : "";
+  if (id) url.searchParams.set("characterId", id);
   if (game.era) url.searchParams.set("era", game.era);
+  // Warlords reads the hero only from linkQuery. A bare characterId does not arrive.
+  if (game.id === "warlords" && id) {
+    url.searchParams.set("linkQuery", "characterId=" + id + "&era=" + (game.era || "warlords"));
+  }
   return url.toString();
 }
 
@@ -88,7 +95,7 @@ function page(request) {
     <a class="play" href="${playUrl(mine, characterId)}">Play ${mine.name}</a>
     <p><a href="${login}">Sign in with Grudge ID</a> · <a href="${BANK}">Shared bank</a> · <a href="${playUrl(GAMES[2], characterId)}">Grudge Social</a></p>
     <ul>${rows}</ul>
-    <p>Play stays on Spawn. The bank is the Grudge account bag. Social play-gold is not that bag. A hero rides as <code>characterId</code> plus <code>era</code>.</p>
+    <p>Play stays on Spawn. The bank is the Grudge account bag. Social play-gold is not that bag. A hero rides as <code>characterId</code> plus <code>era</code>. Warlords reads that pair from <code>linkQuery</code>.</p>
   </main>
 </body>
 </html>`;
