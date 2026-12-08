@@ -21,30 +21,41 @@ export const LAB_SOCKETS = {
 };
 
 /**
+ * Lab weapon GLBs are authored with the blade/shaft along +Y, grip at the
+ * origin, and the head/limb belly toward +X. Toon RTS kit weapons sit in the
+ * hand containers with the shaft along container +X and the head toward -Z.
+ * BASE quaternion maps lab (X,Y,Z) -> container (-Z, +X, -Y), i.e. lab +Y
+ * (length) -> container +X. Derived from the kit meshes' bounding boxes in
+ * R_hand_container / L_hand_container space (sword, axe, hammer, staff, bow).
+ */
+export const LAB_TO_KIT_BASE_QUAT = Object.freeze({ x: -0.5, y: -0.5, z: 0.5, w: -0.5 });
+
+/**
  * Per kind: default attach + dual-wield off-hand allow.
  * Wand → staff socket (same as kit staff/bow).
  */
 export const LAB_WEAPON_KIND = {
   // 1H — same reception main OR off (L_hand clone of kit mesh)
-  sword: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.05, animPack: 'sword_shield' },
-  dagger: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.45, animPack: 'sword_shield' },
-  knife: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.4, animPack: 'sword_shield' },
+  sword: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.05, animPack: 'sword_shield', gripAlong: 0.25 },
+  dagger: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.45, animPack: 'sword_shield', gripAlong: 0.25 },
+  knife: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.4, animPack: 'sword_shield', gripAlong: 0.25 },
   // 2H melee — main only
   greatsword: {
     defaultSlot: 'main_hand',
     canOffhand: false,
     targetLenM: 1.55,
     animPack: '2h_melee',
+    gripAlong: 0.3,
   },
-  greataxe: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 1.35, animPack: '2h_melee' },
-  axe: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.05, animPack: '2h_melee' },
-  spear: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 2.0, animPack: '2h_melee' },
-  mace: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.0, animPack: '2h_melee' },
-  hammer: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.9, animPack: '2h_melee' },
+  greataxe: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 1.35, animPack: '2h_melee', gripAlong: 0.34 },
+  axe: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.05, animPack: '2h_melee', gripAlong: 0.34 },
+  spear: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 2.0, animPack: '2h_melee', gripAlong: 0.41 },
+  mace: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 1.0, animPack: '2h_melee', gripAlong: 0.35 },
+  hammer: { defaultSlot: 'main_hand', canOffhand: true, targetLenM: 0.9, animPack: '2h_melee', gripAlong: 0.38 },
   // ranged / magic
-  crossbow: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 0.95, animPack: 'longbow' },
-  staff: { defaultSlot: 'staff', canOffhand: false, targetLenM: 1.85, animPack: 'magic' },
-  wand: { defaultSlot: 'staff', canOffhand: false, targetLenM: 0.55, animPack: 'magic' },
+  crossbow: { defaultSlot: 'main_hand', canOffhand: false, targetLenM: 0.95, animPack: 'longbow', gripAlong: 0.3 },
+  staff: { defaultSlot: 'staff', canOffhand: false, targetLenM: 1.85, animPack: 'magic', gripAlong: 0.53 },
+  wand: { defaultSlot: 'staff', canOffhand: false, targetLenM: 0.55, animPack: 'magic', gripAlong: 0.15 },
   /**
    * Off-hand grimoire/tome — rest: left shoulder hover; cast: L_hand / shield zone.
    * Prefab runtime: js/grudge6-tome-offhand.js (book_set.glb split).
@@ -52,6 +63,7 @@ export const LAB_WEAPON_KIND = {
    */
   tome: {
     defaultSlot: 'off_hand',
+    alignLongAxis: false, // book art: grip tuned by gripEuler, not by length axis
     canOffhand: true,
     targetLenM: 0.28,
     animPack: 'magic',
@@ -71,6 +83,7 @@ export const LAB_WEAPON_KIND = {
   },
   grimoire: {
     defaultSlot: 'off_hand',
+    alignLongAxis: false, // book art: grip tuned by gripEuler, not by length axis
     canOffhand: true,
     targetLenM: 0.28,
     animPack: 'magic',
@@ -86,7 +99,7 @@ export const LAB_WEAPON_KIND = {
     castSocket: 'L_hand_container',
     behavior: 'tome_shoulder_hover_cast',
   },
-  bow: { defaultSlot: 'staff', canOffhand: false, targetLenM: 1.0, animPack: 'longbow' },
+  bow: { defaultSlot: 'staff', canOffhand: false, targetLenM: 1.0, animPack: 'longbow', gripAlong: 0.53 },
 };
 
 export function kindMeta(kind) {
@@ -97,6 +110,7 @@ export function kindMeta(kind) {
       canOffhand: false,
       targetLenM: 1.0,
       animPack: 'sword_shield',
+      gripAlong: 0.25,
     }
   );
 }
@@ -263,6 +277,9 @@ export function prepareLabWeaponRoot(THREE, root, entry) {
   const mats = applyLabWeaponToonMaterials(THREE, root);
   const collider = attachColliderUserData(THREE, root, entry?.meshId || entry?.id);
   root.name = entry?.meshId || entry?.id || 'lab_weapon';
+  // attachToSocket compensates the hand socket's world scale from these.
+  root.userData.labBaseScale = root.scale.x;
+  root.userData.labLengthM = fit.lengthM || meta.targetLenM;
   return { fit, mats, collider, meta };
 }
 
@@ -274,13 +291,29 @@ export function prepareLabWeaponRoot(THREE, root, entry) {
  * Apply grip offset so held props (esp. tome/grimoire) sit outside the palm
  * and do not pierce the forearm/body mesh.
  */
-export function applyGripTransform(weaponRoot, entry) {
+export function applyGripTransform(weaponRoot, entry, socketScale = 1) {
   if (!weaponRoot) return;
-  const meta = kindMeta(entry?.kind);
+  const meta = kindMeta(entry?.kind || weaponRoot.userData?.kind);
   const off = entry?.gripOffset || meta.gripOffset || { x: 0, y: 0, z: 0 };
   const eu = entry?.gripEuler || meta.gripEuler || { x: 0, y: 0, z: 0 };
+  const sc = socketScale > 1e-6 ? socketScale : 1;
   weaponRoot.position.set(off.x || 0, off.y || 0, off.z || 0);
   weaponRoot.rotation.set(eu.x || 0, eu.y || 0, eu.z || 0);
+  if (meta.alignLongAxis !== false) {
+    // Lab art is +Y-long; kit hands expect +X-long (see LAB_TO_KIT_BASE_QUAT).
+    const q = weaponRoot.quaternion;
+    const base = q.clone().set(
+      LAB_TO_KIT_BASE_QUAT.x,
+      LAB_TO_KIT_BASE_QUAT.y,
+      LAB_TO_KIT_BASE_QUAT.z,
+      LAB_TO_KIT_BASE_QUAT.w,
+    );
+    q.multiply(base);
+    // Slide the weapon back so the hand holds it at gripAlong * length,
+    // not at the pommel (socket-local units = metres / socket world scale).
+    const len = Number(weaponRoot.userData?.labLengthM) || meta.targetLenM || 1;
+    weaponRoot.position.x -= ((meta.gripAlong ?? 0) * len) / sc;
+  }
 }
 
 /**
@@ -303,7 +336,17 @@ export function attachToSocket(kitRoot, weaponRoot, slot, held, entry) {
     held.main = weaponRoot;
   }
   socket.add(weaponRoot);
-  applyGripTransform(weaponRoot, entry);
+  // Kit sockets live under Bip001 (Unity scale 2.54) and the SI-fitted root, so
+  // their world scale is ~2.7, not 1. prepareLabWeaponRoot fits the weapon in
+  // metres in its own space; divide the socket scale back out so it stays
+  // metre-sized in the hand instead of ~2.7x too large.
+  socket.updateWorldMatrix(true, false);
+  const ws = weaponRoot.scale.clone();
+  socket.getWorldScale(ws);
+  const socketScale = ws.x > 1e-6 ? ws.x : 1;
+  if (weaponRoot.userData.labBaseScale == null) weaponRoot.userData.labBaseScale = weaponRoot.scale.x;
+  weaponRoot.scale.setScalar(weaponRoot.userData.labBaseScale / socketScale);
+  applyGripTransform(weaponRoot, entry, socketScale);
   weaponRoot.userData.labAttachSlot = slot;
   weaponRoot.userData.projectileOrigin = true; // cast bolt/heal/aura from this mesh
   return { ok: true, socket: socket.name, slot };
