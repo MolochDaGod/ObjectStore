@@ -20,6 +20,7 @@ import {
   prepareLabWeaponRoot,
   attachToSocket,
   hideKitWeaponsForLab,
+  prepareExportNode,
   resolveLabAttachSlot,
   kindMeta,
 } from './grudge6-lab-weapons.js';
@@ -258,6 +259,7 @@ export class Grudge6Editor {
     }
     if (this.ui.btnDefault) {
       this.ui.btnDefault.onclick = () => {
+        this.clearLabHeld();
         this.equip?.applyDefaultLoadout?.();
         this.equip?.hardenVisibility?.();
         this.syncBoundFromEquip();
@@ -361,7 +363,28 @@ export class Grudge6Editor {
     this.status(it.name);
   }
 
+  /** Detach one lab weapon ('main' | 'off') from its hand socket. */
+  dropLabHeld(which) {
+    const o = this.labHeld?.[which];
+    if (o?.parent) o.parent.remove(o);
+    if (this.labHeld) this.labHeld[which] = null;
+  }
+
+  /**
+   * Remove lab (external GLB) weapons from the hand sockets. Kit equip changes
+   * (class form / default loadout) re-show kit weapon meshes in the same
+   * sockets, so a lab weapon left attached would render on top of them.
+   */
+  clearLabHeld() {
+    for (const k of ['main', 'off']) {
+      const o = this.labHeld?.[k];
+      if (o?.parent) o.parent.remove(o);
+      if (this.labHeld) this.labHeld[k] = null;
+    }
+  }
+
   applyClassForm() {
+    this.clearLabHeld();
     this.clearShapeshift();
     if (!this.equip || !this.catalog) return;
     const race = (this.catalog.races || []).find((r) => r.id === this.raceId);
@@ -792,13 +815,12 @@ export class Grudge6Editor {
     if (it.source === 'kit' && it.variant != null) {
       if (it.equipSlot === 'shield' || it.kind === 'shield') {
         this.equip.equip?.('shield', it.variant);
+        this.dropLabHeld('off'); // shield + lab off-hand share L_hand_container
       } else if (KIT_MAIN_WEAPON_SLOTS.includes(it.equipSlot)) {
         this.equip.equipWeapon?.(it.equipSlot, it.variant);
-        // clear lab main if kit weapon takes over
-        if (this.labHeld.main) {
-          this.labHeld.main.parent?.remove(this.labHeld.main);
-          this.labHeld.main = null;
-        }
+        // clear the lab weapon in the same socket if a kit weapon takes over
+        // (staff / bow are L_hand_container; the rest are R_hand_container)
+        this.dropLabHeld(WEAPON_L.has(it.equipSlot) ? 'off' : 'main');
       } else if (['body', 'arms', 'legs', 'head', 'shoulders'].includes(it.equipSlot || it.slot)) {
         this.equip.equip?.(it.equipSlot || it.slot, it.variant);
       }
@@ -851,7 +873,7 @@ export class Grudge6Editor {
     root.userData.kind = entry.kind;
     root.userData.meshId = entry.meshId || entry.id;
     hideKitWeaponsForLab(this.equip, slot);
-    const res = attachToSocket(this.root, root, slot, this.labHeld);
+    const res = attachToSocket(this.root, root, slot, this.labHeld, entry);
     if (!res.ok) {
       this.status(res.error);
       return;
@@ -1035,9 +1057,11 @@ export class Grudge6Editor {
       obj.name = obj.name || file.name.replace(/\.\w+$/, '');
       // Attach to main hand by default for weapon-like imports
       const slot = 'main_hand';
-      prepareLabWeaponRoot(THREE, obj, { id: obj.name, kind: 'sword', meshId: `import:${obj.name}` });
+      const entry = { id: obj.name, kind: 'sword', meshId: `import:${obj.name}` };
+      prepareLabWeaponRoot(THREE, obj, entry);
+      obj.userData.kind = entry.kind;
       hideKitWeaponsForLab(this.equip, 'main_hand');
-      attachToSocket(this.root, obj, 'main_hand', this.labHeld);
+      attachToSocket(this.root, obj, 'main_hand', this.labHeld, entry);
       this.selectObject(obj);
       this.refreshHierarchy();
       this.status(`Imported ${file.name}`);
@@ -1109,9 +1133,11 @@ export class Grudge6Editor {
 
   _exportObject(target, baseName) {
     const exporter = new GLTFExporter();
+    const { node, undo } = prepareExportNode(this.root, target);
     exporter.parse(
-      target,
+      node,
       (result) => {
+        undo();
         const blob =
           result instanceof ArrayBuffer
             ? new Blob([result], { type: 'model/gltf-binary' })
@@ -1123,7 +1149,10 @@ export class Grudge6Editor {
         URL.revokeObjectURL(a.href);
         this.status(`Exported ${a.download} (local — does not write CDN/R2)`);
       },
-      (err) => this.status(`Export failed: ${err?.message || err}`),
+      (err) => {
+        undo();
+        this.status(`Export failed: ${err?.message || err}`);
+      },
       { binary: true },
     );
   }

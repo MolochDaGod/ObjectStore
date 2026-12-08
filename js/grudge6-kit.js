@@ -589,7 +589,6 @@ export class EquipmentManager {
     this.clearOffhandClone();
     root.traverse((child) => {
       if (!child.isMesh && !child.isSkinnedMesh) return;
-      child.visible = false;
       this.allMeshes.push(child);
       const stripped = child.name.startsWith(this.prefix)
         ? child.name.slice(this.prefix.length)
@@ -597,6 +596,10 @@ export class EquipmentManager {
       for (const def of SLOT_DEFS) {
         const match = stripped.match(def.re);
         if (!match) continue;
+        // Only equippable meshes are toggled; meshes that match no slot (e.g.
+        // the single-mesh *_female anatomy GLBs) keep their authored visibility
+        // instead of being hidden forever.
+        child.visible = false;
         const variant = def.noVariant
           ? '_default'
           : (match[1] || '_default').toUpperCase();
@@ -622,6 +625,15 @@ export class EquipmentManager {
   equip(slot, variant) {
     const variants = this.slots[slot];
     if (!variants) return false;
+    // catalog() upper-cases letter variants, so unlettered spear/pick are
+    // '_DEFAULT' while bow/bag are '_default'; resolve case-insensitively so
+    // equipWeapon('spear') (default '_default') does not hide every variant.
+    if (!(variant in variants)) {
+      const hit = Object.keys(variants).find(
+        (k) => k.toUpperCase() === String(variant).toUpperCase(),
+      );
+      if (hit) variant = hit;
+    }
     for (const [v, mesh] of Object.entries(variants)) {
       mesh.visible = v === variant;
     }
@@ -751,7 +763,7 @@ export class EquipmentManager {
     const wanted = (meshIds || []).map(String);
     const matched = [];
     const missing = [];
-    for (const m of this.allMeshes) m.visible = false;
+    for (const m of this.allMeshes) if (m.userData.equipSlot) m.visible = false;
     this.equipped = {};
     for (const id of wanted) {
       const hit = this.allMeshes.find((m) => meshMatchesId(m.name, id));
@@ -778,7 +790,7 @@ export class EquipmentManager {
       if (mesh) keep.add(mesh.uuid);
     }
     for (const m of this.allMeshes) {
-      m.visible = keep.has(m.uuid);
+      if (m.userData.equipSlot) m.visible = keep.has(m.uuid);
     }
     // Off-hand dual clone is not in allMeshes / equipped — keep visible
     if (this._offhandClone) {
