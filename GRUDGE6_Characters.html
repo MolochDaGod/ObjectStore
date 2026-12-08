@@ -495,6 +495,9 @@ async function loadRace(race, source = activeSource) {
         n.castShadow = true;
         n.receiveShadow = true;
       }
+      // Skinned bounds are cached from the first pose; animated limbs would pop
+      // out at the frame edge (same flag grudge6-kit safeSkeletonUpdate sets).
+      if (n.isSkinnedMesh) n.frustumCulled = false;
     });
     scene.add(currentRoot);
 
@@ -660,6 +663,7 @@ function renderEquipUI(summary) {
     if (wSel.value) {
       const [slot, variant] = wSel.value.split(':');
       equip.equipWeapon(slot, variant);
+      dropLabForKit(WEAPON_L.has(slot) ? 'left' : 'weapon_r');
     }
     renderMeshList();
   };
@@ -674,6 +678,7 @@ function renderEquipUI(summary) {
     if (oSel.value) {
       const [, variant] = oSel.value.split(':');
       equip.equip('shield', variant);
+      dropLabForKit('left'); // shield sits on the same hand as lab off-hand / staff
     }
     renderMeshList();
   };
@@ -773,6 +778,36 @@ async function loadExtendedCatalog() {
   return extendedCatalog;
 }
 
+/**
+ * A kit weapon / shield equipped through the dropdowns re-shows a kit mesh in
+ * the same hand socket, so drop the lab weapon that shares it (no double mesh).
+ * group: 'weapon_r' (R hand) | 'left' (L hand: staff/bow, shield, off-hand).
+ */
+function dropLabForKit(group) {
+  const labOnLeft = (o) => o?.userData?.labSlot === 'staff' || o?.userData?.labSlot === 'off_hand';
+  let changed = false;
+  if (group === 'weapon_r' && labHeld.main && !labOnLeft(labHeld.main)) {
+    clearLabWeapon('main');
+    changed = true;
+  }
+  if (group === 'left') {
+    if (labHeld.main && labOnLeft(labHeld.main)) clearLabWeapon('main');
+    if (labHeld.off) clearLabWeapon('off');
+    changed = true;
+  }
+  if (changed) {
+    const ms = document.getElementById('labWeaponSelect');
+    const oh = document.getElementById('labOffhandSelect');
+    if (ms && group === 'weapon_r') ms.value = '';
+    if (group === 'left') {
+      if (oh) oh.value = '';
+      if (ms && !labHeld.main) ms.value = '';
+    }
+    const st = document.getElementById('labWeaponStatus');
+    if (st) st.innerHTML = labStatusHtml();
+  }
+}
+
 function clearLabWeapon(which = 'all') {
   if (which === 'all' || which === 'main') {
     if (labHeld.main?.parent) labHeld.main.parent.remove(labHeld.main);
@@ -866,7 +901,7 @@ async function attachLabWeapon(entry, role = 'main') {
   root.userData.labSource = used;
 
   hideKitWeaponsForLab(equip, slot);
-  const res = attachToSocket(currentRoot, root, slot, labHeld);
+  const res = attachToSocket(currentRoot, root, slot, labHeld, entry);
   if (!res.ok) {
     document.getElementById('labWeaponStatus').innerHTML =
       `<span class="err">${res.error}</span>`;
@@ -1057,12 +1092,22 @@ document.getElementById('btnHideAllWeapons').onclick = () => {
   equip.hideGroup('weapon_r');
   equip.hideGroup('weapon_l');
   equip.hideGroup('shield');
+  clearLabWeapon('all');
+  for (const id of ['labWeaponSelect', 'labOffhandSelect']) {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  }
   document.getElementById('weaponSelect').value = '';
   document.getElementById('offhandSelect').value = '';
   renderMeshList();
 };
 document.getElementById('btnDefaultLoadout').onclick = () => {
   if (!equip) return;
+  clearLabWeapon('all'); // default loadout re-shows the kit sword in the R hand
+  for (const id of ['labWeaponSelect', 'labOffhandSelect']) {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  }
   equip.applyDefaultLoadout();
   renderEquipUI(equip.summary());
   renderMeshList();
