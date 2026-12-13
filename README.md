@@ -204,6 +204,26 @@ End-to-end weapon prefab pipeline joins **ITEM-*** UUIDs, **SKIL-*** bindings, R
 | `/api/v1/master-weaponSkills.json` | 268 skills with per-skill `statConnections` |
 | `/api/v1/_meta/weapon-stats-attributes.json` | Agent/codegen connection pattern |
 
+### Character Builder — derived stats (`master-attributes.json` v2.2.0)
+
+**Live:** https://info.grudge-studio.com/character-builder.html · **Source:** `character-builder.html` · **Data:** `/api/v1/master-attributes.json`
+
+The builder loads the 8 ATTR gains and computes all **37** secondary stats live when attributes, class, or race change.
+
+| Piece | Where / how |
+|-------|-------------|
+| **Gains map** | `attributes[].gains` in `master-attributes.json` (v2.2.0 covers every UI derived key except armor) |
+| **Base seeds** | `builderDefaults` in the same JSON (loaded in `init()`; do not hardcode new bases in the HTML) |
+| **Per-point math** | `flat × effPts + base × (percent/100) × effPts` — percent-of-base only when configured base > 0 |
+| **Diminishing returns** | Full 1–25 · half 26–50 · quarter 51+ (`effectivePoints`) |
+| **Tactics** | After per-attr gains: non-pool combat stats × `(1 + tacticsEff × 0.5%)` |
+| **Armor** | `armor = floor(defense × 0.35)` (defense-derived; not a 9th ATTR) |
+| **Caps** | `statCaps` applied **after** Tactics + armor; `criticalDamage` uses UI bonus-% (`uiBonusPercentMax` 200 = 3×) |
+
+**Data host for this page:** `character-builder.html` fetches **relative** `./api/v1/master-attributes.json` from the **info** origin (Vercel static copy of this repo), not from the Worker catalog SSOT at `objectstore.grudge-studio.com`. Updating builder math/data means shipping the HTML + JSON together via the info deploy below. Keep the Worker catalog in sync separately with a Worker/`wrangler` ship when other apps need the same JSON from `objectstore…`.
+
+**Deploy (`info.grudge-studio.com`):** Vercel project **`objectstore-grudge`** auto-deploys Production on push/merge to `main` (`vercel.json`). No manual `vercel --prod` for this HTML surface. Legacy GitHub Pages (`gh-pages` / `scripts/deploy-gh-pages.mjs`) is a separate mirror (`molochdagod.github.io/ObjectStore`), not the live info host.
+
 **T0 starter pattern** (15 crafting starters — no tier upgrades):
 
 | Slot | Role | Notes |
