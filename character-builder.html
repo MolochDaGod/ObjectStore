@@ -112,8 +112,9 @@
       Undead:    { bonuses:{intellect:2,wisdom:3}, desc:'Legion — Dark sorcery' },
     };
 
-    const BASE_STATS = { health:250, mana:100, stamina:100, damage:0, defense:0,
-      block:0, blockEffect:0, evasion:0, accuracy:0, criticalChance:0, criticalDamage:0,
+    // Bases aligned with WCS attributeSystem defaults (UI % units for chance/factor stats).
+    const BASE_STATS = { health:250, mana:100, stamina:100, damage:10, defense:0,
+      block:0, blockEffect:30, evasion:0, accuracy:50, criticalChance:5, criticalDamage:50,
       attackSpeed:0, movementSpeed:0, resistance:0, cdrResist:0, defenseBreakResist:0,
       armorPenetration:0, blockPenetration:0, defenseBreak:0, drainHealth:0, manaRegen:0,
       healthRegen:0, cooldownReduction:0, abilityCost:0, spellAccuracy:0, stagger:0,
@@ -122,13 +123,18 @@
 
     const PERCENT_STATS = new Set(['block','blockEffect','evasion','accuracy','criticalChance','criticalDamage',
       'attackSpeed','movementSpeed','resistance','cdrResist','defenseBreakResist','armorPenetration',
-      'blockPenetration','defenseBreak','drainHealth','cooldownReduction','abilityCost','spellAccuracy',
-      'stagger','ccResistance','damageReduction','bleedResist','statusEffect','spellblock','dodge',
-      'reflexTime','criticalEvasion','fallDamage','comboCooldownRed']);
+      'blockPenetration','defenseBreak','drainHealth','manaRegen','healthRegen','cooldownReduction',
+      'abilityCost','spellAccuracy','stagger','ccResistance','damageReduction','bleedResist',
+      'statusEffect','spellblock','dodge','reflexTime','criticalEvasion','fallDamage','comboCooldownRed']);
+
+    const RESOURCE_STATS = new Set(['health', 'mana', 'stamina', 'damage', 'defense', 'armor']);
+
+    let STAT_CAPS = {};
 
     async function init() {
       const data = await fetch('./api/v1/master-attributes.json').then(r => r.json());
       ATTR_DATA = data.attributes;
+      STAT_CAPS = data.statCaps || {};
       ATTR_DATA.forEach(a => attrs[a.id] = 0);
       renderAll();
     }
@@ -154,21 +160,40 @@
 
     function calculateStats() {
       const stats = { ...BASE_STATS };
-      const tacticsRaw = getTotal('tactics');
-      const tacticsEff = effectivePoints(tacticsRaw);
+      // Snapshot bases for percent-of-base gains (WCS: flat*eff + base*percent*eff).
+      const bases = { ...stats };
+      const tacticsEff = effectivePoints(getTotal('tactics'));
+
       ATTR_DATA.forEach(a => {
-        const rawPts = getTotal(a.id);
-        const effPts = effectivePoints(rawPts);
-        if (rawPts > 0 && a.gains) {
-          Object.entries(a.gains).forEach(([key, g]) => {
-            if (stats[key] !== undefined) {
-              const flatGain = g.flat !== undefined ? g.flat : (g.value || 0);
-              stats[key] += flatGain * effPts;
-            }
-          });
-        }
+        const effPts = effectivePoints(getTotal(a.id));
+        if (effPts <= 0 || !a.gains) return;
+        Object.entries(a.gains).forEach(([key, g]) => {
+          if (stats[key] === undefined) return;
+          const flatGain = g.flat !== undefined ? Number(g.flat) : Number(g.value || 0);
+          const pct = Number(g.percent || 0);
+          const baseVal = bases[key] || 0;
+          // Percent is stored as UI percentage-of-base per point (e.g. 0.8 = 0.8% of base).
+          const pctBase = baseVal > 0 ? baseVal : (RESOURCE_STATS.has(key) ? 100 : 1);
+          const flatPart = (Number.isFinite(flatGain) ? flatGain : 0) * effPts;
+          const pctPart = pctBase * (pct / 100) * effPts;
+          const add = flatPart + pctPart;
+          stats[key] += Number.isFinite(add) ? add : 0;
+        });
       });
-      // Tactics global bonus uses effective points
+
+      // Armor is defense-derived (master-attributes resourcePools), not a 9th ATTR.
+      stats.armor = Math.floor(Math.max(0, stats.defense) * 0.35);
+
+      // Apply published caps (statCaps values are 0–1 fractions for % stats).
+      Object.entries(STAT_CAPS).forEach(([key, cap]) => {
+        if (stats[key] === undefined || !cap || cap.value === undefined) return;
+        let max = Number(cap.value);
+        if (!Number.isFinite(max)) return;
+        if (PERCENT_STATS.has(key) && max <= 1) max *= 100;
+        stats[key] = Math.min(stats[key], max);
+      });
+
+      // Tactics global bonus uses effective points (non-pool combat stats).
       if (tacticsEff > 0) {
         const bonus = tacticsEff * 0.5;
         Object.keys(stats).forEach(k => {
@@ -176,6 +201,8 @@
             stats[k] *= (1 + bonus / 100);
           }
         });
+        // Re-derive armor after tactics scales defense.
+        stats.armor = Math.floor(Math.max(0, stats.defense) * 0.35);
       }
       return stats;
     }
@@ -374,11 +401,14 @@
           const drPct = pts > 0 ? Math.floor((eff / pts) * 100) : 100;
           const gainsText = a.gains ? Object.entries(a.gains).map(([k,g]) => {
             const isPercent = PERCENT_STATS.has(k);
-            const flatGain = g.flat !== undefined ? g.flat : (g.value || 0);
-            const total = (flatGain * eff).toFixed(2);
-            const parts = [`+${total}${isPercent ? '%' : ''}`];
-            if (g.percent && g.percent !== 0) parts.push(`(+${(g.percent * eff).toFixed(1)}% base)`);
-            return `${g.label}: ${parts.join(' ')}`;
+            const flatGain = g.flat !== undefined ? Number(g.flat) : Number(g.value || 0);
+            const pct = Number(g.percent || 0);
+            const baseVal = BASE_STATS[k] || 0;
+            const pctBase = baseVal > 0 ? baseVal : (RESOURCE_STATS.has(k) ? 100 : 1);
+            const total = flatGain * eff + pctBase * (pct / 100) * eff;
+            const parts = [`+${total.toFixed(2)}${isPercent ? '%' : ''}`];
+            if (pct) parts.push(`incl. ${pct}%/pt of base`);
+            return `${g.label || k}: ${parts.join(' ')}`;
           }).join(' | ') : '';
           const drTag = pts > 25 ? ` <span style="color:${drPct<75?'#ef4444':'#fbbf24'};font-size:0.75em">DR:${drPct}%</span>` : '';
           return `

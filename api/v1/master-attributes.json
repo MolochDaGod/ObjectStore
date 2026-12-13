@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "updated": "2026-08-18",
+  "version": "2.2.0",
+  "updated": "2026-12-13",
   "canonical": true,
   "source": "Warlord-Crafting-Suite/shared/attributeSystem.ts",
   "totalAttributes": 8,
@@ -28,7 +28,7 @@
       "description": "High health, damage, and defense with strong combat modifiers",
       "color": "#e74c3c",
       "icon": "icons/sigils/strength.png",
-      "emoji": "💪",
+      "emoji": "\ud83d\udcaa",
       "gains": {
         "health": {
           "label": "Health",
@@ -64,6 +64,14 @@
           "label": "Critical Factor",
           "flat": 1.1,
           "percent": 1.5
+        },
+        "drainHealth": {
+          "label": "Health Drain",
+          "flat": 0.15
+        },
+        "stagger": {
+          "label": "Stagger",
+          "flat": 0.35
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/strength.png",
@@ -78,7 +86,7 @@
       "description": "Maximum health, defense, and damage mitigation",
       "color": "#27ae60",
       "icon": "icons/sigils/vitality.png",
-      "emoji": "❤️",
+      "emoji": "\u2764\ufe0f",
       "gains": {
         "health": {
           "label": "Health",
@@ -112,6 +120,26 @@
         "resistance": {
           "label": "Resistance",
           "flat": 0.5
+        },
+        "healthRegen": {
+          "label": "Health Regen",
+          "flat": 0.2
+        },
+        "ccResistance": {
+          "label": "CC Resistance",
+          "flat": 0.25
+        },
+        "damageReduction": {
+          "label": "Damage Reduction",
+          "flat": 0.15
+        },
+        "bleedResist": {
+          "label": "Bleed Resist",
+          "flat": 0.15
+        },
+        "defenseBreakResist": {
+          "label": "Defense Break Resist",
+          "flat": 0.2
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/vitality.png",
@@ -126,7 +154,7 @@
       "description": "Defense, block mechanics, and critical evasion",
       "color": "#95a5a6",
       "icon": "icons/sigils/endurance.png",
-      "emoji": "🛡️",
+      "emoji": "\ud83d\udee1\ufe0f",
       "gains": {
         "health": {
           "label": "Health",
@@ -155,6 +183,34 @@
         "resistance": {
           "label": "Resistance",
           "flat": 0.46
+        },
+        "criticalEvasion": {
+          "label": "Critical Evasion",
+          "flat": 0.35
+        },
+        "bleedResist": {
+          "label": "Bleed Resist",
+          "flat": 0.3
+        },
+        "fallDamage": {
+          "label": "Fall Damage Reduction",
+          "flat": 0.4
+        },
+        "ccResistance": {
+          "label": "CC Resistance",
+          "flat": 0.2
+        },
+        "cdrResist": {
+          "label": "CDR Resist",
+          "flat": 0.25
+        },
+        "defenseBreakResist": {
+          "label": "Defense Break Resist",
+          "flat": 0.3
+        },
+        "damageReduction": {
+          "label": "Damage Reduction",
+          "flat": 0.2
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/endurance.png",
@@ -169,7 +225,7 @@
       "description": "Mana, magic damage, and spell accuracy",
       "color": "#3498db",
       "icon": "icons/sigils/intellect.png",
-      "emoji": "🧠",
+      "emoji": "\ud83e\udde0",
       "gains": {
         "mana": {
           "label": "Mana",
@@ -199,6 +255,26 @@
           "label": "Resistance",
           "flat": 0.38,
           "percent": 17
+        },
+        "manaRegen": {
+          "label": "Mana Regen",
+          "flat": 0.2
+        },
+        "spellAccuracy": {
+          "label": "Spell Accuracy",
+          "flat": 0.5
+        },
+        "spellblock": {
+          "label": "Spell Block",
+          "flat": 0.3
+        },
+        "cooldownReduction": {
+          "label": "Cooldown Reduction",
+          "flat": 0.15
+        },
+        "abilityCost": {
+          "label": "Ability Cost Reduction",
+          "flat": 0.1
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/intellect.png",
@@ -213,7 +289,7 @@
       "description": "Mana efficiency, survivability, and spell effectiveness",
       "color": "#9b59b6",
       "icon": "icons/sigils/wisdom.png",
-      "emoji": "✨",
+      "emoji": "\u2728",
       "gains": {
         "health": {
           "label": "Health",
@@ -241,6 +317,34 @@
         "resistance": {
           "label": "Resistance",
           "flat": 0.5
+        },
+        "manaRegen": {
+          "label": "Mana Regen",
+          "flat": 0.25
+        },
+        "healthRegen": {
+          "label": "Health Regen",
+          "flat": 0.1
+        },
+        "spellAccuracy": {
+          "label": "Spell Accuracy",
+          "flat": 0.3
+        },
+        "spellblock": {
+          "label": "Spell Block",
+          "flat": 0.25
+        },
+        "abilityCost": {
+          "label": "Ability Cost Reduction",
+          "flat": 0.2
+        },
+        "ccResistance": {
+          "label": "CC Resistance",
+          "flat": 0.25
+        },
+        "statusEffect": {
+          "label": "Status Effect Power",
+          "flat": 0.2
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/wisdom.png",
@@ -255,7 +359,7 @@
       "description": "Critical strikes, accuracy, and evasion",
       "color": "#f39c12",
       "icon": "icons/sigils/dexterity.png",
-      "emoji": "🎯",
+      "emoji": "\ud83c\udfaf",
       "gains": {
         "damage": {
           "label": "Damage",
@@ -281,6 +385,26 @@
           "label": "Accuracy",
           "flat": 0.7,
           "percent": 1.5
+        },
+        "evasion": {
+          "label": "Evasion",
+          "flat": 0.4
+        },
+        "attackSpeed": {
+          "label": "Attack Speed",
+          "flat": 0.25
+        },
+        "comboCooldownRed": {
+          "label": "Combo Cooldown Reduction",
+          "flat": 0.3
+        },
+        "blockPenetration": {
+          "label": "Block Penetration",
+          "flat": 0.15
+        },
+        "reflexTime": {
+          "label": "Reflex Time",
+          "flat": 0.2
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/dexterity.png",
@@ -295,7 +419,7 @@
       "description": "Mobility, critical strikes, and defensive penetration",
       "color": "#1abc9c",
       "icon": "icons/sigils/agility.png",
-      "emoji": "⚡",
+      "emoji": "\u26a1",
       "gains": {
         "health": {
           "label": "Health",
@@ -321,6 +445,42 @@
           "label": "Critical Chance",
           "flat": 0.42,
           "percent": 1
+        },
+        "evasion": {
+          "label": "Evasion",
+          "flat": 1.2
+        },
+        "dodge": {
+          "label": "Dodge",
+          "flat": 0.8
+        },
+        "attackSpeed": {
+          "label": "Attack Speed",
+          "flat": 0.5
+        },
+        "movementSpeed": {
+          "label": "Movement Speed",
+          "flat": 0.4
+        },
+        "armorPenetration": {
+          "label": "Armor Penetration",
+          "flat": 0.2
+        },
+        "defenseBreak": {
+          "label": "Defense Break",
+          "flat": 0.2
+        },
+        "reflexTime": {
+          "label": "Reflex Time",
+          "flat": 0.4
+        },
+        "criticalEvasion": {
+          "label": "Critical Evasion",
+          "flat": 0.2
+        },
+        "fallDamage": {
+          "label": "Fall Damage Reduction",
+          "flat": 0.2
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/agility.png",
@@ -335,7 +495,7 @@
       "description": "Balanced combat stats with penetration abilities",
       "color": "#34495e",
       "icon": "icons/sigils/tactics.png",
-      "emoji": "📜",
+      "emoji": "\ud83d\udcdc",
       "gains": {
         "health": {
           "label": "Health",
@@ -344,7 +504,8 @@
         },
         "mana": {
           "label": "Mana",
-          "percent": 8.2
+          "percent": 8.2,
+          "flat": 0
         },
         "stamina": {
           "label": "Stamina",
@@ -364,6 +525,34 @@
           "label": "Block Chance",
           "flat": 0.27,
           "percent": 0.8
+        },
+        "armorPenetration": {
+          "label": "Armor Penetration",
+          "flat": 0.4
+        },
+        "blockPenetration": {
+          "label": "Block Penetration",
+          "flat": 0.35
+        },
+        "defenseBreak": {
+          "label": "Defense Break",
+          "flat": 0.4
+        },
+        "cooldownReduction": {
+          "label": "Cooldown Reduction",
+          "flat": 0.3
+        },
+        "comboCooldownRed": {
+          "label": "Combo Cooldown Reduction",
+          "flat": 0.25
+        },
+        "statusEffect": {
+          "label": "Status Effect Power",
+          "flat": 0.25
+        },
+        "cdrResist": {
+          "label": "CDR Resist",
+          "flat": 0.15
         }
       },
       "iconCdn": "https://assets.grudge-studio.com/icons/sigils/tactics.png",
@@ -371,10 +560,49 @@
     }
   ],
   "resourcePools": [
-    { "id": "health", "label": "Health", "abbrev": "HP", "scope": "character", "from": ["strength", "vitality", "endurance"] },
-    { "id": "mana", "label": "Mana", "abbrev": "MP", "scope": "character", "from": ["intellect", "wisdom"] },
-    { "id": "stamina", "label": "Stamina", "abbrev": "SP", "scope": "character", "from": ["endurance", "vitality", "agility"] },
-    { "id": "armor", "label": "Armour", "abbrev": "AR", "scope": "character", "from": ["endurance", "vitality"], "note": "Defense-derived armour rating, not a 9th attribute" }
+    {
+      "id": "health",
+      "label": "Health",
+      "abbrev": "HP",
+      "scope": "character",
+      "from": [
+        "strength",
+        "vitality",
+        "endurance"
+      ]
+    },
+    {
+      "id": "mana",
+      "label": "Mana",
+      "abbrev": "MP",
+      "scope": "character",
+      "from": [
+        "intellect",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "stamina",
+      "label": "Stamina",
+      "abbrev": "SP",
+      "scope": "character",
+      "from": [
+        "endurance",
+        "vitality",
+        "agility"
+      ]
+    },
+    {
+      "id": "armor",
+      "label": "Armour",
+      "abbrev": "AR",
+      "scope": "character",
+      "from": [
+        "endurance",
+        "vitality"
+      ],
+      "note": "Defense-derived armour rating, not a 9th attribute"
+    }
   ],
   "needPools": [
     {
@@ -383,8 +611,14 @@
       "abbrev": "O2",
       "scope": "character",
       "base": 80,
-      "gains": { "endurance": 2, "vitality": 1 },
-      "drainPerSec": { "underwater": 8, "surfaceRegen": 12 },
+      "gains": {
+        "endurance": 2,
+        "vitality": 1
+      },
+      "drainPerSec": {
+        "underwater": 8,
+        "surfaceRegen": 12
+      },
       "note": "Need pool. Not an allocation attribute. Max from END/VIT."
     },
     {
@@ -393,7 +627,9 @@
       "abbrev": "HU",
       "scope": "character",
       "base": 100,
-      "gains": { "vitality": 1.5 },
+      "gains": {
+        "vitality": 1.5
+      },
       "drainPerSec": 0.15,
       "restore": "bag food consumable",
       "note": "Need pool. Restore from account bag food. Not a 9th ATTR."
@@ -404,7 +640,10 @@
       "abbrev": "TH",
       "scope": "character",
       "base": 80,
-      "gains": { "endurance": 1.2, "vitality": 0.5 },
+      "gains": {
+        "endurance": 1.2,
+        "vitality": 0.5
+      },
       "drainPerSec": 0.22,
       "restore": "bag water / bucket",
       "note": "Need pool. Restore from account bag drink. Not a 9th ATTR."
@@ -415,7 +654,7 @@
     "write": "POST /api/characters/:id/progress",
     "scope": "character UUID",
     "fields": {
-      "attributes": "8 allocation ids (strength…tactics)",
+      "attributes": "8 allocation ids (strength\u2026tactics)",
       "unspentAttributePoints": "remaining 160-point pool",
       "stats": "current/max health mana stamina armor oxygen hunger thirst + 37 derived"
     },
@@ -538,11 +777,14 @@
     }
   },
   "combatFormulas": {
-    "mitigation": "Damage Taken = Incoming × (100 - √Defense) / 100",
-    "block": "IF Random < Block Chance → Damage = Damage × (1 - Block Factor)",
-    "critical": "IF Random < Crit Chance → Damage = Damage × Crit Factor (blocked hits cannot crit)",
+    "mitigation": "Damage Taken = Incoming \u00d7 (100 - \u221aDefense) / 100",
+    "block": "IF Random < Block Chance \u2192 Damage = Damage \u00d7 (1 - Block Factor)",
+    "critical": "IF Random < Crit Chance \u2192 Damage = Damage \u00d7 Crit Factor (blocked hits cannot crit)",
     "debuff": "Success = clamp(Accuracy - Resistance, 5%, 95%)"
   },
   "iconSourceOfTruth": "icons/sigils/{id}.png",
-  "iconRule": "Warlords Era attributes MUST use only C:/Users/nugye/Pictures/sigils/sigils (synced to icons/sigils). No other icon packs for ATTR ids."
+  "iconRule": "Warlords Era attributes MUST use only C:/Users/nugye/Pictures/sigils/sigils (synced to icons/sigils). No other icon packs for ATTR ids.",
+  "notes": {
+    "secondaryStatGains": "v2.2.0 extends attribute.gains to cover all 37 UI derived stats. Core combat gains (health/mana/stamina/damage/defense/block/blockEffect/criticalChance/criticalDamage/accuracy/resistance) remain from WCS attributeSystem.ts. Additional gains were filled for builder parity; armor remains defense-derived in calculators."
+  }
 }
