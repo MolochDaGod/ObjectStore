@@ -112,8 +112,8 @@
       Undead:    { bonuses:{intellect:2,wisdom:3}, desc:'Legion — Dark sorcery' },
     };
 
-    // Bases aligned with WCS attributeSystem defaults (UI % units for chance/factor stats).
-    const BASE_STATS = { health:250, mana:100, stamina:100, damage:10, defense:0,
+    // Fallback only until master-attributes.json loads (ObjectStore SSOT: builderDefaults).
+    let BASE_STATS = { health:250, mana:100, stamina:100, damage:10, defense:0,
       block:0, blockEffect:30, evasion:0, accuracy:50, criticalChance:5, criticalDamage:50,
       attackSpeed:0, movementSpeed:0, resistance:0, cdrResist:0, defenseBreakResist:0,
       armorPenetration:0, blockPenetration:0, defenseBreak:0, drainHealth:0, manaRegen:0,
@@ -127,14 +127,15 @@
       'abilityCost','spellAccuracy','stagger','ccResistance','damageReduction','bleedResist',
       'statusEffect','spellblock','dodge','reflexTime','criticalEvasion','fallDamage','comboCooldownRed']);
 
-    const RESOURCE_STATS = new Set(['health', 'mana', 'stamina', 'damage', 'defense', 'armor']);
-
     let STAT_CAPS = {};
 
     async function init() {
-      const data = await fetch('./api/v1/master-attributes.json').then(r => r.json());
+      const data = await fetch('./api/v1/master-attributes.json', { cache: 'no-cache' }).then(r => r.json());
       ATTR_DATA = data.attributes;
       STAT_CAPS = data.statCaps || {};
+      if (data.builderDefaults && typeof data.builderDefaults === 'object') {
+        BASE_STATS = { ...BASE_STATS, ...data.builderDefaults };
+      }
       ATTR_DATA.forEach(a => attrs[a.id] = 0);
       renderAll();
     }
@@ -158,6 +159,36 @@
       return 25 + 12.5 + (raw - 50) * 0.25;
     }
 
+    function capMaxForStat(key, cap) {
+      if (!cap) return null;
+      if (key === 'criticalDamage') {
+        // UI stores bonus-% (50 = +50% = 1.5×). Prefer explicit uiBonusPercentMax; else convert engine ×.
+        if (cap.uiBonusPercentMax != null) return Number(cap.uiBonusPercentMax);
+        const eng = Number(cap.engineMultiplierMax != null ? cap.engineMultiplierMax : cap.value);
+        if (Number.isFinite(eng) && eng > 1) return (eng - 1) * 100;
+      }
+      let max = Number(cap.value);
+      if (!Number.isFinite(max)) return null;
+      // Fraction caps (0–1) → UI percentage points.
+      if (PERCENT_STATS.has(key) && max <= 1) max *= 100;
+      return max;
+    }
+
+    function applyStatCaps(stats) {
+      Object.entries(STAT_CAPS).forEach(([key, cap]) => {
+        if (stats[key] === undefined) return;
+        const max = capMaxForStat(key, cap);
+        if (max == null) return;
+        stats[key] = Math.min(stats[key], max);
+      });
+      return stats;
+    }
+
+    function deriveArmor(stats) {
+      stats.armor = Math.floor(Math.max(0, stats.defense) * 0.35);
+      return stats;
+    }
+
     function calculateStats() {
       const stats = { ...BASE_STATS };
       // Snapshot bases for percent-of-base gains (WCS: flat*eff + base*percent*eff).
@@ -172,26 +203,16 @@
           const flatGain = g.flat !== undefined ? Number(g.flat) : Number(g.value || 0);
           const pct = Number(g.percent || 0);
           const baseVal = bases[key] || 0;
-          // Percent is stored as UI percentage-of-base per point (e.g. 0.8 = 0.8% of base).
-          const pctBase = baseVal > 0 ? baseVal : (RESOURCE_STATS.has(key) ? 100 : 1);
+          // Percent-of-base only when the configured base is positive (no invented fallback bases).
           const flatPart = (Number.isFinite(flatGain) ? flatGain : 0) * effPts;
-          const pctPart = pctBase * (pct / 100) * effPts;
+          const pctPart = (baseVal > 0 && pct) ? baseVal * (pct / 100) * effPts : 0;
           const add = flatPart + pctPart;
           stats[key] += Number.isFinite(add) ? add : 0;
         });
       });
 
       // Armor is defense-derived (master-attributes resourcePools), not a 9th ATTR.
-      stats.armor = Math.floor(Math.max(0, stats.defense) * 0.35);
-
-      // Apply published caps (statCaps values are 0–1 fractions for % stats).
-      Object.entries(STAT_CAPS).forEach(([key, cap]) => {
-        if (stats[key] === undefined || !cap || cap.value === undefined) return;
-        let max = Number(cap.value);
-        if (!Number.isFinite(max)) return;
-        if (PERCENT_STATS.has(key) && max <= 1) max *= 100;
-        stats[key] = Math.min(stats[key], max);
-      });
+      deriveArmor(stats);
 
       // Tactics global bonus uses effective points (non-pool combat stats).
       if (tacticsEff > 0) {
@@ -201,9 +222,11 @@
             stats[k] *= (1 + bonus / 100);
           }
         });
-        // Re-derive armor after tactics scales defense.
-        stats.armor = Math.floor(Math.max(0, stats.defense) * 0.35);
+        deriveArmor(stats);
       }
+
+      // Caps after tactics + armor so exported/UI values respect published limits.
+      applyStatCaps(stats);
       return stats;
     }
 
@@ -219,7 +242,8 @@
 
     function calculateCombatPower(stats) {
       const ehp = stats.health * (1 + (stats.defense / 100)) * (1 + (stats.resistance / 100));
-      const dps = (stats.damage + 10) * (1 + (stats.criticalChance / 100) * (stats.criticalDamage / 100)) * (1 + (stats.attackSpeed / 100));
+      // damage already includes builderDefaults base (10); do not add another flat 10.
+      const dps = (stats.damage) * (1 + (stats.criticalChance / 100) * (stats.criticalDamage / 100)) * (1 + (stats.attackSpeed / 100));
       const utility = (stats.cooldownReduction * 2) + (stats.manaRegen * 10) + (stats.movementSpeed * 2);
       return Math.floor((ehp * 0.4) + (dps * 2.5) + (utility * 5));
     }
@@ -404,10 +428,9 @@
             const flatGain = g.flat !== undefined ? Number(g.flat) : Number(g.value || 0);
             const pct = Number(g.percent || 0);
             const baseVal = BASE_STATS[k] || 0;
-            const pctBase = baseVal > 0 ? baseVal : (RESOURCE_STATS.has(k) ? 100 : 1);
-            const total = flatGain * eff + pctBase * (pct / 100) * eff;
+            const total = flatGain * eff + ((baseVal > 0 && pct) ? baseVal * (pct / 100) * eff : 0);
             const parts = [`+${total.toFixed(2)}${isPercent ? '%' : ''}`];
-            if (pct) parts.push(`incl. ${pct}%/pt of base`);
+            if (pct && baseVal > 0) parts.push(`incl. ${pct}%/pt of base`);
             return `${g.label || k}: ${parts.join(' ')}`;
           }).join(' | ') : '';
           const drTag = pts > 25 ? ` <span style="color:${drPct<75?'#ef4444':'#fbbf24'};font-size:0.75em">DR:${drPct}%</span>` : '';

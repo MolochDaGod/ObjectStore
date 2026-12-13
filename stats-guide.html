@@ -171,9 +171,9 @@
     const CDN = 'https://assets.grudge-studio.com';
     const PERCENT_STATS = new Set(['block','blockEffect','evasion','accuracy','criticalChance','criticalDamage',
       'attackSpeed','movementSpeed','resistance','cdrResist','defenseBreakResist','armorPenetration',
-      'blockPenetration','defenseBreak','drainHealth','drainMana','cooldownReduction','abilityCost','spellAccuracy',
-      'stagger','ccResistance','damageReduction','bleedResist','statusEffect','spellblock','dodge',
-      'reflexTime','criticalEvasion','fallDamage','comboCooldownRed']);
+      'blockPenetration','defenseBreak','drainHealth','manaRegen','healthRegen','drainMana','cooldownReduction',
+      'abilityCost','spellAccuracy','stagger','ccResistance','damageReduction','bleedResist','statusEffect',
+      'spellblock','dodge','reflexTime','criticalEvasion','fallDamage','comboCooldownRed']);
 
     async function init() {
       const data = await fetch('./api/v1/master-attributes.json').then(r => r.json());
