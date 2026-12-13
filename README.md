@@ -208,7 +208,7 @@ End-to-end weapon prefab pipeline joins **ITEM-*** UUIDs, **SKIL-*** bindings, R
 
 **Live:** https://info.grudge-studio.com/character-builder.html · **Source:** `character-builder.html` · **Data:** `/api/v1/master-attributes.json`
 
-The builder loads the 8 ATTR gains from ObjectStore and computes all **37** secondary stats live when attributes, class, or race change.
+The builder loads the 8 ATTR gains and computes all **37** secondary stats live when attributes, class, or race change.
 
 | Piece | Where / how |
 |-------|-------------|
@@ -220,7 +220,9 @@ The builder loads the 8 ATTR gains from ObjectStore and computes all **37** seco
 | **Armor** | `armor = floor(defense × 0.35)` (defense-derived; not a 9th ATTR) |
 | **Caps** | `statCaps` applied **after** Tactics + armor; `criticalDamage` uses UI bonus-% (`uiBonusPercentMax` 200 = 3×) |
 
-**Deploy (`info.grudge-studio.com`):** Vercel project **`objectstore-grudge`** auto-deploys Production on push/merge to `main` (`vercel.json`). No manual `vercel --prod` needed for this HTML surface. Legacy GitHub Pages (`gh-pages` / `npm run deploy:pages`) is separate and not the live info host; AGENTS notes account-level Actions may be disabled.
+**Data host for this page:** `character-builder.html` fetches **relative** `./api/v1/master-attributes.json` from the **info** origin (Vercel static copy of this repo), not from the Worker catalog SSOT at `objectstore.grudge-studio.com`. Updating builder math/data means shipping the HTML + JSON together via the info deploy below. Keep the Worker catalog in sync separately with a Worker/`wrangler` ship when other apps need the same JSON from `objectstore…`.
+
+**Deploy (`info.grudge-studio.com`):** Vercel project **`objectstore-grudge`** auto-deploys Production on push/merge to `main` (`vercel.json`). No manual `vercel --prod` for this HTML surface. Legacy GitHub Pages (`gh-pages` / `scripts/deploy-gh-pages.mjs`) is a separate mirror (`molochdagod.github.io/ObjectStore`), not the live info host.
 
 **T0 starter pattern** (15 crafting starters — no tier upgrades):
 
