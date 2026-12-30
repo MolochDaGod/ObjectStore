@@ -142,8 +142,8 @@ function buildStats() {
       weapons: pickTotal(masterWeapons, 'totalWeapons', 'total') || countWeapons(weapons) || countMasterItems(masterWeapons),
       armor: pickTotal(masterArmor, 'totalArmor', 'total') || countMasterItems(masterArmor),
       materials:
-        pickTotal(masterMaterials, 'totalMaterials', 'total') ||
         countArray(materials, 'materials') ||
+        pickTotal(masterMaterials, 'totalMaterials', 'total') ||
         countMasterItems(masterMaterials),
       consumables: pickTotal(masterConsumables, 'totalConsumables', 'total') || countMasterItems(masterConsumables),
       enemies: pickTotal(enemies, 'total', 'totalEnemies') || countCategorized(enemies) || countArray(enemies, 'enemies'),
@@ -183,7 +183,6 @@ function formatStatsHtml(stats) {
     `<li><strong>${t.factionUnits.toLocaleString()} Faction Units</strong> for RTS game mode</li>`,
     `<li><strong>${t.masterItems.toLocaleString()} Master Items</strong> with GRUDGE UUIDs (<code class="inline-code">master-items.json</code>)</li>`,
     `<li><strong>${t.registryEntries.toLocaleString()} Registry Entries</strong> in <code class="inline-code">master-registry.json</code></li>`,
-    `<li><strong>${t.unifiedItems.toLocaleString()} Unified Items</strong> in items-database.json (browser UI)</li>`,
     `<li><strong>${t.spriteCharacters.toLocaleString()} Animated Characters</strong> in sprite-characters.json</li>`,
     `<li><strong>${t.apiEndpoints.toLocaleString()} API Endpoints</strong> — static JSON under <code class="inline-code">/api/v1/</code>, no auth required</li>`,
   ];

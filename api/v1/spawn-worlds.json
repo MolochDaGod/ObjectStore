@@ -1,0 +1,194 @@
+{
+  "id": "spawn-worlds",
+  "version": "2026-12-29",
+  "title": "Grudge Studio worlds on Spawn — address, appId, worldId, era",
+  "docs": [
+    "https://info.grudge-studio.com/docs#spawn-ids",
+    "docs/SPAWN_GRUDGE_SHARE_PHASE1.md"
+  ],
+  "identityContract": "/api/v1/spawn-grudge-identity-contract.json",
+  "shareMatrix": "/api/v1/spawn-grudge-share-matrix.json",
+  "resolve": "GET https://www.spawn.co/api/resolve-adventure?address=@owner/slug",
+  "verifiedWith": "resolve-adventure",
+  "verifiedAt": "2026-12-29",
+  "ids": {
+    "address": "@owner/slug. Readable, can be renamed. Use in links.",
+    "appId": "UUID of the game. Publish calls take it.",
+    "worldId": "UUID of the world. Agent access, docs, logs and assets take it. Store this one.",
+    "spawnUserId": "UUID of a Spawn account. Bound to a Grudge account as users.spawn_user_id."
+  },
+  "law": [
+    "Spawn IDs are not Grudge IDs. Never pass a worldId, appId or Spawn userId as characterId.",
+    "era null means no era has been assigned. Do not guess one from the name."
+  ],
+  "worlds": [
+    {
+      "address": "@survival/grudges",
+      "name": "Grudges",
+      "appId": "3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d",
+      "worldId": "e51b543f-7c9f-488f-9d48-9bcde5cd9ee0",
+      "era": "voxel",
+      "eraStatus": "contract",
+      "play": "https://www.spawn.co/@survival/grudges",
+      "note": "Locked to era=voxel. Full game is grudges.grudge-studio.com; the Spawn world is a separate room."
+    },
+    {
+      "address": "@survival/nexus-nemesis-season-1",
+      "name": "Nexus Nemesis: Season 1",
+      "appId": "cee9f535-4f05-48c1-bd4a-31e438df3484",
+      "worldId": "f2c48349-5890-4a2b-a3fa-c411c4c5d2a2",
+      "era": "nexus",
+      "eraStatus": "contract",
+      "play": "https://www.spawn.co/@survival/nexus-nemesis-season-1",
+      "note": "Card game. Play links use ?era=nexus."
+    },
+    {
+      "address": "@survival/nexus-nemesis-season-1-2",
+      "name": "Nexus Nemesis: Season 1",
+      "appId": "b3019635-c6f1-42b7-914e-7ca263d1ccf0",
+      "worldId": "d5cfccfd-cfd6-49df-8d9a-e1c5c61a02c2",
+      "era": "nexus",
+      "eraStatus": "copy",
+      "play": "https://www.spawn.co/@survival/nexus-nemesis-season-1-2",
+      "note": "Second world with the same name. Address it by worldId, never by name."
+    },
+    {
+      "address": "@survival/grudge-links",
+      "name": "Grudge Links",
+      "appId": "0eab05fa-f4ba-4678-bd2d-ca7b9c9b5503",
+      "worldId": "6377c9c1-e86c-4ca2-8176-2c91cee1bb96",
+      "era": "nexus",
+      "eraStatus": "contract",
+      "play": "https://www.spawn.co/@survival/grudge-links",
+      "note": "Cards and golf. Ledger: nemesis_gbux."
+    },
+    {
+      "address": "@racalvin/grudge-warlords",
+      "name": "Grudge Warlords",
+      "appId": "a27d3ad2-42e3-425b-99c9-a5b78059342a",
+      "worldId": "591fc04c-b7fc-4d47-a1bb-040de3321d27",
+      "era": "warlords",
+      "eraStatus": "contract",
+      "play": "https://www.spawn.co/@racalvin/grudge-warlords",
+      "note": "Ledger: fleet_bag_gbux."
+    },
+    {
+      "address": "@racalvin/grudge-warlords-bonefield",
+      "name": "Grudge Warlords: Bonefield",
+      "appId": "baceac85-0466-4f12-849c-a642b2c09677",
+      "worldId": "c73c47af-1977-4681-92ca-d678878bbf03",
+      "era": "warlords",
+      "eraStatus": "source",
+      "play": "https://www.spawn.co/@racalvin/grudge-warlords-bonefield",
+      "note": "Source of the Warlords attribute sheet used by the Spawn Codex."
+    },
+    {
+      "address": "@racalvin/game-18",
+      "name": "Den (unnamed on Spawn)",
+      "appId": "8f639e25-bd5b-403d-a372-529b5c23faff",
+      "worldId": "80062355-952d-4e40-9b55-862e527a763c",
+      "era": "shared",
+      "eraStatus": "source",
+      "play": "https://www.spawn.co/@racalvin/game-18",
+      "note": "The den. Holds the Spawn 7 mods grudge-codex-7, grudge-warlords-7 and grudge-fps-7. @racalvin/den resolves to the same world."
+    },
+    {
+      "address": "@racalvin/grudge-lords",
+      "name": "Grudge Lords",
+      "appId": "88ee41ca-909c-4adf-a1e9-0a5af3505ce6",
+      "worldId": "265ae0c1-6445-4fd0-807e-58e763734c25",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/grudge-lords"
+    },
+    {
+      "address": "@racalvin/grudge-boarders",
+      "name": "Grudge Boarders",
+      "appId": "cfbe9981-86c5-49b9-9c8c-eb01ab5192de",
+      "worldId": "ef307a7e-4dbb-4f14-a884-bd274f5b72df",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/grudge-boarders"
+    },
+    {
+      "address": "@racalvin/betta-warlords-abyssia",
+      "name": "Betta Warlords: Abyssia",
+      "appId": "4dc5ac6f-975b-4461-b551-d6557f82c4b3",
+      "worldId": "3105ced0-4dcd-47d8-abc2-3e587a6a43ab",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/betta-warlords-abyssia"
+    },
+    {
+      "address": "@racalvin/armada",
+      "name": "Armada",
+      "appId": "5a8dae79-3609-4c0b-b757-737367bcab3e",
+      "worldId": "6b997b44-ca10-42e7-9062-bce1bb84d86e",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/armada"
+    },
+    {
+      "address": "@racalvin/terrain-grudges",
+      "name": "Terrain Grudges",
+      "appId": "8a9a83eb-9bec-4f0c-b7a9-0fc90aaa1ad1",
+      "worldId": "6a19c98c-d68e-40c9-95aa-52393ce486ce",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/terrain-grudges"
+    },
+    {
+      "address": "@racalvin/smash-game-bellfall",
+      "name": "Smash Game: Bellfall",
+      "appId": "a4e2921c-caef-45f0-8517-224c2621d488",
+      "worldId": "c38b9916-ba19-4ead-801a-9452adea9b70",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@racalvin/smash-game-bellfall"
+    },
+    {
+      "address": "@survival/grudge-rush",
+      "name": "Grudge Rush",
+      "appId": "8868b43e-c3f9-47de-a950-370025a5c5a7",
+      "worldId": "a87b98fb-dcb4-463e-8b70-8b2704238f38",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@survival/grudge-rush"
+    },
+    {
+      "address": "@survival/grudge-game-box-ggb",
+      "name": "Grudge Game Box - GGB",
+      "appId": "6ac4ca44-c83d-4cd2-982d-7cc667b9b0a1",
+      "worldId": "e9c3dd60-3c71-45a4-a1f1-d200c5d5c763",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@survival/grudge-game-box-ggb"
+    },
+    {
+      "address": "@survival/pirate-king-cloud-tide",
+      "name": "Pirate King: Cloud Tide",
+      "appId": "055005cb-62b4-4b01-b65c-0b8e4ff0a21f",
+      "worldId": "ab86ccfc-2ab4-44f3-b4cf-cac99dcac3bd",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@survival/pirate-king-cloud-tide"
+    },
+    {
+      "address": "@survival/spawn-skate",
+      "name": "SPAWN SKATE",
+      "appId": "38d42f62-675b-402b-977d-44552466f05e",
+      "worldId": "aa7ac61f-2873-4c75-b3d6-71f22f221c8e",
+      "era": null,
+      "eraStatus": "unassigned",
+      "play": "https://www.spawn.co/@survival/spawn-skate"
+    }
+  ],
+  "unresolved": [
+    {
+      "address": "@survival/grudge-warlords-open-water",
+      "listedIn": "/api/v1/spawn-grudge-share-matrix.json",
+      "result": "not_found",
+      "checkedAt": "2026-12-29"
+    }
+  ]
+}
