@@ -1,6 +1,6 @@
 {
   "id": "spawn-worlds",
-  "version": "2026-12-29",
+  "version": "2026-12-31",
   "title": "Grudge Studio worlds on Spawn — address, appId, worldId, era",
   "docs": [
     "https://info.grudge-studio.com/docs#spawn-ids",
@@ -19,7 +19,7 @@
   },
   "law": [
     "Spawn IDs are not Grudge IDs. Never pass a worldId, appId or Spawn userId as characterId.",
-    "era null means no era has been assigned. Do not guess one from the name."
+    "era null means the world has no era: eraStatus library is a mod or library for any era, eraStatus unassigned is not decided yet. Do not guess one from the name."
   ],
   "worlds": [
     {
@@ -97,8 +97,8 @@
       "name": "Grudge Lords",
       "appId": "88ee41ca-909c-4adf-a1e9-0a5af3505ce6",
       "worldId": "265ae0c1-6445-4fd0-807e-58e763734c25",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "warlords",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@racalvin/grudge-lords"
     },
     {
@@ -106,8 +106,8 @@
       "name": "Grudge Boarders",
       "appId": "cfbe9981-86c5-49b9-9c8c-eb01ab5192de",
       "worldId": "ef307a7e-4dbb-4f14-a884-bd274f5b72df",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "nexus",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@racalvin/grudge-boarders"
     },
     {
@@ -115,8 +115,8 @@
       "name": "Betta Warlords: Abyssia",
       "appId": "4dc5ac6f-975b-4461-b551-d6557f82c4b3",
       "worldId": "3105ced0-4dcd-47d8-abc2-3e587a6a43ab",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "warlords",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@racalvin/betta-warlords-abyssia"
     },
     {
@@ -134,16 +134,17 @@
       "appId": "8a9a83eb-9bec-4f0c-b7a9-0fc90aaa1ad1",
       "worldId": "6a19c98c-d68e-40c9-95aa-52393ce486ce",
       "era": null,
-      "eraStatus": "unassigned",
-      "play": "https://www.spawn.co/@racalvin/terrain-grudges"
+      "eraStatus": "library",
+      "play": "https://www.spawn.co/@racalvin/terrain-grudges",
+      "note": "Mods and libraries for other games. Belongs to no single era."
     },
     {
       "address": "@racalvin/smash-game-bellfall",
       "name": "Smash Game: Bellfall",
       "appId": "a4e2921c-caef-45f0-8517-224c2621d488",
       "worldId": "c38b9916-ba19-4ead-801a-9452adea9b70",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "warlords",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@racalvin/smash-game-bellfall"
     },
     {
@@ -151,8 +152,8 @@
       "name": "Grudge Rush",
       "appId": "8868b43e-c3f9-47de-a950-370025a5c5a7",
       "worldId": "a87b98fb-dcb4-463e-8b70-8b2704238f38",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "nexus",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@survival/grudge-rush"
     },
     {
@@ -161,8 +162,9 @@
       "appId": "6ac4ca44-c83d-4cd2-982d-7cc667b9b0a1",
       "worldId": "e9c3dd60-3c71-45a4-a1f1-d200c5d5c763",
       "era": null,
-      "eraStatus": "unassigned",
-      "play": "https://www.spawn.co/@survival/grudge-game-box-ggb"
+      "eraStatus": "library",
+      "play": "https://www.spawn.co/@survival/grudge-game-box-ggb",
+      "note": "Mods and libraries for other games. Belongs to no single era."
     },
     {
       "address": "@survival/pirate-king-cloud-tide",
@@ -178,8 +180,8 @@
       "name": "SPAWN SKATE",
       "appId": "38d42f62-675b-402b-977d-44552466f05e",
       "worldId": "aa7ac61f-2873-4c75-b3d6-71f22f221c8e",
-      "era": null,
-      "eraStatus": "unassigned",
+      "era": "nexus",
+      "eraStatus": "owner",
       "play": "https://www.spawn.co/@survival/spawn-skate"
     }
   ],
