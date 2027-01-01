@@ -3,7 +3,8 @@
  * Keep https://info.grudge-studio.com/docs in sync with canonical api/v1 data.
  *
  * - Writes docs/canonical-manifest.json (machine-readable index of all endpoints)
- * - Refreshes the overview stats block in docs/index.html
+ * - Refreshes the overview stats block and the Spawn worlds table in docs/index.html
+ * - Builds lore.json and spell-book.json (scripts/build-books.mjs)
  *
  * Run automatically on api/v1/** changes via .github/workflows/update-registry.yml
  * and manually: npm run sync:docs
@@ -12,6 +13,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
+import { writeBooks } from './build-books.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -189,6 +191,21 @@ function formatStatsHtml(stats) {
   return lines.join('\n        ');
 }
 
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+/** Studio worlds table: one source, api/v1/spawn-worlds.json. Never edit the rows in the page. */
+function formatWorldsHtml(data) {
+  const key = (w) => w.era || (w.eraStatus === 'library' ? 'library' : 'unset');
+  const label = { library: 'mods and libraries', unset: 'not set', shared: 'all eras' };
+  const keys = ['warlords', 'nexus', 'voxel', 'armada', 'shared', 'library', 'unset'].filter((k) => data.worlds.some((w) => key(w) === k));
+  const n = (k) => data.worlds.filter((w) => key(w) === k).length;
+  const id = (name, v) => `<span>${name}</span> <button type="button" class="copy-id" data-copy="${esc(v)}" title="Copy ${name} ID">${esc(v)}</button>`;
+  const chips = [`<button type="button" class="chip on" data-era="" aria-pressed="true">All ${data.worlds.length}</button>`,
+    ...keys.map((k) => `<button type="button" class="chip era-${k}" data-era="${k}" aria-pressed="false">${label[k] || k} ${n(k)}</button>`)];
+  const rows = data.worlds.map((w) => `<tr data-era="${key(w)}"><td><a href="${esc(w.play)}">${esc(w.name)}</a><br><small>${esc(w.address)}</small></td><td><span class="era era-${key(w)}">${label[key(w)] || w.era}</span></td><td class="ids">${id('app', w.appId)}<br>${id('world', w.worldId)}</td></tr>`);
+  return `<div class="chips" id="worldChips" role="group" aria-label="Filter worlds by era">\n        ${chips.join('\n        ')}\n      </div>\n      <div class="scroll"><table class="worlds" id="worldTable">\n        <tr><th>World</th><th>Era</th><th>IDs (select to copy)</th></tr>\n        ${rows.join('\n        ')}\n      </table></div>`;
+}
+
 function patchDocsIndex(stats) {
   let html = readFileSync(DOCS_INDEX, 'utf8');
   const statsBlock = formatStatsHtml(stats);
@@ -203,6 +220,11 @@ function patchDocsIndex(stats) {
     /<!-- CANONICAL_META:START -->[\s\S]*?<!-- CANONICAL_META:END -->/,
     `<!-- CANONICAL_META:START -->\n    <link rel="canonical" href="${CANONICAL_URL}">\n    <meta name="grudge-canonical-generated" content="${stats.generated}">\n    <!-- CANONICAL_META:END -->`,
   );
+
+  const worlds = loadJSON('spawn-worlds.json');
+  if (!worlds || !html.includes('SPAWN_WORLDS:START')) throw new Error('spawn-worlds.json or its SPAWN_WORLDS markers are missing');
+  html = html.replace(/<!-- SPAWN_WORLDS:START -->[\s\S]*?<!-- SPAWN_WORLDS:END -->/,
+    () => `<!-- SPAWN_WORLDS:START -->\n      ${formatWorldsHtml(worlds)}\n      <!-- SPAWN_WORLDS:END -->`);
 
   if (!html.includes('CANONICAL_STATS:START')) {
     throw new Error('docs/index.html missing CANONICAL_STATS markers — add them around the overview <ul>');
@@ -252,11 +274,14 @@ function assertCatalogBases(catalog) {
 }
 
 function main() {
-  const stats = buildStats();
-  const catalog = buildCatalog(stats);
+  const { lore, book } = writeBooks(ROOT);
+  // Write the catalog first, then hash: the manifest must describe the files as shipped.
+  const catalog = buildCatalog(buildStats());
   assertCatalogBases(catalog);
-  writeFileSync(MANIFEST_PATH, JSON.stringify(stats, null, 2) + '\n');
   writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 2) + '\n');
+  const stats = buildStats();
+  writeFileSync(MANIFEST_PATH, JSON.stringify(stats, null, 2) + '\n');
+  console.log(`[sync-docs] books → ${lore.totalHeroes} heroes, ${book.totalSpells} spells`);
   patchDocsIndex(stats);
   console.log(`[sync-docs] canonical manifest → ${MANIFEST_PATH}`);
   console.log(`[sync-docs] fleet catalog → ${CATALOG_PATH}`);

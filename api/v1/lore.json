@@ -1,7 +1,350 @@
 {
-  "gods": [],
-  "heroes": [],
-  "totalGods": 0,
-  "totalHeroes": 0,
-  "rawTextUrl": "https://raw.githubusercontent.com/MolochDaGod/ObjectStore/main/docs/loreHeroes.txt"
+  "version": "2.0.0",
+  "source": "docs/loreHeroes.txt",
+  "page": "https://info.grudge-studio.com/LORE.html",
+  "era": "warlords",
+  "world": "The realm consists of endless floating islands drifting through an infinite sky. At the edge of existence lies the Cosmic Waterfall - a void of pure entropy that slowly consumes islands, pulling them into oblivion. The closer to the Waterfall, the stronger the magic flows from the gods. The further away, the safer but weaker. All races struggle between power and survival in this eternal migration.",
+  "totalGods": 3,
+  "totalHeroes": 10,
+  "gods": [
+    {
+      "id": "odin",
+      "name": "Odin the All-Father",
+      "patronOf": "The Crusade (Humans, Barbarians)",
+      "domain": "War, Wisdom, Fate, Victory",
+      "artifacts": "Gungnir (cosmic spear), Ravens Huginn & Muninn, Wolves Geri & Freki",
+      "essence": "Gold lightning, celestial runes, one all-seeing eye",
+      "role": "Patron of warriors who seek victory through strength and strategy",
+      "blessing": "+25% combat damage, reveals enemy weaknesses",
+      "temples": "Mountain peaks near the Waterfall's edge"
+    },
+    {
+      "id": "madra",
+      "name": "Madra the Chaos Mother",
+      "patronOf": "The Legion (Orcs, Undead)",
+      "domain": "Entropy, Transformation, Destruction, Rebirth",
+      "artifacts": "The Void Crown, Arms of Infinite Reach, The Shatter Stone",
+      "essence": "Purple-black chaos storms, reality fractures",
+      "role": "Force of necessary destruction and evolution",
+      "blessing": "+30% chaos damage, chance to corrupt enemy abilities",
+      "temples": "Islands closest to the Waterfall (most dangerous)"
+    },
+    {
+      "id": "omni",
+      "name": "The Omni - the Eternal One",
+      "patronOf": "The Fabled (Elves, Dwarves)",
+      "domain": "Balance, Unity, Infinity, Harmony",
+      "artifacts": "Third Eye of Creation, Scales of Existence, The Unifying Light",
+      "essence": "Pure white-silver transcendent radiance",
+      "role": "Keeper of cosmic balance, prevents total annihilation",
+      "blessing": "+20% all resistances, healing amplification",
+      "temples": "Central islands, equidistant from Waterfall and outer rim"
+    }
+  ],
+  "heroes": [
+    {
+      "id": "aurion_radiant",
+      "name": "Aurion the Radiant",
+      "titles": [
+        "The Golden Dawn",
+        "Odin's Chosen Flame"
+      ],
+      "race": "Human",
+      "class": "Mage",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/human_mage.png",
+      "backstory": [
+        "Aurion was born during a solar eclipse on an island that would be consumed by the Waterfall three days later. His mother, a temple priestess of Odin, gave birth as golden light erupted from the sky - Odin himself marking the child. The entire village evacuated, but Aurion's first cry caused a beam of divine energy to shoot into the sky, temporarily pushing back the Waterfall's advance.",
+        "Raised in the Crusade's central temples, Aurion showed unprecedented magical aptitude. By age 12, he could channel pure solar energy. By 20, he had fought in the front lines of three Waterfall Retreats, saving countless refugees. Now at 34, he leads the Crusade's magical corps and is considered the most powerful human mage in living memory.",
+        "His burden is heavy - he knows his power comes from proximity to danger. The further from the Waterfall he goes, the weaker he becomes. So he stays near the edge, a guardian between oblivion and his people."
+      ],
+      "traits": "Noble, self-sacrificing, inspirational, secretly lonely",
+      "specialty": "Solar magic, healing light, divine smiting",
+      "weakness": "Dark magic, enclosed spaces, night combat",
+      "abilities": [
+        {
+          "name": "Dawn's Embrace",
+          "effect": "mass heal"
+        },
+        {
+          "name": "Solar Lance",
+          "effect": "piercing beam"
+        }
+      ],
+      "philosophy": "Light reveals truth, and truth defeats evil"
+    },
+    {
+      "id": "sigurd_unbreakable",
+      "name": "Sigurd the Unbreakable",
+      "titles": [
+        "The Mountain",
+        "Shield of the Crusade"
+      ],
+      "race": "Human",
+      "class": "Warrior",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/human_warrior.png",
+      "backstory": [
+        "Born to a blacksmith family on a mid-rim island, Sigurd grew up hammering steel. When the Legion attacked his home at age 16, he picked up his father's warhammer and single-handedly held the bridge while his village evacuated. He fought for three days without rest, breaking seven weapons before the enemy retreated. They called him \"Unbreakable\" - not for his armor, but his will.",
+        "Sigurd rose through Crusade ranks not through politics but pure battlefield prowess. He has never lost a duel. He has never abandoned a position. He has never broken a promise. His legendary stubbornness is both his greatest strength and his tragic flaw - he will die before retreating, even when retreat is the wise choice.",
+        "Now the Supreme Commander of Crusade ground forces, Sigurd faces his greatest challenge: teaching young warriors that true strength includes knowing when to fall back. He struggles with this lesson himself."
+      ],
+      "traits": "Stubborn, honorable, protective, secretly fears failure",
+      "specialty": "Defensive mastery, counter-attacks, shield techniques",
+      "weakness": "Magic (relies on armor), speed-based enemies",
+      "abilities": [
+        {
+          "name": "Unbreakable Stance",
+          "effect": "damage immunity"
+        },
+        {
+          "name": "Mountain's Wrath",
+          "effect": "AoE slam"
+        }
+      ],
+      "philosophy": "Stand firm. Strike true. Never yield."
+    },
+    {
+      "id": "kael_shadowblade",
+      "name": "Kael the Shadowblade",
+      "titles": [
+        "The Unseen",
+        "Odin's Whisper"
+      ],
+      "race": "Human",
+      "class": "Ranger/Assassin",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/human_ranger.png",
+      "backstory": [
+        "No one knows Kael's true origin - and that's intentional. He appeared in the Crusade's spy network fifteen years ago, already a master of shadows. Some whisper he was born in the Legion lands and defected. Others say he's actually three different people using one name. Kael encourages all rumors equally.",
+        "What IS known: he has prevented seventeen assassination attempts on Crusade leaders, mapped the interior of three Legion fortresses, and once stole a crown directly off an Orc warlord's head - replacing it with a Crusade banner.",
+        "Kael serves as the Crusade's intelligence master, but his methods trouble the more honorable leaders. He believes information is the true weapon, and he'll obtain it by any means necessary. His loyalty to the Crusade is absolute, but his morality is... flexible."
+      ],
+      "traits": "Mysterious, pragmatic, morally grey, protective of secrets",
+      "specialty": "Stealth assassination, poison, information warfare",
+      "weakness": "Direct confrontation, honor-bound duels",
+      "abilities": [
+        {
+          "name": "Shadow Step",
+          "effect": "teleport"
+        },
+        {
+          "name": "Marked for Death",
+          "effect": "execute"
+        }
+      ],
+      "philosophy": "The best fight is the one your enemy never sees coming."
+    },
+    {
+      "id": "theron_wildkin",
+      "name": "Theron Wildkin",
+      "titles": [
+        "The Primal Heart",
+        "Brother of Beasts"
+      ],
+      "race": "Human",
+      "class": "Worges (Beast-bonded)",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/human_worg.png",
+      "backstory": [
+        "Theron was lost in the Wildwood at age 5 when his village was attacked. A pack of dire wolves found him and, instead of killing him, adopted him. He lived as a wolf for twelve years, forgetting human speech entirely. When Crusade rangers found him, he attacked - defending his pack.",
+        "It took three years of patient work by an elderly druid to help Theron bridge both worlds. Now he walks between civilization and nature, translating for both. His wolf-brother Fenrix is not a pet but an equal partner - they share thoughts and even pain through their magical bond.",
+        "Theron struggles with human society's complexities. He finds politics confusing, lying incomprehensible, and cities suffocating. But he understands that to protect nature from the Waterfall and the Legion, he must work with humans."
+      ],
+      "traits": "Direct, loyal, protective of nature, struggles with subtlety",
+      "specialty": "Beast coordination, tracking, nature magic",
+      "weakness": "Fire, confined spaces, complex tactics",
+      "abilities": [
+        {
+          "name": "Pack Tactics",
+          "effect": "bonus with companion"
+        },
+        {
+          "name": "Feral Fury",
+          "effect": "transformation"
+        }
+      ],
+      "philosophy": "Hunt as a pack. Protect the pack. Be the pack."
+    },
+    {
+      "id": "thrax_savage",
+      "name": "Thrax the Savage",
+      "titles": [
+        "The Bloodstorm",
+        "Odin's Berserker"
+      ],
+      "race": "Barbarian",
+      "class": "Warrior",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/barbarian_warrior.png",
+      "backstory": [
+        "The Barbarian tribes were once enemies of the \"civilized\" Crusade. That changed when Thrax was born. A prophecy marked him: \"The Red Storm shall unite the axes with the swords, or all shall fall to the endless dark.\"",
+        "Thrax grew to be the strongest warrior his tribe had ever produced. At age 18, he challenged and defeated every tribal champion in single combat - not to rule, but to unite. He then marched alone to the Crusade capital and challenged their greatest warrior (Sigurd) to single combat for the right to speak.",
+        "The battle lasted seven hours. Neither won. Both collapsed, laughing. When they woke, Thrax simply said: \"Fight together good. Fight apart stupid. We ally now?\"",
+        "Now the Barbarian tribes stand with the Crusade, with Thrax as their voice. He struggles with politics and patience but understands the importance of unity."
+      ],
+      "traits": "Passionate, honest, loves battle, surprisingly wise",
+      "specialty": "Berserker rage, dual-wielding, intimidation",
+      "weakness": "Range attacks, magic, stopping once started",
+      "abilities": [
+        {
+          "name": "Blood Rage",
+          "effect": "damage boost, reduced defense"
+        },
+        {
+          "name": "Axe Storm",
+          "effect": "spinning attack"
+        }
+      ],
+      "philosophy": "FIGHT! BLEED! WIN! FEAST!"
+    },
+    {
+      "id": "grok_spiritcaller",
+      "name": "Grok Spiritcaller",
+      "titles": [
+        "The Spirit Walker",
+        "Voice of the Ancestors"
+      ],
+      "race": "Barbarian",
+      "class": "Mage (Shaman)",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/barbarian_mage.png",
+      "backstory": [
+        "Grok was born dead. For three minutes, his spirit wandered the ancestor realm before being pulled back by his grandmother's magic. He returned... different. He could see the spirits that guided his tribe, hear the ancestors whisper, and channel their power through wild, untamed magic.",
+        "Unlike structured Crusade mages, Grok's magic is chaotic and primal. He doesn't cast spells - he asks the spirits for help, and they respond in their own way. This makes him unpredictable but incredibly powerful. The spirits love him.",
+        "Grok serves as the bridge between the Barbarian spiritual traditions and the Crusade's structured faith in Odin. He teaches that all paths to the divine are valid, a philosophy that sometimes puts him at odds with Crusade priests."
+      ],
+      "traits": "Mystical, cryptic, wise, sees multiple realities",
+      "specialty": "Spirit summoning, chaotic magic, ancestor blessings",
+      "weakness": "Cold iron, skeptics (weakens spirit connection)",
+      "abilities": [
+        {
+          "name": "Ancestor's Wrath",
+          "effect": "summons warrior spirits"
+        },
+        {
+          "name": "Spirit Walk",
+          "effect": "temporary invulnerability"
+        }
+      ],
+      "philosophy": "The ancestors fight through me. We are many."
+    },
+    {
+      "id": "kira_fang",
+      "name": "Kira the Fang",
+      "titles": [
+        "The Alpha's Daughter",
+        "Moonbound"
+      ],
+      "race": "Barbarian",
+      "class": "Worges",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/barbarian_worg.png",
+      "backstory": [
+        "Kira's tribe are the Wolf Singers - Barbarians who have worshipped wolves since before recorded history. Each tribe member bonds with a wolf at birth; their souls are literally linked. When one dies, the other follows within days.",
+        "Kira's bond is unique. During a Waterfall surge that destroyed her tribe's home island, she and her wolf Shadowfang nearly died. In that moment of shared near- death, their souls fused more deeply than any bond before. Kira can now fully transform into a wolf, share Shadowfang's senses, and their minds are one.",
+        "She is the last of the Wolf Singers. Her quest is to rebuild her tribe by finding others worthy of the wolf bond. This makes her selective about allies but fiercely protective of those she accepts."
+      ],
+      "traits": "Loyal, selective, fierce, protective of pack",
+      "specialty": null,
+      "weakness": null,
+      "abilities": [],
+      "philosophy": null
+    },
+    {
+      "id": "vox_skyhunter",
+      "name": "Vox Skyhunter",
+      "titles": [
+        "The Eagle's Eye",
+        "Never-Miss Vox"
+      ],
+      "race": "Barbarian",
+      "class": "Ranger",
+      "faction": "The Crusade",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/barbarian_ranger.png",
+      "backstory": [
+        "Born on a cliff-edge island where the only food was flying creatures, Vox learned to shoot before he learned to walk. His tribe, the Skyhunters, are specialists in aerial combat - using gliders, grappling hooks, and incredible archery to hunt the massive sky-beasts that drift between islands.",
+        "Vox earned his name at age 14 when he shot down a Sky Leviathan - a creature the size of a small island - with a single arrow to its eye. The beast fell, providing his tribe with food for a year. He's been the tribe's champion hunter ever since.",
+        "His missing ear is a point of honor and shame. An Orc ranger named Vexol the Silent took it in their only encounter. Vox has sworn to hunt Vexol across every island until he reclaims his ear and takes both of Vexol's. This rivalry is legendary among rangers of all factions."
+      ],
+      "traits": "Competitive, patient (for shots), boastful, obsessive about rivalry",
+      "specialty": "Extreme range, aerial combat, trick shots",
+      "weakness": "Close combat, enclosed spaces",
+      "abilities": [
+        {
+          "name": "Sky Strike",
+          "effect": "impossible range shot"
+        },
+        {
+          "name": "Hunter's Mark",
+          "effect": "tracks target anywhere"
+        }
+      ],
+      "philosophy": "The best warrior never lets the enemy get close enough to fight."
+    },
+    {
+      "id": "gruk_skullcrusher",
+      "name": "Gruk Skullcrusher",
+      "titles": [
+        "The Annihilator",
+        "Madra's Fist"
+      ],
+      "race": "Orc",
+      "class": "Warrior",
+      "faction": "The Legion",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/orc_warrior.png",
+      "backstory": [
+        "Gruk was the runt of his litter - the smallest, weakest orc born to the Skullcrusher clan. By orc tradition, runts are left to die. But Gruk refused. He crawled back to camp. They threw him out. He crawled back. Seven times.",
+        "On the seventh return, the clan's warlord, impressed by his tenacity, gave him a chance: survive one night in the Bonefield alone. No weapons. No armor. The Bonefield was where the clan disposed of their dead - and where the restless undead rose each night.",
+        "Gruk survived by hiding in a pile of corpses. But hiding wasn't enough. When dawn came, he emerged dragging the skull of a Death Knight he had killed with his bare hands during the night. He had found a femur bone and beaten it to death. He was 8 years old.",
+        "Now Gruk is the largest, strongest orc alive. His iron jaw was a gift from Madra herself after he sacrificed his original one in a ritual of dedication. He leads the Legion's vanguard, the first into every battle, seeking a glorious death that never seems to come."
+      ],
+      "traits": "Brutal, respectful of strength, honorable (orc honor), seeks worthy death",
+      "specialty": "Overwhelming force, fear tactics, unstoppable charges",
+      "weakness": "Magic, tactics, patience",
+      "abilities": [
+        {
+          "name": "Worldbreaker Slam",
+          "effect": "massive AoE"
+        },
+        {
+          "name": "Skull Trophy",
+          "effect": "buff from kills"
+        }
+      ],
+      "philosophy": "CRUSH. KILL. COLLECT."
+    },
+    {
+      "id": "nazgrim_profane",
+      "name": "Nazgrim the Profane",
+      "titles": [
+        "The Death Speaker",
+        "Herald of Madra"
+      ],
+      "race": "Orc",
+      "class": "Mage (Necromancer)",
+      "faction": "The Legion",
+      "portrait": "https://assets.grudge-studio.com/heroes/portraits/orc_mage.png",
+      "backstory": [
+        "Nazgrim was once a proud orc warrior until a Crusade ambush left him dying alone on a battlefield. As his life faded, Madra appeared to him. She offered him a choice: true death, or service. He chose service.",
+        "Madra reached into his chest and replaced his heart with a shard of the Void. He arose not as undead, but as something between - a living conduit of death magic. His first act was to raise the bodies of both orc and human from that battlefield and march them home. He arrived with an army.",
+        "Now Nazgrim serves as the Legion's high priest of Madra and their most powerful mage. He can raise the dead, corrupt the living, and channel the Waterfall's destructive energy. He believes the Waterfall is Madra's embrace - not something to flee, but something to join. This puts him at odds with even some Legion."
+      ],
+      "traits": "Devout, cold, philosophical about death, secretly regrets lost life",
+      "specialty": "Necromancy, corruption, life drain",
+      "weakness": "Holy magic, Odin's artifacts, living plants",
+      "abilities": [
+        {
+          "name": "Mass Resurrection",
+          "effect": "raises fallen enemies"
+        },
+        {
+          "name": "Void Touch",
+          "effect": "instant death chance"
+        }
+      ],
+      "philosophy": "Death is not an ending. It is a promotion."
+    }
+  ],
+  "rawTextUrl": "https://info.grudge-studio.com/docs/loreHeroes.txt"
 }
