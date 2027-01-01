@@ -7,7 +7,7 @@
   <meta name="description" content="Complete API documentation for Grudge Warlords game data">
   <!-- CANONICAL_META:START -->
     <link rel="canonical" href="https://info.grudge-studio.com/docs">
-    <meta name="grudge-canonical-generated" content="2026-12-30T04:19:09.425Z">
+    <meta name="grudge-canonical-generated" content="2027-01-01T12:16:25.011Z">
     <!-- CANONICAL_META:END -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -462,7 +462,7 @@ GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
         <tr>
           <td><strong>Account identity</strong></td>
           <td><code class="inline-code">id.grudge-studio.com</code></td>
-          <td>Login / register via Puter, GitHub (Puter), Google → JWT. <strong>No product guest accounts or wallets.</strong></td>
+          <td>Login / register with a password, a passkey, Discord, Puter or Telegram → JWT. A Solana wallet is optional, never required. Spawn ID and itch.io are built but not switched on yet. What is on right now: <a href="https://id.grudge-studio.com/api/auth/providers"><code class="inline-code">/api/auth/providers</code></a>. <strong>No product guest accounts.</strong></td>
           <td>Bearer JWT · bootstrap <code class="inline-code">grudge-game-bootstrap.js</code></td>
         </tr>
         <tr>
@@ -1765,7 +1765,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       <pre><code>curl -s "https://www.spawn.co/api/resolve-adventure?address=@survival/grudges"
 # result.appId, result.worldId, result.appName. No token needed.</code></pre>
       <h3>Studio worlds</h3>
-      <p>All looked up on Spawn on 29 December 2026. "Mods and libraries" worlds hold parts for other games and have no era of their own. The Armada world is Nexus era, not the separate armada era.</p>
+      <p>All looked up on Spawn on 1 January 2027. "Mods and libraries" worlds hold parts for other games and have no era of their own. The Armada world is Nexus era, not the separate armada era. "Not set" means nobody has assigned an era yet. Do not guess one from the name.</p>
       <div class="scroll"><table>
         <tr><th>World</th><th>Era</th><th>IDs</th></tr>
         <tr><td><a href="https://www.spawn.co/@survival/grudges">@survival/grudges</a><br>Grudges</td><td>voxel</td><td class="ids"><span>app</span> <code class="inline-code">3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d</code><br><span>world</span> <code class="inline-code">e51b543f-7c9f-488f-9d48-9bcde5cd9ee0</code></td></tr>
@@ -1785,18 +1785,41 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <tr><td><a href="https://www.spawn.co/@survival/grudge-game-box-ggb">@survival/grudge-game-box-ggb</a><br>Grudge Game Box - GGB</td><td>mods and libraries</td><td class="ids"><span>app</span> <code class="inline-code">6ac4ca44-c83d-4cd2-982d-7cc667b9b0a1</code><br><span>world</span> <code class="inline-code">e9c3dd60-3c71-45a4-a1f1-d200c5d5c763</code></td></tr>
         <tr><td><a href="https://www.spawn.co/@survival/pirate-king-cloud-tide">@survival/pirate-king-cloud-tide</a><br>Pirate King: Cloud Tide</td><td>nexus</td><td class="ids"><span>app</span> <code class="inline-code">055005cb-62b4-4b01-b65c-0b8e4ff0a21f</code><br><span>world</span> <code class="inline-code">ab86ccfc-2ab4-44f3-b4cf-cac99dcac3bd</code></td></tr>
         <tr><td><a href="https://www.spawn.co/@survival/spawn-skate">@survival/spawn-skate</a><br>SPAWN SKATE</td><td>nexus</td><td class="ids"><span>app</span> <code class="inline-code">38d42f62-675b-402b-977d-44552466f05e</code><br><span>world</span> <code class="inline-code">aa7ac61f-2873-4c75-b3d6-71f22f221c8e</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@doperbud/1-spawn-survival">@doperbud/1-spawn-survival</a><br>1 Spawn - Survival</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">3e54a848-3505-45d3-9308-bc5f5a80f08d</code><br><span>world</span> <code class="inline-code">4e6ce53c-d7f0-4838-be89-008fb97b3d74</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@doperbud/g-t-t-g-grudge-table-top-games">@doperbud/g-t-t-g-grudge-table-top-games</a><br>G.T.T.G: Grudge Table Top Games</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">c8f6fcc7-e1e5-4b36-b207-12a7dc966474</code><br><span>world</span> <code class="inline-code">0fecf87f-b0b6-4190-a5d6-7b02be31b424</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@doperbud/grudge-links-7">@doperbud/grudge-links-7</a><br>Grudge Links 7</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">268da2ff-5433-4b0a-bb39-9e8f6a3cac3f</code><br><span>world</span> <code class="inline-code">96f635b2-40bc-44f4-9223-cabd529c39e0</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@doperbud/grudges">@doperbud/grudges</a><br>Grudges</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">61dd7e53-747d-45ed-8767-b63b6f355f0f</code><br><span>world</span> <code class="inline-code">c0f8f67a-1348-463c-aa4a-4e94cb96ea0a</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@doperbud/warfield-grudge">@doperbud/warfield-grudge</a><br>Warfield Grudge</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">b826a036-ca76-4f63-bdab-2fe215f29f0c</code><br><span>world</span> <code class="inline-code">25eee7d7-ebcb-4d67-9976-5a5371eb5020</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@molochdadev/game-2">@molochdadev/game-2</a><br>New Game</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">3ad03790-3baf-4690-81e3-b699ab427008</code><br><span>world</span> <code class="inline-code">51daf9f8-cbf6-4935-ab75-6138c3767b6d</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@racalvin/budb-solver">@racalvin/budb-solver</a><br>BUDB SOLVER</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">73d5da3c-761a-40a1-9b73-3992de49237f</code><br><span>world</span> <code class="inline-code">e6726eaa-84cc-4822-969c-7e05f9d9fcdc</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@racalvin/mass-producer">@racalvin/mass-producer</a><br>Mass Producer</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">fdaff9f3-9d7c-4976-a2d1-b4578f019a1d</code><br><span>world</span> <code class="inline-code">8e3899d7-01b0-4104-9270-f58704e79105</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@racalvin/reality-ink">@racalvin/reality-ink</a><br>Reality Ink</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">2bc5acc4-c776-4cff-84fe-36a60364f9ba</code><br><span>world</span> <code class="inline-code">f5a43e85-1577-4fe9-8a60-5d056a4a73bd</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@racalvin/sablebright">@racalvin/sablebright</a><br>Sablebright</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">3ecd6b03-37dc-4813-ab49-1c9cf342d3eb</code><br><span>world</span> <code class="inline-code">f2e78c40-42a5-4352-b008-598c3b1f7373</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@racalvin/thc-da-streetz">@racalvin/thc-da-streetz</a><br>THC da Streetz</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">8b5ed5cc-316a-4d09-9297-c6bb6b4bcb93</code><br><span>world</span> <code class="inline-code">0f1e3d44-6e80-436c-a17f-a253f9b705b7</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@survival/grudge-lock">@survival/grudge-lock</a><br>Grudge Lock</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">1ccd7326-243b-429c-8422-80e328a4373e</code><br><span>world</span> <code class="inline-code">60cf4ba0-7809-4cb8-89d9-d29b86447255</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@survival/helix-the-infusion">@survival/helix-the-infusion</a><br>HELIX: The Infusion</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">e40c2a05-18e1-4a11-9151-69dc82a5141e</code><br><span>world</span> <code class="inline-code">67e9978c-8920-44ae-9be1-9ea2121aad84</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@survival/i-am-mmo">@survival/i-am-mmo</a><br>I AM MMO</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">37b1c18e-85be-44a9-a092-4635328cdfe2</code><br><span>world</span> <code class="inline-code">5e557724-f5ea-4512-931b-05261388784e</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@survival/pre">@survival/pre</a><br>Pre</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">26609814-560c-44dd-a819-32ebb108ca87</code><br><span>world</span> <code class="inline-code">9b9f1410-1299-44f5-8b52-fc7a5fd57887</code></td></tr>
+        <tr><td><a href="https://www.spawn.co/@survival/spawn-poker">@survival/spawn-poker</a><br>Spawn Poker</td><td>not set</td><td class="ids"><span>app</span> <code class="inline-code">6b10a8aa-264f-4f32-896a-e22f1f39a344</code><br><span>world</span> <code class="inline-code">26a956c8-bb30-4608-8b8b-faadb9b9e5f0</code></td></tr>
       </table></div>
       <div class="warning">
         <div class="warning-title">Two things to know</div>
-        <p><strong>Nexus Nemesis: Season 1</strong> exists twice on Spawn under the same name, so always use the <code class="inline-code">worldId</code>. <code class="inline-code">@survival/grudge-warlords-open-water</code> is still listed in the share matrix, but Spawn no longer finds it.</p>
+        <p><strong>Nexus Nemesis: Season 1</strong> exists twice on Spawn under the same name, so always use the <code class="inline-code">worldId</code>. <strong>Grudges</strong> is also two worlds: <code class="inline-code">@survival/grudges</code> and <code class="inline-code">@doperbud/grudges</code>. <code class="inline-code">@survival/grudge-warlords-open-water</code> is still listed in the share matrix, but Spawn no longer finds it.</p>
       </div>
       <h3>Linking a Spawn player to a Grudge account</h3>
       <table>
         <tr><th>Case</th><th>Call</th></tr>
-        <tr><td>Already has a Grudge ID (preferred)</td><td><code class="inline-code">POST https://id.grudge-studio.com/api/auth/spawn-link</code></td></tr>
-        <tr><td>Spawn first, no Grudge ID yet</td><td><code class="inline-code">POST https://id.grudge-studio.com/api/auth/spawn</code></td></tr>
+        <tr><td>A player who has a Grudge ID</td><td>Sign in to that account first, then connect Spawn ID at <code class="inline-code">https://id.grudge-studio.com/account</code>. Starting with Spawn ID can make a second account.</td></tr>
+        <tr><td>A player with no Grudge ID yet</td><td><code class="inline-code">https://id.grudge-studio.com/login</code>, then Spawn ID</td></tr>
+        <tr><td>An agent, already has a Grudge ID</td><td><code class="inline-code">POST https://id.grudge-studio.com/api/auth/spawn-link</code></td></tr>
+        <tr><td>An agent, no Grudge ID yet</td><td><code class="inline-code">POST https://id.grudge-studio.com/api/auth/spawn</code></td></tr>
         <tr><td>Check who a Spawn token belongs to</td><td><code class="inline-code">GET https://www.spawn.co/api/agent/v1/me</code></td></tr>
       </table>
+      <div class="warning">
+        <div class="warning-title">Spawn ID login is not switched on yet</div>
+        <p>Checked 1 January 2027. The button shows once <a href="https://id.grudge-studio.com/api/auth/spawn-code"><code class="inline-code">/api/auth/spawn-code</code></a> answers <code class="inline-code">enabled: true</code>.</p>
+      </div>
+      <p>In the browser a player never gives a Spawn token. They send a one-time code to our agent in Spawn chat, and Spawn tells us who sent it. A game that needs the Spawn name and ID asks for the <code class="inline-code">spawn</code> scope of the game passport. <a href="https://id.grudge-studio.com/api/passport/scopes"><code class="inline-code">/api/passport/scopes</code></a> lists the scopes; it does not return a player's details.</p>
       <p>A Spawn token (<code class="inline-code">sak_…</code>) is checked and then dropped. Never save it, commit it or put it in <code class="inline-code">player.state</code>. Contracts: <a href="../api/v1/spawn-grudge-identity-contract.json">identity</a> · <a href="../api/v1/spawn-grudge-share-matrix.json">share matrix</a> · <a href="./SPAWN_GRUDGE_SHARE_PHASE1.md">guide</a>.</p>
     </section>
 
@@ -2560,7 +2583,7 @@ const t5 = GrudgeSDK.getTierColor(5); // { name: 'Red', hex: '#ff4d4d', label: '
 
       <table>
         <tr><th>Client</th><th>URL (production)</th><th>Description</th></tr>
-        <tr><td><code>sdk.auth</code></td><td><code class="inline-code">id.grudge-studio.com</code></td><td>Login / register via Puter (username, Grudge ID, Puter ID). Wallet/cNFT stay on <code class="inline-code">wallet.grudge-studio.com</code>. No product guest.</td></tr>
+        <tr><td><code>sdk.auth</code></td><td><code class="inline-code">id.grudge-studio.com</code></td><td>Login / register through the SDK via Puter (username, Grudge ID, Puter ID). The <a href="https://id.grudge-studio.com/login">sign-in page</a> has more ways in. Wallet/cNFT stay on <code class="inline-code">wallet.grudge-studio.com</code>. No product guest.</td></tr>
         <tr><td><code>sdk.game</code></td><td><code class="inline-code">grudge-api-production-0d46.up.railway.app</code> (or same-origin <code class="inline-code">/api</code> on client)</td><td>Characters, account bag, island, wallet, lobbies</td></tr>
         <tr><td><code>sdk.account</code></td><td>same Railway game API <code class="inline-code">/api/account/*</code></td><td>Profile / bag — do not invent a second account DB</td></tr>
         <tr><td><code>sdk.definitions</code></td><td><code class="inline-code">objectstore.grudge-studio.com/api/v1</code> or <code class="inline-code">info…/api/v1</code></td><td>Static ObjectStore JSON (this catalog)</td></tr>
