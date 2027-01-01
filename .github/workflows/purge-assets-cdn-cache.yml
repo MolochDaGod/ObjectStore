@@ -49,15 +49,6 @@ jobs:
               raise SystemExit(2)
           PY
           fi
-      - name: Worker /_purge bare paths (runner colo Cache API)
-        run: |
-          set -euo pipefail
-          for f in human_female barbarian_female elf_female dwarf_female orc_female undead_female; do
-            path="asset-packs/toon-rts-characters/glb/characters/${f}.glb"
-            echo -n "$path -> "
-            curl -sS -X POST "https://assets.grudge-studio.com/_purge?path=${path}" -H "Accept: application/json"
-            echo
-          done
       - name: Verify bare HEAD Content-Length (~10MB)
         run: |
           set -euo pipefail
