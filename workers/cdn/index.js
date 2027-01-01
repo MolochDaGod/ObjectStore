@@ -13,7 +13,7 @@
  * NEVER backfill SPA HTML as .js / .glb — info.grudge-studio.com 200s the hub.
  */
 const GITHUB_PAGES_BASE = 'https://info.grudge-studio.com';
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 
 const MIME = {
   '.glb': 'model/gltf-binary',
@@ -171,7 +171,7 @@ export default {
 
 function authorizePurge(request, url, env) {
   const need = env.PURGE_TOKEN;
-  if (!need) return true; // unbound: keep open until wrangler secret put PURGE_TOKEN
+  if (!need) return false; // no PURGE_TOKEN secret, no deleting
   const got =
     (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') ||
     request.headers.get('x-grudge-purge') ||
