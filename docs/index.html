@@ -16,7 +16,6 @@
 </head>
 <body>
   <!-- Grudge Auth SDK -->
-  <script src="https://id.grudge-studio.com/grudge-auth-sdk.js"></script>
   <script>document.addEventListener('DOMContentLoaded', function() { if (typeof GrudgeAuth !== 'undefined') GrudgeAuth.renderAuthBar(); });</script>
 
   <button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sidebar">Sections</button>
@@ -1561,7 +1560,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       <ul>
         <li><span class="era era-warlords">warlords</span> Medieval and fantasy.</li>
         <li><span class="era era-nexus">nexus</span> Today up to the year 2200.</li>
-        <li><span class="era era-armada">armada</span> Deep science fiction: starships and mechs.</li>
+        <li><span class="era era-armada">armada</span> Deep science fiction and deep fantasy: starships, mechs and ancient worlds.</li>
         <li><span class="era era-voxel">voxel</span> Scriptable worlds, helpers, mods and libraries. Also Grudges, by product lock.</li>
       </ul>
       <p>"Not set" means none of the four fits yet.</p>
@@ -1571,8 +1570,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <button type="button" class="chip era-warlords" data-era="warlords" aria-pressed="false">warlords 10</button>
         <button type="button" class="chip era-nexus" data-era="nexus" aria-pressed="false">nexus 17</button>
         <button type="button" class="chip era-voxel" data-era="voxel" aria-pressed="false">voxel 4</button>
-        <button type="button" class="chip era-armada" data-era="armada" aria-pressed="false">armada 1</button>
-        <button type="button" class="chip era-unset" data-era="unset" aria-pressed="false">not set 1</button>
+        <button type="button" class="chip era-armada" data-era="armada" aria-pressed="false">armada 2</button>
       </div>
       <div class="scroll"><table class="worlds" id="worldTable">
         <tr><th>World</th><th>Era</th><th>IDs (select to copy)</th></tr>
@@ -1607,7 +1605,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/grudge-lock">Grudge Lock</a><br><small>@survival/grudge-lock</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="1ccd7326-243b-429c-8422-80e328a4373e" title="Copy app ID">1ccd7326-243b-429c-8422-80e328a4373e</button><br><span>world</span> <button type="button" class="copy-id" data-copy="60cf4ba0-7809-4cb8-89d9-d29b86447255" title="Copy world ID">60cf4ba0-7809-4cb8-89d9-d29b86447255</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/helix-the-infusion">HELIX: The Infusion</a><br><small>@survival/helix-the-infusion</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="e40c2a05-18e1-4a11-9151-69dc82a5141e" title="Copy app ID">e40c2a05-18e1-4a11-9151-69dc82a5141e</button><br><span>world</span> <button type="button" class="copy-id" data-copy="67e9978c-8920-44ae-9be1-9ea2121aad84" title="Copy world ID">67e9978c-8920-44ae-9be1-9ea2121aad84</button></td></tr>
         <tr data-era="warlords"><td><a href="https://www.spawn.co/@survival/i-am-mmo">I AM MMO</a><br><small>@survival/i-am-mmo</small></td><td><span class="era era-warlords">warlords</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="37b1c18e-85be-44a9-a092-4635328cdfe2" title="Copy app ID">37b1c18e-85be-44a9-a092-4635328cdfe2</button><br><span>world</span> <button type="button" class="copy-id" data-copy="5e557724-f5ea-4512-931b-05261388784e" title="Copy world ID">5e557724-f5ea-4512-931b-05261388784e</button></td></tr>
-        <tr data-era="unset"><td><a href="https://www.spawn.co/@survival/pre">Pre</a><br><small>@survival/pre</small></td><td><span class="era era-unset">not set</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="26609814-560c-44dd-a819-32ebb108ca87" title="Copy app ID">26609814-560c-44dd-a819-32ebb108ca87</button><br><span>world</span> <button type="button" class="copy-id" data-copy="9b9f1410-1299-44f5-8b52-fc7a5fd57887" title="Copy world ID">9b9f1410-1299-44f5-8b52-fc7a5fd57887</button></td></tr>
+        <tr data-era="armada"><td><a href="https://www.spawn.co/@survival/pre">Pre</a><br><small>@survival/pre</small></td><td><span class="era era-armada">armada</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="26609814-560c-44dd-a819-32ebb108ca87" title="Copy app ID">26609814-560c-44dd-a819-32ebb108ca87</button><br><span>world</span> <button type="button" class="copy-id" data-copy="9b9f1410-1299-44f5-8b52-fc7a5fd57887" title="Copy world ID">9b9f1410-1299-44f5-8b52-fc7a5fd57887</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/spawn-poker">Spawn Poker</a><br><small>@survival/spawn-poker</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="6b10a8aa-264f-4f32-896a-e22f1f39a344" title="Copy app ID">6b10a8aa-264f-4f32-896a-e22f1f39a344</button><br><span>world</span> <button type="button" class="copy-id" data-copy="26a956c8-bb30-4608-8b8b-faadb9b9e5f0" title="Copy world ID">26a956c8-bb30-4608-8b8b-faadb9b9e5f0</button></td></tr>
       </table></div>
       <!-- SPAWN_WORLDS:END -->

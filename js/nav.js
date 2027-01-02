@@ -14,7 +14,7 @@
   }
   function iconImg(url, w, h) {
     if (window.GrudgeAsset && window.GrudgeAsset.iconImgHtml) {
-      return window.GrudgeAsset.iconImgHtml(url, { width: w || 16, height: h || 16, alt: '' });
+      return window.GrudgeAsset.iconImgHtml(url.replace(CDN + '/', ''), { width: w || 16, height: h || 16, alt: '' });
     }
     return '<img src="' + assetUrl(url) + '" alt="" width="' + (w || 16) + '" height="' + (h || 16) + '">';
   }
@@ -24,7 +24,7 @@
     { label: 'API Docs',     href: './docs/',                     icon: ICN + '/496_rpg_icons/I_Scroll.png' },
     { label: 'Browse Hub',   href: './hub.html',                  icon: ICN + '/Icons_Essential/v1.2/Icons/Home.png' },
     { label: 'Items',        href: './GRUDGE_Item_Database.html',  icon: ICN + '/Icons_Essential/v1.2/Icons/ChestTreasure.png' },
-    { label: 'Sprites',      href: './SPRITE_DATABASE.html',       icon: ICN + '/ui/buttons/people.png' },
+    { label: 'Sprites',      href: './SPRITE_DATABASE.html',       icon: ICN + '/Icons_Essential/v1.2/Icons/PaintBrush.png' },
     { label: 'Weapon Skills', href: './WEAPON_SKILLS.html',        icon: ICN + '/496_rpg_icons/S_Sword07.png' },
     { label: 'Spell Book',   href: './SPELL_BOOK.html',          icon: ICN + '/496_rpg_icons/S_Magic05.png' },
     { label: 'Lore Book',    href: './LORE.html',                icon: ICN + '/496_rpg_icons/I_Book.png' },
@@ -40,7 +40,7 @@
     { label: 'Stats',        href: './stats-guide.html',            icon: ICN + '/496_rpg_icons/I_Book.png' },
     { label: 'Professions',  href: './professions.html',            icon: ICN + '/Icons_Essential/v1.2/Icons/Hammer.png' },
     { label: 'Crafting',     href: './crafting.html',               icon: ICN + '/496_rpg_icons/S_Fire05.png' },
-    { label: 'Builder',      href: './character-builder.html',      icon: ICN + '/ui/buttons/people.png' },
+    { label: 'Builder',      href: './character-builder.html',      icon: ICN + '/Icons_Essential/v1.2/Icons/PaintBrush.png' },
     { label: 'Panel',        href: './main-panel.html',             icon: ICN + '/Icons_Essential/v1.2/Icons/Gamepad.png' },
     { label: 'Admin',        href: './admin.html',                 icon: ICN + '/Icons_Essential/v1.2/Icons/Gear.png' }
   ];
