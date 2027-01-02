@@ -1,5 +1,5 @@
 /**
- * Grudge Asset CDN Worker v2.3.2
+ * Grudge Asset CDN Worker v2.3.3
  *
  * Production CDN for all Grudge 3D assets, textures, and game data.
  * Deploy:  npx wrangler deploy -c workers/cdn/wrangler.toml
@@ -12,8 +12,9 @@
  *
  * NEVER backfill SPA HTML as .js / .glb — info.grudge-studio.com 200s the hub.
  */
-const GITHUB_PAGES_BASE = 'https://info.grudge-studio.com';
-const VERSION = '2.3.2';
+/** Where a file the bucket lacks is looked for. Pages holds the whole repo; info leaves pictures and models out and answers its home page instead. */
+const FALLBACKS = ['https://molochdagod.github.io/ObjectStore', 'https://raw.githubusercontent.com/MolochDaGod/ObjectStore/main', 'https://info.grudge-studio.com'];
+const VERSION = '2.3.3';
 
 /** Bytes read to tell a web page from a real file */
 const PEEK = 512;
@@ -81,12 +82,6 @@ function looksLikeHtml(bytes) {
   if (!bytes || !bytes.length) return false;
   const head = new TextDecoder().decode(bytes.subarray(0, PEEK)).replace(/^\uFEFF/, '');
   return /^(?:\s+|<!--[\s\S]*?-->)*<(?:!doctype\s+html|html|head|body)\b/i.test(head);
-}
-
-function ghLooksLikeHtml(contentType, bytes) {
-  const ct = String(contentType || '').toLowerCase();
-  if (ct.includes('text/html') || ct.includes('application/xhtml')) return true;
-  return looksLikeHtml(bytes);
 }
 
 export default {
@@ -223,24 +218,10 @@ async function serveAsset(request, url, key, env, ctx) {
     return resp;
   }
 
-  const gh = await fetch(`${GITHUB_PAGES_BASE}/${key}`, {
-    headers: { 'User-Agent': 'GrudgeAssetCDN/2.3' },
-  });
-
-  if (!gh.ok) {
+  const body = await fetchRealFile(key, ext);
+  if (!body) {
     trackHit(env, ctx, 'miss');
     return Response.json({ error: 'Not found', path: key, checked: ['edge','r2','github'] }, { status: 404 });
-  }
-
-  const body = await gh.arrayBuffer();
-  const peek = new Uint8Array(body, 0, Math.min(PEEK, body.byteLength));
-  const brokenGlb = ext === '.glb' && new TextDecoder().decode(peek.subarray(0, 4)) !== 'glTF';
-  if (brokenGlb || (ext !== '.html' && ext !== '.htm' && ghLooksLikeHtml(gh.headers.get('content-type'), peek))) {
-    trackHit(env, ctx, 'miss');
-    return Response.json({
-      error: 'Not found', path: key, checked: ['edge','r2','github'],
-      reason: 'not-a-real-file',
-    }, { status: 404 });
   }
 
   trackHit(env, ctx, 'github');
@@ -252,6 +233,24 @@ async function serveAsset(request, url, key, env, ctx) {
   const resp = new Response(body, { status: 200, headers: h });
   if (cc.includes('max-age')) ctx.waitUntil(cache.put(cacheReq, resp.clone()));
   return resp;
+}
+
+/** The first fallback that has the real file: never a web page under another name, never a .glb without its header. */
+async function fetchRealFile(key, ext) {
+  const path = key.split('/').map(encodeURIComponent).join('/');
+  const page = ext === '.html' || ext === '.htm';
+  for (const base of FALLBACKS) {
+    try {
+      const res = await fetch(`${base}/${path}`, { headers: { 'User-Agent': 'GrudgeAssetCDN/2.3' } });
+      if (!res.ok || (!page && /text\/html|xhtml/i.test(res.headers.get('content-type') || ''))) { await res.body?.cancel(); continue; }
+      const body = await res.arrayBuffer();
+      const peek = new Uint8Array(body, 0, Math.min(PEEK, body.byteLength));
+      if (!page && looksLikeHtml(peek)) continue;
+      if (ext === '.glb' && new TextDecoder().decode(peek.subarray(0, 4)) !== 'glTF') continue;
+      return body;
+    } catch (e) { console.error(`[CDN] ${base} ${key}:`, e); }
+  }
+  return null;
 }
 
 async function r2ObjectIsHtml(env, key, _r2, _hasRange) {
