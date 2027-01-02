@@ -1,5 +1,5 @@
 /**
- * Grudge Asset CDN Worker v2.3.0
+ * Grudge Asset CDN Worker v2.3.2
  *
  * Production CDN for all Grudge 3D assets, textures, and game data.
  * Deploy:  npx wrangler deploy -c workers/cdn/wrangler.toml
@@ -7,13 +7,16 @@
  *
  * Resolution order:
  *   1. CF Edge Cache
- *   2. R2 bucket (grudge-assets) — HTML-poisoned objects are deleted
- *   3. GitHub/info fallback ONLY for text that is not HTML (never for meshes)
+ *   2. R2 bucket (grudge-assets) — saved web pages under asset names answer 404. Nothing is ever deleted here
+ *   3. GitHub/info fallback for real files only: a web page or a broken .glb from there is a 404
  *
  * NEVER backfill SPA HTML as .js / .glb — info.grudge-studio.com 200s the hub.
  */
 const GITHUB_PAGES_BASE = 'https://info.grudge-studio.com';
-const VERSION = '2.3.0';
+const VERSION = '2.3.2';
+
+/** Bytes read to tell a web page from a real file */
+const PEEK = 512;
 
 const MIME = {
   '.glb': 'model/gltf-binary',
@@ -40,13 +43,6 @@ const MIME = {
 const PRE_COMPRESSED = new Set([
   '.glb', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp3', '.ogg',
   '.mp4', '.webm', '.woff', '.woff2', '.ktx2', '.basis', '.flac',
-]);
-
-/** Never GitHub/info-fallback these — missing means 404, not the Warlords hub. */
-const NO_GITHUB_FALLBACK = new Set([
-  '.glb', '.gltf', '.bin', '.fbx', '.png', '.jpg', '.jpeg', '.webp', '.gif',
-  '.wasm', '.ktx2', '.basis', '.mp3', '.ogg', '.wav', '.mp4', '.webm',
-  '.woff', '.woff2', '.ttf', '.otf',
 ]);
 
 function getCacheControl(key) {
@@ -80,20 +76,11 @@ function getCacheTags(key) {
   return tags.join(',');
 }
 
+/** True only for a web page. SVG, XML and DAE files also start with "<", so the first tag has to be html's own. */
 function looksLikeHtml(bytes) {
   if (!bytes || !bytes.length) return false;
-  let i = 0;
-  const n = Math.min(bytes.length, 96);
-  while (i < n && (bytes[i] === 0x20 || bytes[i] === 0x09 || bytes[i] === 0x0a || bytes[i] === 0x0d)) i++;
-  if (bytes[i] !== 0x3c) return false; // <
-  const a = bytes[i + 1] | 0;
-  const b = bytes[i + 2] | 0;
-  if (a === 0x21) return true; // <!
-  if (a === 0x3f) return true; // <?xml
-  if (a === 0x68 || a === 0x48) { // h H
-    if (b === 0x74 || b === 0x54) return true; // t T → html
-  }
-  return false;
+  const head = new TextDecoder().decode(bytes.subarray(0, PEEK)).replace(/^\uFEFF/, '');
+  return /^(?:\s+|<!--[\s\S]*?-->)*<(?:!doctype\s+html|html|head|body)\b/i.test(head);
 }
 
 function ghLooksLikeHtml(contentType, bytes) {
@@ -171,7 +158,7 @@ export default {
 
 function authorizePurge(request, url, env) {
   const need = env.PURGE_TOKEN;
-  if (!need) return true; // unbound: keep open until wrangler secret put PURGE_TOKEN
+  if (!need) return false; // no PURGE_TOKEN secret, no deleting
   const got =
     (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') ||
     request.headers.get('x-grudge-purge') ||
@@ -208,10 +195,7 @@ async function serveAsset(request, url, key, env, ctx) {
     const poisoned = await r2ObjectIsHtml(env, key, r2, hasRange);
     if (poisoned) {
       trackHit(env, ctx, 'poison');
-      ctx.waitUntil((async () => {
-        try { await env.BUCKET.delete(key); } catch (_) {}
-        try { await cache.delete(cacheReq); } catch (_) {}
-      })());
+      ctx.waitUntil(cache.delete(cacheReq).catch(() => {}));
       r2 = null;
     }
   }
@@ -239,11 +223,6 @@ async function serveAsset(request, url, key, env, ctx) {
     return resp;
   }
 
-  if (NO_GITHUB_FALLBACK.has(ext) || key.includes('_optimized/') || key.includes('_converted/')) {
-    trackHit(env, ctx, 'miss');
-    return Response.json({ error: 'Not found', path: key, checked: ['edge','r2'], reason: 'no-binary-fallback' }, { status: 404 });
-  }
-
   const gh = await fetch(`${GITHUB_PAGES_BASE}/${key}`, {
     headers: { 'User-Agent': 'GrudgeAssetCDN/2.3' },
   });
@@ -254,12 +233,13 @@ async function serveAsset(request, url, key, env, ctx) {
   }
 
   const body = await gh.arrayBuffer();
-  const peek = new Uint8Array(body, 0, Math.min(96, body.byteLength));
-  if (ghLooksLikeHtml(gh.headers.get('content-type'), peek)) {
+  const peek = new Uint8Array(body, 0, Math.min(PEEK, body.byteLength));
+  const brokenGlb = ext === '.glb' && new TextDecoder().decode(peek.subarray(0, 4)) !== 'glTF';
+  if (brokenGlb || (ext !== '.html' && ext !== '.htm' && ghLooksLikeHtml(gh.headers.get('content-type'), peek))) {
     trackHit(env, ctx, 'miss');
     return Response.json({
       error: 'Not found', path: key, checked: ['edge','r2','github'],
-      reason: 'html-hub-rejected',
+      reason: 'not-a-real-file',
     }, { status: 404 });
   }
 
@@ -276,7 +256,7 @@ async function serveAsset(request, url, key, env, ctx) {
 
 async function r2ObjectIsHtml(env, key, _r2, _hasRange) {
   try {
-    const peekObj = await env.BUCKET.get(key, { range: { offset: 0, length: 96 } });
+    const peekObj = await env.BUCKET.get(key, { range: { offset: 0, length: PEEK } });
     if (!peekObj) return false;
     const peek = new Uint8Array(await peekObj.arrayBuffer());
     return looksLikeHtml(peek);
@@ -295,7 +275,7 @@ async function cachedLooksLikeHtml(hit, ext) {
     if (!maybeText && len > 65536) return false;
     const clone = hit.clone();
     const ab = await clone.arrayBuffer();
-    return looksLikeHtml(new Uint8Array(ab, 0, Math.min(96, ab.byteLength)));
+    return looksLikeHtml(new Uint8Array(ab, 0, Math.min(PEEK, ab.byteLength)));
   } catch {
     return false;
   }
@@ -303,7 +283,7 @@ async function cachedLooksLikeHtml(hit, ext) {
 
 async function backfillR2(env, key, body, mime) {
   try {
-    const peek = new Uint8Array(body, 0, Math.min(96, body.byteLength));
+    const peek = new Uint8Array(body, 0, Math.min(PEEK, body.byteLength));
     if (looksLikeHtml(peek)) return;
     await env.BUCKET.put(key, body, {
       httpMetadata: { contentType: mime },
