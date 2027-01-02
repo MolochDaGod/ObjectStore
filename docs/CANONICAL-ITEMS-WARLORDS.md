@@ -23,7 +23,7 @@ Single map of **every item category**, which file is authoritative, and how game
 | Food / potions | `master-consumables.json` | scattered `consumables.json` categories alone |
 | Materials | `master-materials.json` | `materials.json` |
 | Recipes | `master-recipes.json` | inline recipe blobs in HTML |
-| Player inventory rows | `api.grudge-studio.com` | ObjectStore JSON |
+| Player inventory rows | Railway, `/api/account/inventory` | ObjectStore JSON |
 
 **`master-items.json`** is the merged catalog (prefab weapons/tools + armor + consumables).  
 **`master-registry.json`** indexes UUIDs across materials, relics, enchants, buildings, mounts, etc.
@@ -34,7 +34,7 @@ Single map of **every item category**, which file is authoritative, and how game
 
 | Category | Count (approx) | Authority | Status |
 |----------|----------------|-----------|--------|
-| Combat weapons | 822 | `master-weapon-prefabs.json` | **live** |
+| Combat weapons | 876 | `master-weapon-prefabs.json` | **live** |
 | Harvest tools | 49 | `master-weapon-prefabs.json` (`TOOL`) | **live** |
 | Armor | 1,344 | `master-armor.json` | catalog live · prefabs **planned** |
 | Food | 90 | `master-consumables.json` | **live** |
@@ -49,7 +49,7 @@ Single map of **every item category**, which file is authoritative, and how game
 | Artifacts | 20 | `master-artifacts.json` | **live** |
 | Buildings | 15 | `master-buildings.json` | **live** |
 | Mounts | 8 | `master-mounts.json` | **live** |
-| Harvest nodes | 9 | `master-harvest-nodes.json` | **live** |
+| Harvest nodes | 23 | `master-harvest-nodes.json` | **live** |
 
 Counts refresh when you run `npm run build:canonical-items`.  
 **Browser validation:** `npm run validate:catalog` — ensures all **2,765** registry UUIDs appear in catalog data sources (see `api/v1/_audit/catalog-coverage.json`).

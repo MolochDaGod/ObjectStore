@@ -100,6 +100,6 @@ Search tags: `era:warlords`, `era:nexus`, `era:armada`, `style:voxel`, `dim:2d`,
 
 ## Related
 
-- [ASSETS.md](./ASSETS.md) · [BEST-PRACTICES.md](./BEST-PRACTICES.md)  
+- [ASSETS.md](./ASSETS.md) · [Best practices](../api/v1/best-practices.json)  
 - Dev tool: https://grudge-warlords.github.io/grudge-dev-tool/  
 - Forge: https://forge.grudge-studio.com  

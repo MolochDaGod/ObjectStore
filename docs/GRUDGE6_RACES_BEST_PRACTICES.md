@@ -18,7 +18,7 @@
 | Anim | **One** mixer; Bip001 packs; strip position tracks |
 | Ban | races bake / FBX / metaverse / Meshy / capsule as play body |
 
-Live gate: `GET https://casting.grudge.studio/api/play-kit-health` → `{ ok: true }`.
+Check: `node scripts/audit-warlords-play-surfaces.mjs`. The old `play-kit-health` route on the casting site returns 404.
 
 ## Race matrix
 

@@ -1,6 +1,6 @@
 # Master Dataset Regeneration Workflow
 
-This document describes the canonical workflow for regenerating the master JSON datasets published via GitHub Pages at `api/v1/`.
+This document describes the canonical workflow for regenerating the master JSON datasets published at `objectstore.grudge-studio.com/api/v1/`.
 
 ---
 
@@ -67,13 +67,9 @@ Do **not** commit or publish any `*.bak` or `*.backup` files. These are covered 
 
 ---
 
-## Deploying to GitHub Pages
+## Publishing
 
-```bash
-npm run deploy:pages
-```
-
-This pushes the lightweight publish set (static JSON + HTML) to the `gh-pages` branch. See `scripts/deploy-pages.mjs` for what is included.
+Run `npm run validate:schemas`, then open a pull request. Merging to `main` publishes the files. The GitHub Pages copy (`npm run deploy:pages`) is an old mirror that games should not use.
 
 ---
 
@@ -86,7 +82,7 @@ node scripts/upload-icon-registry-r2.mjs --registry-only
 # 2. Upload binaries to R2 (resume with --skip-existing)
 node scripts/upload-icon-registry-r2.mjs --skip-existing --skip-remote-verify
 
-# 3. Sync path index, master-registry iconUuid links, catalog
+# 3. Sync path index and catalog
 npm run sync:icon-truth
 
 # 4. Verify CDN coverage
@@ -109,6 +105,5 @@ npm run admin:merge
 # 3. Validate schemas
 npm run validate:schemas
 
-# 4. Deploy to GitHub Pages
-npm run deploy:pages
+# 4. Open a pull request. Merging publishes it.
 ```

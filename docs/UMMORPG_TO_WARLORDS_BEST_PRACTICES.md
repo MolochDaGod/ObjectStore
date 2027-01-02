@@ -1,7 +1,7 @@
 # uMMORPG → Warlords / Forge Best Practices
 
 **Extracted:** 2026-08-02T03:40:15.014Z  
-**Unity source (read-only vault):** `C:/Users/nugye/Desktop/FRESH GRUDGE/Assets/uMMORPG`  
+**Unity source (read-only vault):** `FRESH GRUDGE/Assets/uMMORPG`  
 **Web destinations:** forge.grudge-studio.com, Warlords fleet games, ObjectStore  
 
 Unity is a **quarry**, not the ship target. Do not block web work on Editor compile/Safe Mode.
@@ -84,7 +84,7 @@ Ship priority for Forge/Warlords:
 ## 4. Folder locations (on disk)
 
 ```
-C:/Users/nugye/Desktop/FRESH GRUDGE/Assets/uMMORPG/
+FRESH GRUDGE/Assets/uMMORPG/
   Scripts/           core + Addons + Scriptable*
   Prefabs/           Entities, Structures, Particles, UI
   Resources/         ScriptableObject instances (skills, items, quests)
@@ -107,7 +107,7 @@ docs/UMMORPG_TO_WARLORDS_BEST_PRACTICES.md
 
 ## 5. Hard rules for agents
 
-1. **Unity path SSOT for extract:** `C:\\Users\\nugye\\Desktop\\FRESH GRUDGE` only (not grudgeproduction\\grudgenew\\...).
+1. **Unity path SSOT for extract:** the top-level `FRESH GRUDGE` Unity project only, not the copy inside `grudgenew`.
 2. **Never block Forge/Warlords on Unity Safe Mode** — extract from disk; Editor is optional.
 3. **Weapon skills "done"** only if Warlords/Danger URL: key fires + anim + CD (not only JSON/docs).
 4. **Do not invent Meshy/capsule** content when uMMORPG/Toon/CDN sources exist.
@@ -118,7 +118,7 @@ docs/UMMORPG_TO_WARLORDS_BEST_PRACTICES.md
 ## 6. Re-run extract
 
 ```bash
-cd F:/GitHub/ObjectStore
+cd ObjectStore
 node scripts/extract-ummorpg-for-warlords.mjs
 ```
 

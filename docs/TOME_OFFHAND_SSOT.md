@@ -1,8 +1,8 @@
 # Off-hand tomes (book_set) + main-panel equip
 
-**Source multipack:** `C:\Users\nugye\Documents\book_set.glb`  
+**Source multipack:** `book_set.glb`  
 **Split:** 4 tomes + cast companions with embedded textures  
-**CDN:** `https://assets.grudge-studio.com/models/weapons/tomes/`  
+**CDN:** `https://assets.grudge-studio.com/models/weapons/tomes/<file>.glb`, for example [tome_arcanist.glb](https://assets.grudge-studio.com/models/weapons/tomes/tome_arcanist.glb)  
 **Runtime:** `js/grudge6-tome-offhand.js`  
 **Catalog:** `api/v1/tome-weapons.json`  
 **Viewport:** `js/main-panel-hero-viewport.js` (info.grudge-studio.com/main-panel.html)
@@ -35,8 +35,8 @@ Character cast anim stays **magic** pack (`grudge6-anim-packs` · tome → magic
 ## Re-bake
 
 ```powershell
-blender -b -P F:\GitHub\ObjectStore\_staging\book_set\export_tomes.py
-blender -b -P F:\GitHub\ObjectStore\_staging\book_set\fix_si_tomes.py
+blender -b -P _staging\book_set\export_tomes.py
+blender -b -P _staging\book_set\fix_si_tomes.py
 # then wrangler r2 object put grudge-assets/models/weapons/tomes/...
 ```
 

@@ -32,7 +32,7 @@ Source: `master-attributes.json` (from WCS `attributeSystem.ts`).
 
 ## Weapon base stats → derived stats
 
-Each prefab has `stats` and `statConnections.weaponStats`:
+Each prefab has `stats`. 877 of the 925 also have `statConnections.weaponStats`:
 
 | Weapon field | Derived stat | Scales with |
 |--------------|--------------|-------------|
@@ -143,7 +143,7 @@ const bridge = await sdk.getWeaponStatBridge();
 const attrs = await sdk.getMasterAttributes();
 const { prefabs } = await sdk.getWeaponPrefabs();
 
-const sword = prefabs.find(p => p.id === 'bloodfeud-blade-t1');
+const sword = prefabs.find(p => p.name === 'Bloodfeud Blade' && p.tier === 1);
 console.log(sword.statConnections.primaryAttribute);  // STR
 console.log(sword.statConnections.weaponStats.damage);
 

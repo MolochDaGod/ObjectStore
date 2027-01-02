@@ -14,10 +14,10 @@ Machine-readable spec: [`api/v1/_meta/canonical-equipment-pattern.json`](../api/
 | **Ability binding** | `SKIL-*` | `master-weaponSkills.json` | Hotbar / gather actions |
 | **Icon asset** | `ICON-*` | `icon-registry.json` + R2 CDN | Image files |
 | **Recipe** | `RECP-*` | `master-recipes.json` | Craft inputs → result item |
-| **Material** | `MAT-*` / material UUID | `master-materials.json` | Stackable harvest outputs |
+| **Material** | `MATL-*` | `master-materials.json` | Stackable harvest outputs |
 | **Loot table** | — | `ummorpg-systems-bridge.json` | Drop weight + stack (references `ITEM-*`) |
 | **Harvest node** | — | `master-harvest-nodes.json` | Node → tool action → material |
-| **Item instance** | runtime | `api.grudge-studio.com` | Durability, enchants, quantity |
+| **Item instance** | `grudge_uuid` | Railway ledger, `/api/uuid/*` | Durability, enchants, quantity |
 
 **Rule:** JSON defines *what* an item is. R2 holds *binary* assets. D1 mirrors prefabs for Worker search. The game API holds *player-owned instances*.
 
@@ -25,14 +25,14 @@ Machine-readable spec: [`api/v1/_meta/canonical-equipment-pattern.json`](../api/
 
 ## Live URLs (fetch in this order)
 
-1. **Static JSON (canonical):** `https://info.grudge-studio.com/api/v1/` — start `game-data-manifest.json`
-2. **Worker proxy:** `https://objectstore.grudge-studio.com/api/v1/` (fetches info.*)
+1. **Definitions:** `https://objectstore.grudge-studio.com/api/v1/<file>.json`, starting with `game-data-manifest.json`
+2. **Same files where they are published:** `https://info.grudge-studio.com/api/v1/<file>.json`
 3. **Binary CDN:** `https://assets.grudge-studio.com/`
 4. **D1:** asset **index** only — not player bag / recipes
 
 ---
 
-## Weapons (822 combat + 49 tools = 871 prefabs)
+## Weapons (876 combat + 49 tools = 925 prefabs)
 
 ### Runtime bundle
 
@@ -63,7 +63,7 @@ Each **weapon type** has its own tree (Sword slash/grudge ≠ Bow shot/volley �
 | 4 | Variant signature |
 | 5 | Passives |
 
-Pattern: `five-slot-unique` · Off-hand SHIELD/TOME: hold **E (block)** injects slots 1–3. Anim clips: `sword_shield` / `longbow` / `magic` / `pistol` / `rifle` / `unarmed` pack roles. Class trees stay in `master-skillTrees.json`.
+Pattern: `five-slot-unique` · Off-hand SHIELD/TOME: press **F** to swap slots 1–3 to the off-hand skills (E is interact). Anim clips: `sword_shield` / `longbow` / `magic` / `pistol` / `rifle` / `unarmed` pack roles. Class trees stay in `master-skillTrees.json`.
 
 ### Harvest tool — Crude Tool (T0)
 
@@ -92,7 +92,7 @@ Full item taxonomy: [CANONICAL-ITEMS-WARLORDS.md](./CANONICAL-ITEMS-WARLORDS.md)
 ## Quick integration
 
 ```javascript
-const BASE = 'https://molochdagod.github.io/ObjectStore/api/v1';
+const BASE = 'https://objectstore.grudge-studio.com/api/v1';
 
 const library = await fetch(`${BASE}/games-library.json`).then((r) => r.json());
 const { prefabs } = await fetch(library.runtime.weaponPrefabs).then((r) => r.json());
@@ -146,7 +146,7 @@ Same pattern as weapons:
 
 ## Stats, attributes & skills
 
-Weapon **base stats**, **SKIL-*** abilities, and **8 attributes** are wired on every prefab via `statConnections`.
+Weapon **base stats**, **SKIL-*** abilities, and **8 attributes** are wired through `statConnections` on 877 of the 925 prefabs.
 
 | File | Role |
 |------|------|

@@ -22,7 +22,7 @@ Handoff into any game: `?characterId=<uuid>&era=<era>`.
 
 | Era | Play | Stats | Body | Main panel |
 |-----|------|-------|------|------------|
-| **warlords** | client / grudgewarlords | STR…TAC | Toon `loadRaceKit` | `ui…/main-panel.html?era=warlords` |
+| **warlords** | grudgewarlords.com | STR…TAC | Toon `loadRaceKit` | `ui…/main-panel.html?era=warlords` |
 | **nexus** | grudges play + grudox | BIO…GRA (`/api/stats`) | Quaternius / voxel interim | `?era=nexus` |
 | **voxel** | Grudges + Mine-Loader + GRUDOX | BIO…GRA in Grudges | TVS / explorer | `?era=voxel` |
 | **armada** | gated naval/mech | ship hardpoints | armada packs | `?era=armada` |
@@ -33,7 +33,7 @@ UI contracts (slots/tabs): `https://ui.grudge-studio.com/api/main-panel/{era}`.
 
 ## How to update an era system
 
-1. Definitions → ObjectStore `api/v1` (this repo) → `npm run sync:docs` → `npx vercel --prod`.
+1. Definitions → ObjectStore `api/v1` (this repo) → `npm run sync:docs` → pull request. Merging publishes it.
 2. Meshes → `grudge-convert` → R2 path from [era-asset-taxonomy](../api/v1/era-asset-taxonomy.json) → D1 index.
 3. Prefabs → [prefab-scheme](../api/v1/prefab-scheme.json).
 4. Paperdoll/HUD → `grudge-ui-editor` `eras/{era}.json`.

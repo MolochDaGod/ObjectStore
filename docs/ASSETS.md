@@ -3,8 +3,8 @@
 Binary art, CDN layout, conversion pipeline, and how definitions link to files.
 
 **CDN:** `https://assets.grudge-studio.com`  
-**Definitions:** `https://objectstore.grudge-studio.com/api/v1`  
-**Related:** [USAGE.md](./USAGE.md) · [BEST-PRACTICES.md](./BEST-PRACTICES.md) · GrudgeBuilder [docs/ASSETS.md](../../GrudgeBuilder/docs/ASSETS.md)
+**Definitions:** `https://objectstore.grudge-studio.com/api/v1/<file>.json`  
+**Related:** [Codex](./CANONICAL_CODEX.md) · [Best practices](../api/v1/best-practices.json) · Grudge-Builder [docs/ASSETS.md](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/ASSETS.md)
 
 ---
 
@@ -73,10 +73,10 @@ https://assets.grudge-studio.com/
 | orc | `ORC_` | `ORC_Characters` | `orcs` |
 | undead | `UD_` | `UD_Characters` | `undead` |
 
-**Runtime (production web):** prefer  
-`https://assets.grudge-studio.com/models/grudge6/races/{PREFIX}_Characters.glb`  
-**Author (Desktop Unity pack):**  
-`C:\Users\nugye\Desktop\grudgeproduction\Toon_RTS\{Race}\models\*_Characters_customizable.FBX`  
+**Play (every game):** `loadRaceKit` with  
+`https://assets.grudge-studio.com/asset-packs/toon-rts-characters/glb/characters/{race}.glb`  
+**Compare and bake only:** `models/grudge6/races/{PREFIX}_Characters.glb` and `.fbx`. See [the play path](./GRUDGE6_PLAY_PATH_PURGE.md).  
+**Author files:** the Toon_RTS Unity pack, `{Race}/models/*_Characters_customizable.FBX`  
 + `Materials/` and `Materials/Colors/textures/` (team / high-dark-wood atlases).
 
 **Atlases (stone):**  
@@ -98,7 +98,7 @@ Team colors and elf sub-races are **atlas swaps** on the same kit (see `js/grudg
 `https://assets.grudge-studio.com/models/grudge6/races/library/{race}/{meshId}.glb`  
 (Updated via `npm run d1:meshes-library-urls:apply`.)
 
-Machine map: [`/api/v1/grudge6-canonical.json`](../api/v1/grudge6-canonical.json).
+Machine map: [`grudge6-characters.json`](../api/v1/grudge6-characters.json) and [`grudge6-warlords-play-contract.json`](../api/v1/grudge6-warlords-play-contract.json).
 
 ---
 
@@ -111,9 +111,9 @@ Machine map: [`/api/v1/grudge6-canonical.json`](../api/v1/grudge6-canonical.json
 | **WebP/PNG** | Atlases, icons, sprites. Icons: prefer registry `ICON-*`. |
 | **JSON** | Definitions only — never embed multi‑MB geometry in ObjectStore. |
 
-Stub kill: files ≤ ~50 KB placeholder GLBs must be overwritten (`npm run kill:grudge6-stubs:upload`, `kill:toon-equip-stubs:upload`).
+Placeholder GLBs of about 50 KB or less must be overwritten.
 
-Validate: `npm run validate:grudge6` · `validate:grudge6:strict`.
+Validate: `npm run cdn:verify-magic` (real files, not error pages) · `npm run test:grudge6-editor`.
 
 ---
 
@@ -122,13 +122,13 @@ Validate: `npm run validate:grudge6` · `validate:grudge6:strict`.
 ### grudge6 race library (preferred)
 
 ```bash
-# Blender → shared armature + per-mesh library + kit GLB
-node scripts/convert-grudge6-race-library.mjs
-node scripts/convert-grudge6-race-library.mjs --upload
-node scripts/convert-grudge6-race-library.mjs --race human --upload
+# Bake all whole race kits into dist/prod/grudge6/
+npm run bake:grudge6
 ```
 
-Pipeline notes:
+`bake:grudge6` makes the whole kits only. The separate per-piece files in `library/{race}/` are already on the CDN, but the script that made them is not in this repo, so do not overwrite them or re-point D1 without it.
+
+How the library was made:
 
 1. Import FBX in Blender (preserve hierarchy; no auto bone reorient).  
 2. One Bip001 armature; one mesh node per equipment piece.  
@@ -200,14 +200,14 @@ Docs: skill `grudge6-modular-characters` · browse `GRUDGE6_Characters.html`.
 
 | System | CDN / JSON |
 |--------|------------|
-| Organized nature (no megakit) | `models/nature/realistic/` · `organized-nature-manifest.json` |
+| Organized nature (no megakit) | `models/nature/organized/` · `organized-nature-manifest.json` |
 | Home island contract | `home-island-contract.json` (1024 m world, ~2 m character) |
 | Biomes | `biome-ecosystems.json` |
 | Kenney prototype build | skill `kenney-build` · snap 1 m grid |
 | Roads | skill `kenney-roads` |
 | Map families | `map-registry.json` (warlords era ≠ home 3×3) |
 
-Terrain best practices: [BEST-PRACTICES.md § Terrain](./BEST-PRACTICES.md#terrain--world).
+Terrain best practices: [Best practices](../api/v1/best-practices.json).
 
 ---
 
@@ -216,7 +216,7 @@ Terrain best practices: [BEST-PRACTICES.md § Terrain](./BEST-PRACTICES.md#terra
 ```bash
 # ObjectStore
 npx wrangler r2 object put grudge-assets/<key> --file=<local> --remote --content-type=...
-npm run validate:grudge6:strict
+npm run cdn:verify-magic
 npm run d1:meshes-library-urls:apply   # after library upload
 
 # GrudgeBuilder

@@ -8,7 +8,7 @@ Single reference for **which API serves what**, **which UUID scheme to use**, an
 
 | Resource | URL |
 |----------|-----|
-| ObjectStore API (live JSON) | https://objectstore.grudge-studio.com/api/v1/ |
+| ObjectStore API (live JSON) | `https://objectstore.grudge-studio.com/api/v1/<file>.json`, for example [catalog.json](https://objectstore.grudge-studio.com/api/v1/catalog.json). The bare folder is a 404. |
 | Docs hub (browse data) | https://info.grudge-studio.com/docs |
 | Asset CDN (binary files) | https://assets.grudge-studio.com/ |
 | Game API (characters, islands) | Railway `grudge-api-production` via same-origin `/api/*` — **not** `api.grudge-studio.com` |
@@ -17,7 +17,7 @@ Single reference for **which API serves what**, **which UUID scheme to use**, an
 | Integration manifest | [`api/v1/assets-api.json`](../api/v1/assets-api.json) |
 | OpenAPI spec | [`openapi.yaml`](../openapi.yaml) |
 | 3DFX Viewer | https://info.grudge-studio.com/3dfx-viewer.html |
-| VFX Sandbox (live) | https://grudge-vfx.puter.site/ |
+| VFX site | https://vfx.grudge-studio.com/ |
 
 ---
 
@@ -35,20 +35,13 @@ Multiple visual variants per spell **type** so one effect family can serve many 
 
 **Browse:** [3dfx-viewer.html](../3dfx-viewer.html) (Arsenal + Sandbox tabs) · [spell-vfx-library.html](../spell-vfx-library.html)
 
-**Build & deploy sandbox** (Fantasy-Scene-Creator monorepo):
-
-```bash
-pnpm --filter @workspace/vfx-sandbox run build
-pnpm --filter @workspace/vfx-sandbox run deploy:puter   # → grudge-vfx.puter.site
-```
-
 **Wire to a skill:** `spell-arsenal.json` variant `id` → `vfx-spells.json` or effects-lib seed → `prefab.vfxRef` / ability `vfxRef`.
 
 ---
 
 ## UUID systems (do not mix these up)
 
-Grudge uses **five** identifier families. Pick the one that matches your layer.
+Pick the one that matches your layer. The machine rules are in [`uuid-law.json`](../api/v1/uuid-law.json).
 
 ### 1. `ICON-*` — Image assets (canonical for UI icons)
 
@@ -58,16 +51,18 @@ Grudge uses **five** identifier families. Pick the one that matches your layer.
 | **Algorithm** | `sha1("grudge-asset:" + r2Key)` → `ICON-XXXX-XXXX-XXXX` |
 | **Source of truth** | [`api/v1/icon-registry.json`](../api/v1/icon-registry.json) |
 | **CDN path** | `https://assets.grudge-studio.com/game-assets/icons/...` |
-| **Resolver** | `@grudge-studio/objectstore/icon-resolver` or GrudgeBuilder `resolveIconUrl()` |
+| **Resolver** | `icon-path-index.json`, or `resolveIconUrl()` in Grudge-Builder (`client/src/lib/iconResolver.ts`) |
 
 Same R2 key → same UUID forever. Re-uploads never orphan references.
 
 ```javascript
-import { resolveIconUrl } from '@grudge-studio/objectstore/icon-resolver';
-// or in GrudgeBuilder: import { resolveIconUrl } from '@/lib/iconResolver';
+const base = 'https://objectstore.grudge-studio.com/api/v1';
+const get = (file) => fetch(`${base}/${file}`).then((r) => r.json());
 
-const url = resolveIconUrl('/icons/sigils/strength.png');
-// → https://assets.grudge-studio.com/game-assets/icons/sigils/strength.png
+// An old /icons/... path → its ID and address
+const { index } = await get('icon-path-index.json');
+const strength = index['/icons/sigils/strength.png'];
+// strength.grudgeUuid → ICON-…   strength.cdnUrl → https://assets.grudge-studio.com/game-assets/icons/sigils/strength.png
 ```
 
 ### 2. Character UUID — Player heroes (Railway)
@@ -102,13 +97,18 @@ const url = resolveIconUrl('/icons/sigils/strength.png');
 | **Icons** | `iconUuid` `ICON-*` + `iconUrl` on `assets.grudge-studio.com` |
 | **Play clip** | `prefab.animationClip` = `{pack}/{role}` on Bip001 |
 
-### 3. `HERO-*` / `EQIP-*` / `ITEM-*` — Backend asset catalog
+### 3. Catalog definitions — `ITEM-*`, `MATL-*`, `RECP-*` and others
 
-| Field | Value |
-|-------|-------|
-| **Scope** | Registered 3D models and catalog rows in grudge-backend D1 |
-| **Prefix** | Human-readable: `HERO-…`, `EQIP-…`, `ITEM-…` |
-| **Registry** | [`api/v1/master-registry.json`](../api/v1/master-registry.json) (cross-linked with `iconUuid`) |
+| Prefix | Catalog |
+|--------|---------|
+| `ITEM-` `FOOD-` `POTN-` `CONS-` | `master-items.json` |
+| `MATL-` | `master-materials.json` |
+| `RECP-` | `master-recipes.json` |
+| `RELC-` `ENCH-` `INFU-` `BLDG-` `MNT-` | `master-relics`, `master-enchants`, `master-infusions`, `master-buildings`, `master-mounts` |
+| `NODE-` | `master-harvest-nodes.json` |
+| `PFAB-` | `island-building-prefabs.json`, `warlords-entity-prefabs.json` |
+
+These describe a kind of thing, not one player's copy of it. [`master-registry.json`](../api/v1/master-registry.json) indexes 2,765 of them in one file. `HERO-` and `EQIP-` are old names that no current catalog uses.
 
 ### 4. Slot-tier Grudge UUID — Crafted item instances
 
@@ -118,7 +118,7 @@ const url = resolveIconUrl('/icons/sigils/strength.png');
 | **Format** | `SLOT-TIER-ITEMID-TIMESTAMP-COUNTER` (e.g. `helm-t1-0001-012501012026-000000`) |
 | **Code** | `GrudgeBuilder/shared/grudgeUUID.ts` |
 | **API** | `POST /api/uuid/generate`, `POST /api/island/resolve-drops` |
-| **Full spec** | [GrudgeBuilder `docs/UUID_SYSTEM.md`](../../GrudgeBuilder/docs/UUID_SYSTEM.md) |
+| **Full spec** | [GrudgeBuilder `docs/UUID_SYSTEM.md`](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/UUID_SYSTEM.md) |
 
 ### 5. Deterministic asset UUID (RTS-Grudge `asset_registry`)
 
@@ -128,15 +128,17 @@ const url = resolveIconUrl('/icons/sigils/strength.png');
 | **Algorithm** | `sha1("grudge-asset:" + r2Key)` → UUID (same stable-key idea as `ICON-*`) |
 | **D1 database** | `grudge-assets-db` · table `asset_registry` |
 | **R2 bucket** | `grudge-assets` → `https://assets.grudge-studio.com/{r2Key}` |
-| **API** | `GET https://objectstore.grudge-studio.com/v1/assets` (D1). Dead: `api.grudge-studio.com` |
-| **By category** | `GET /assets/category/character` · `weapon` · `environment` · `animation` |
-| **By UUID** | `GET /assets/uuid/{grudgeUuid}` |
+| **Lookup** | Only the retired `api.grudge-studio.com/assets/…` reads this table today. It still answers, but do not build on it. Load files by their `r2Key` instead. |
+
+**File search is a different index.** `GET https://objectstore.grudge-studio.com/v1/assets?q=sword&limit=20` searches `grudge-objectstore`. One file is `/v1/assets/{id}`, models only is `/v1/models`. Its `id` is its own number, not the asset UUID above. Each row has a `key`, and the file is at `https://assets.grudge-studio.com/{key}`.
 
 **Do not confuse with** ObjectStore `api/v1/asset-registry.json` — that is the JSON game-design index on `objectstore.grudge-studio.com`, not the live D1 search API.
 
 ---
 
 ## 3D GLB upload pipeline (June 2026)
+
+> These scripts are in the [RTS-Grudge repo](https://github.com/MolochDaGod/RTS-Grudge), not in ObjectStore. For new models, bake with `npm run convert` here and upload to R2.
 
 Migrate local `.glb`/`.gltf` from disk → R2 → D1 → delete local copy after CDN verify.
 
@@ -175,8 +177,8 @@ npx tsx scripts/seed-d1.ts
 # CDN binary
 curl -sI https://assets.grudge-studio.com/builtin/map-underground-wars.glb | head -3
 
-# D1 registry (asset-api worker must bind DB + R2 in wrangler env.production)
-curl -s "https://api.grudge-studio.com/assets/category/character?limit=5"
+# File search
+curl -s "https://objectstore.grudge-studio.com/v1/assets?q=sword&limit=5"
 
 # ObjectStore design JSON (prefab wiring)
 curl -s https://objectstore.grudge-studio.com/api/v1/models3d.json | jq '.total // .models | length'
@@ -197,19 +199,22 @@ Base: `https://objectstore.grudge-studio.com`
 | `icon-registry.json` | 9,724 | Full ICON catalog: `grudgeUuid`, `r2Key`, `cdnUrl`, `category` |
 | `icon-path-index.json` | 9,724 | Fast `/icons/...` → UUID lookup |
 | `assets-api.json` | — | **Start here** — manifest, categories, SDK methods |
-| `master-registry.json` | 2,534+ linked | Items with `iconUuid` / `iconCdnUrl` |
+| `master-registry.json` | 2,765 | Every catalog ID in one index |
 | `icon-upload-status.json` | — | CDN coverage by category |
 | `catalog.json` | — | Fleet catalog index |
 | `weapons.json`, `skills.json`, … | — | Game design data (WCS-aligned) |
 
-### Dynamic icon queries
+### Finding an icon
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/icons?category=skill&page=1&limit=50` | Paginated icon list |
-| GET | `/api/v1/icons/search?q=fire&category=spell` | Search by name/path |
-| GET | `/api/v1/icons/:grudgeUuid` | Lookup by ICON UUID |
-| GET | `/api/v1/icons/by-path?path=/icons/sigils/strength.png` | Lookup by legacy path |
+There is no live icon search route. `/api/v1/icons`, `/icons/search`, `/icons/by-path` and `/icons/categories` all return 404. Use the files:
+
+| Need | File |
+|------|------|
+| Search by name | `/api/v1/icon-search-index.json` |
+| One category | `/api/v1/icon-shards/{category}.json` |
+| Old path to ID and address | `/api/v1/icon-path-index.json` |
+| Everything | `/api/v1/icon-registry.json` |
+| One icon by ID | `GET https://ai.grudge-studio.com/v1/icons/ICON-…` |
 
 ### SDK (browser / Node)
 
@@ -217,18 +222,17 @@ Base: `https://objectstore.grudge-studio.com`
 import { GrudgeSDK } from '@grudge-studio/objectstore/sdk';
 
 const sdk = new GrudgeSDK({ baseUrl: 'https://objectstore.grudge-studio.com' });
-const registry = await sdk.getIconRegistry();
-const url = sdk.resolveIconUrl('ICON-A3D8-55CC-14D5');
-const skills = await sdk.fetch('/api/v1/skills.json');
+const skills = await sdk.getWeaponSkills();
+const icons = await sdk.fetch('/api/v1/icon-path-index.json');   // any file under /api/v1
 ```
 
 ---
 
 ## GrudgeBuilder / grudgewarlords.com API
 
-Base: `https://grudgewarlords.com/api/` (Vercel rewrites → backend)
+Base: `https://grudgewarlords.com/api` (passed on to Railway). Health check: `/api/health`.
 
-See [GrudgeBuilder `docs/API.md`](../../GrudgeBuilder/docs/API.md) for full route list.
+See [GrudgeBuilder `docs/API.md`](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/API.md) for full route list.
 
 ### Account & characters (player-facing)
 
@@ -270,10 +274,8 @@ node scripts/upload-icon-registry-r2.mjs --registry-only
 # 4. Check CDN coverage
 npm run icons:status
 
-# 5. Deploy ObjectStore to Vercel (serves api/v1/*.json)
-git add api/v1/*.json docs/
-git commit -m "chore: publish icon registry + docs"
-git push   # → info.grudge-studio.com + objectstore.grudge-studio.com
+# 5. Publish: open a pull request with api/v1/*.json and docs/.
+#    Merging to main updates info.grudge-studio.com and objectstore.grudge-studio.com.
 ```
 
 ### Upload stats (last full run)
@@ -284,7 +286,6 @@ git push   # → info.grudge-studio.com + objectstore.grudge-studio.com
 | Skipped (already on CDN) | 3,714 |
 | Newly uploaded | ~6,010 |
 | Categories | 16 (`skill`, `weapon`, `armor`, `spell`, …) |
-| master-registry icon links | 2,534 items |
 
 ---
 
@@ -308,10 +309,8 @@ Pages using this today: `/character`, `/crafting`, `/professions`, `/database`.
 ### ObjectStore consumer
 
 ```javascript
-import { resolveIconUrl, buildIconIndexes } from '@grudge-studio/objectstore/icon-resolver';
-
-const registry = await fetch('https://objectstore.grudge-studio.com/api/v1/icon-registry.json').then(r => r.json());
-const indexes = buildIconIndexes(registry);
+const { index } = await fetch('https://objectstore.grudge-studio.com/api/v1/icon-path-index.json').then((r) => r.json());
+img.src = index['/icons/sigils/strength.png'].cdnUrl;
 ```
 
 ---
@@ -338,13 +337,11 @@ Expected: `totalEntries` / `totalIcons` = **9724**.
 
 ## Related docs
 
-- VFX Sandbox — `Fantasy-Scene-Creator/artifacts/vfx-sandbox/README.md` (build, deploy, Spell Arsenal)
-
 | Doc | Location |
 |-----|----------|
 | Icon library detail | [`ICON-ASSET-LIBRARY.md`](./ICON-ASSET-LIBRARY.md) |
 | Regen workflow | [`REGEN-WORKFLOW.md`](./REGEN-WORKFLOW.md) |
-| Slot-tier UUID spec | [GrudgeBuilder `docs/UUID_SYSTEM.md`](../../GrudgeBuilder/docs/UUID_SYSTEM.md) |
-| GrudgeBuilder API | [GrudgeBuilder `docs/API.md`](../../GrudgeBuilder/docs/API.md) |
-| Spell/skill icons | [GrudgeBuilder `docs/SPELL_SKILL_ICONS.md`](../../GrudgeBuilder/docs/SPELL_SKILL_ICONS.md) |
-| D1 + R2 fleet skill | `~/.agents/skills/grudge-d1-r2/SKILL.md` |
+| Slot-tier UUID spec | [GrudgeBuilder `docs/UUID_SYSTEM.md`](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/UUID_SYSTEM.md) |
+| GrudgeBuilder API | [GrudgeBuilder `docs/API.md`](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/API.md) |
+| Spell/skill icons | [GrudgeBuilder `docs/SPELL_SKILL_ICONS.md`](https://github.com/MolochDaGod/Grudge-Builder/blob/main/docs/SPELL_SKILL_ICONS.md) |
+| Canonical codex | [`CANONICAL_CODEX.md`](./CANONICAL_CODEX.md) |

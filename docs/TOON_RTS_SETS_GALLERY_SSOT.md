@@ -67,7 +67,7 @@ Production path: `assets.grudge-studio.com/models/grudge6/races/{PREFIX}_Charact
 
 ## Author disk (input only)
 
-`C:\Users\nugye\Desktop\grudgeproduction\grudgenew\FRESH GRUDGE\Assets\Toon_RTS\`
+`FRESH GRUDGE/Assets/Toon_RTS/` in the Unity project
 
 | Race folder | Infantry | Cavalry | Key atlases |
 |-------------|----------|---------|-------------|

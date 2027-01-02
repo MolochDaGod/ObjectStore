@@ -142,7 +142,7 @@ async function cachedFetch(key, fetchFn) {
 
 // Usage: cache ObjectStore weapons
 const weapons = await cachedFetch('objectstore:weapons', () =>
-  fetch('https://molochdagod.github.io/ObjectStore/api/v1/weapons.json').then(r => r.json())
+  fetch('https://objectstore.grudge-studio.com/api/v1/weapons.json').then(r => r.json())
 );
 ```
 
@@ -425,6 +425,6 @@ This order reduces downstream drift because consumer apps depend on ObjectStore 
 
 ## 9) Remediation tracking assets
 
-- Remediation plan: [docs/reports/puter-remediation-plan-2026-02-28.md](docs/reports/puter-remediation-plan-2026-02-28.md)
-- Machine-readable checklist: [docs/reports/puter-remediation-checklist.json](docs/reports/puter-remediation-checklist.json)
-- Latest audit baseline: [docs/reports/puter-audit-report.json](docs/reports/puter-audit-report.json)
+- Remediation plan: [docs/reports/puter-remediation-plan-2026-02-28.md](./reports/puter-remediation-plan-2026-02-28.md)
+- Machine-readable checklist: [docs/reports/puter-remediation-checklist.json](./reports/puter-remediation-checklist.json)
+- Latest audit baseline: [docs/reports/puter-audit-report.json](./reports/puter-audit-report.json)

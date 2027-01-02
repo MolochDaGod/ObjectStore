@@ -12,14 +12,14 @@ Live skill: `grudge-live-servers` (L0 five-layer asset SSOT).
 | Layer | Authority | Production host |
 |-------|-----------|-----------------|
 | **Binaries** (GLB/FBX/webp/audio) | R2 `grudge-assets` | `https://assets.grudge-studio.com/…` |
-| **Definitions** (items, catalogs, mesh inventory JSON) | ObjectStore | `https://info.grudge-studio.com/api/v1/…` |
-| **Index** | D1 | `https://api.grudge-studio.com/assets` |
+| **Definitions** (items, catalogs, mesh inventory JSON) | ObjectStore | `https://objectstore.grudge-studio.com/api/v1/…` |
+| **Index** | D1 | `https://objectstore.grudge-studio.com/v1/assets` |
 | **Player state** | Railway Postgres | via game `/api/characters|account|…` |
 | **App shells** | Vercel / CF Pages | open.*, info.*, grudox.*, animator app |
 
 **Forbidden for production loaders:**
 
-- `file://` or `C:\Users\…` paths  
+- `file://` or any path on someone's own computer  
 - `Toon_RTS.zip\…` virtual zip paths  
 - Uncommitted `dist/` GLBs as the only copy  
 - HTML 200 fakes for GLB (magic-byte verify)  
@@ -36,8 +36,8 @@ Live skill: `grudge-live-servers` (L0 five-layer asset SSOT).
 | **Item icons** | Desktop `icons\icons` | `assets…/icons/pack/…` + master-items iconUrl | shops, HUD, inventory |
 | **Animations (Explorer)** | `public/anim/animations/**` | **shipped with app** or CDN if promoted | Animator / Open combat |
 | **Animations (grudge6)** | bake pipeline | `assets…/anims/baked/**.json` | GrudgeAvatar loaders |
-| **Animation registry** | `docs/ANIMATION_CATALOG2.csv` | committed on `main` + regen in CI/docs | Controller gates (not local-only CSV) |
-| **Definitions** | ObjectStore `api/v1/*` | push `main` → Vercel info.* | all fleet games |
+| **Animation registry** | `docs/ANIMATION_CATALOG2.csv` (animator repo) | committed on `main` + regen in CI/docs | Controller gates (not local-only CSV) |
+| **Definitions** | ObjectStore `api/v1/*` | merge to `main` | all fleet games |
 
 **Done =** HEAD 200 on production URL with correct `Content-Type` (e.g. `model/gltf-binary`, `image/webp`, `application/json`) — not “works on my machine.”
 
@@ -53,7 +53,7 @@ Live skill: `grudge-live-servers` (L0 five-layer asset SSOT).
 3. Upload binaries → R2 (assets.grudge-studio.com)
 4. Update definitions → ObjectStore api/v1 (iconUrl, catalogs, inventory JSON)
 5. Wire loaders to production URLs only (CDN / info / same-origin rewrite)
-6. Commit + push main (Vercel/CF auto)
+6. Pull request; merging to main publishes
 7. Smoke LIVE hosts (not localhost):
      - assets mesh + atlas
      - info main-panel / API
@@ -75,7 +75,7 @@ HEAD https://open.grudge-studio.com/
 Open fleet verify (when touching Open):
 
 ```bash
-cd Documents/gameopen
+# in a gameopen checkout
 node scripts/verify-fleet-assets.mjs --cdn-only
 node scripts/verify-fleet-assets.mjs --base https://open.grudge-studio.com
 ```

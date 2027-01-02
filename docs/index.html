@@ -7,7 +7,7 @@
   <meta name="description" content="Complete API documentation for Grudge Warlords game data">
   <!-- CANONICAL_META:START -->
     <link rel="canonical" href="https://info.grudge-studio.com/docs">
-    <meta name="grudge-canonical-generated" content="2027-01-02T13:41:49.066Z">
+    <meta name="grudge-canonical-generated" content="2027-01-02T15:34:04.123Z">
     <!-- CANONICAL_META:END -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -182,7 +182,7 @@
       <pre><code>GET https://info.grudge-studio.com/api/v1/weapons.json
 GET https://info.grudge-studio.com/api/v1/home-island-contract.json
 GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
-      <p>Mirror: <code class="inline-code">https://molochdagod.github.io/ObjectStore/api/v1/</code> · CDN binaries: <code class="inline-code">https://assets.grudge-studio.com/</code></p>
+      <p>CDN binaries: <code class="inline-code">https://assets.grudge-studio.com/</code></p>
     </section>
 
     <section id="architecture">
@@ -194,9 +194,9 @@ GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
           <li><strong>R2 CDN</strong> (<code class="inline-code">assets.grudge-studio.com</code>) — binary files only: GLB/GLTF models, PNG icons, textures, audio. Served by the <code class="inline-code">r2-cdn</code> Worker with CORS <code class="inline-code">*</code>. Never commit large GLBs to git — upload to R2.</li>
           <li><strong>Railway Postgres</strong> (<code class="inline-code">grudge-api-production-0d46</code>) — <strong>player-state SSOT</strong>: characters, account bag, inventory, wallet, professions, <code class="inline-code">home_islands</code>. Not D1, not Supabase, not Puter KV alone.</li>
           <li><strong>D1 <code class="inline-code">asset_registry</code></strong> (<code class="inline-code">grudge-assets-db</code>) — searchable index for 3D models only (category, R2 key, bones). Prefer <code class="inline-code">assets.grudge-studio.com/{r2_key}</code> for binaries; D1 is an index, not player data.</li>
-          <li><strong>ObjectStore D1</strong> (<code class="inline-code">grudge-objectstore</code>) — icon search index + catalog metadata. API: <code class="inline-code">objectstore.grudge-studio.com/api/v1/icons/*</code>.</li>
+          <li><strong>ObjectStore D1</strong> (<code class="inline-code">grudge-objectstore</code>) — file search. API: <code class="inline-code">objectstore.grudge-studio.com/v1/assets?q=</code>.</li>
           <li><strong>info.grudge-studio.com</strong> — public browsable docs + JSON for all definition data (this site).</li>
-          <li><strong>Game API</strong> — <code class="inline-code">https://grudge-api-production-0d46.up.railway.app</code> (or same-origin <code class="inline-code">/api/*</code> on <code class="inline-code">client.grudge-studio.com</code>). Island state: <code class="inline-code">GET/PATCH /api/island/*</code>. Do <strong>not</strong> treat <code class="inline-code">api.grudge-studio.com</code> as auth or character SSOT.</li>
+          <li><strong>Game API</strong> — <code class="inline-code">https://grudge-api-production-0d46.up.railway.app</code> (or same-origin <code class="inline-code">/api/*</code> on <code class="inline-code">grudgewarlords.com</code>). Island state: <code class="inline-code">GET/PATCH /api/island/*</code>. Do <strong>not</strong> treat <code class="inline-code">api.grudge-studio.com</code> as auth or character SSOT.</li>
         </ul>
         <p><strong>GRUDGE UUID links everything:</strong> <code class="inline-code">SKIL-...(skill)</code> → <code class="inline-code">prefab.vfxRef</code> → <code class="inline-code">R2 path</code>. Game client resolves UUIDs via the ObjectStore API at runtime.</p>
         <p><strong>3D GLB binaries</strong> are a separate stack from ObjectStore JSON — see <a href="#3d-storage">3D Storage &amp; CDN</a> for R2 URLs, D1 <code class="inline-code">asset_registry</code>, and Forge <code class="inline-code">builtin:</code> keys. Do not use <code class="inline-code">/api/v1/asset-registry.json</code> for live GLB lookup.</p>
@@ -917,10 +917,10 @@ GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
       <div class="endpoint-card">
         <div class="endpoint-header">
           <span class="method">GET</span>
-          <span class="endpoint-url">objectstore…/api/v1/icons/search?q=</span>
+          <span class="endpoint-url">/api/v1/icon-search-index.json</span>
         </div>
         <div class="endpoint-body">
-          <p class="endpoint-desc">Live REST search on ObjectStore worker — paginated results with CDN URLs. Also: <code class="inline-code">/icons/categories</code>, <code class="inline-code">/icons/by-path?path=</code>, <code class="inline-code">/icons/:grudgeUuid</code>.</p>
+          <p class="endpoint-desc">Search icons by name or ID. One category at a time: <code class="inline-code">/api/v1/icon-shards/{category}.json</code>. Old path to address: <code class="inline-code">icon-path-index.json</code>. There is no live icon search route.</p>
         </div>
       </div>
 
@@ -998,7 +998,7 @@ GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
         <tr>
           <td><strong>D1 asset registry</strong></td>
           <td><code class="inline-code">https://objectstore.grudge-studio.com</code> (Worker <code class="inline-code">grudgeassets</code>)</td>
-          <td>Search/upload index. D1 is not the file server. <code class="inline-code">api.grudge-studio.com</code> is dead — do not wire new clients there.</td>
+          <td>Search/upload index. D1 is not the file server. <code class="inline-code">api.grudge-studio.com</code> is retired. It still answers, but do not build on it.</td>
           <td>JSON catalogs on <code class="inline-code">info.*</code> · binaries on <code class="inline-code">assets.*</code></td>
         </tr>
         <tr>
@@ -1040,7 +1040,7 @@ catalogs/home-island/*.json            — CDN copies of island SSOT catalogs</c
       <p>Play heroes use <strong>Toon RTS <code class="inline-code">{race}.glb</code></strong> via ObjectStore <code class="inline-code">js/grudge6-kit.js</code> <code class="inline-code">loadRaceKit</code> only. FBX race kits are the Unity author source — not the play default. RTS-Grudge <code class="inline-code">FactionCharacterRegistry</code> is example-tool code, not the Warlords play loader. ObjectStore <code class="inline-code">prefab.modelRef</code> points at registry UUIDs; games resolve UUID → R2 URL via CDN, not D1 as the file server.</p>
 
       <h3>Upload pipeline (local → R2 → D1 index)</h3>
-      <p>Bake with ObjectStore <code class="inline-code">npm run convert</code>, then upload to R2. D1 is the <strong>search index</strong> only. Prefer GrudgeBuilder <code class="inline-code">scripts/upload-*-to-r2.mjs</code> for new Warlords meshes. Legacy RTS-Grudge seed scripts still exist for the old asset-api Worker:</p>
+      <p>Bake with ObjectStore <code class="inline-code">npm run convert</code>, then upload to R2. D1 is the <strong>search index</strong> only. Prefer GrudgeBuilder <code class="inline-code">scripts/upload-*-to-r2.mjs</code> for new Warlords meshes. These older seed scripts are in the <a href="https://github.com/MolochDaGod/RTS-Grudge">RTS-Grudge repo</a>:</p>
       <pre><code># Audit + upload + purge local copies (≤50 MB default)
 npx tsx scripts/audit-documents-assets.ts --from-json scan.ndjson --upload --purge --priority
 
@@ -1052,7 +1052,7 @@ npx tsx scripts/upload-to-r2.ts
 npx tsx scripts/seed-d1.ts</code></pre>
       <div class="tip">
         <div class="tip-title">June 2026 migration (in progress)</div>
-        <p>~2,200 local GLB/GLTF files under <code class="inline-code">Documents</code> are deduped by MD5 hash, uploaded to <code class="inline-code">assets.grudge-studio.com</code>, registered in D1 via <code class="inline-code">RTS-Grudge/scripts/seed-d1.ts</code>, and purged from disk after CDN <code class="inline-code">HEAD</code> verification. Pipeline script: <code class="inline-code">audit-documents-assets.ts</code>. Live examples: <code class="inline-code">builtin/map-underground-wars.glb</code>, <code class="inline-code">models/weapons/bow_23.glb</code>.</p>
+        <p>About 2,200 GLB/GLTF files were deduped by MD5 hash, uploaded to <code class="inline-code">assets.grudge-studio.com</code>, registered in D1 via <code class="inline-code">RTS-Grudge/scripts/seed-d1.ts</code>, and purged from disk after CDN <code class="inline-code">HEAD</code> verification. Pipeline script: <code class="inline-code">audit-documents-assets.ts</code>. Live examples: <code class="inline-code">builtin/map-underground-wars.glb</code>, <code class="inline-code">models/weapons/bow_23.glb</code>.</p>
       </div>
     </section>
 
@@ -1932,7 +1932,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       <p>Ban: second mixer, second physics engine, Meshy/capsule as play hero, OrbitControls writing combat TPS camera. Full matrix: skill <code class="inline-code">grudge-3d-game-packages</code> · Open <code class="inline-code">docs/OPEN_PACKAGE_SSOT.md</code>.</p>
 
       <h3>ObjectStore scripts</h3>
-      <pre><code>cd F:\GitHub\ObjectStore
+      <pre><code>cd ObjectStore
 npm run sync:docs                 # this /docs page + canonical-manifest
 npm run convert                   # production GLB bake → then R2
 npm run wire:skill-prefab-anims   # prefab.animationClip pack/role
@@ -1984,9 +1984,9 @@ npx vercel --prod                 # info.grudge-studio.com + objectstore.grudge-
         <ul>
           <li>Intentional deploys — do not mix unrelated WIP into “update info”.</li>
           <li>Play kit fail-closed: Toon <code class="inline-code">{race}.glb</code> HEAD 200, one mixer, Bip001 clips, bone-box feet. Red: races bake / FBX / Meshy / capsule as play body.</li>
-          <li><code class="inline-code">api.grudge-studio.com</code> is a dead public host — do not wire new clients to it.</li>
+          <li><code class="inline-code">api.grudge-studio.com</code> is retired. It still answers, but do not build on it.</li>
           <li>Live CDN Worker is <code class="inline-code">ObjectStore/workers/cdn/</code>. Do not deploy <code class="inline-code">GrudgeBuilder/workers/cdn</code> (same Worker name overwrites the route).</li>
-          <li>Do not <code class="inline-code">wrangler deploy</code> ObjectStore <code class="inline-code">workers/ai</code> onto <code class="inline-code">ai.grudge-studio.com</code> (stale fork). Legion is <code class="inline-code">F:\GitHub\grudge-ai-hub</code>.</li>
+          <li>Do not <code class="inline-code">wrangler deploy</code> ObjectStore <code class="inline-code">workers/ai</code> onto <code class="inline-code">ai.grudge-studio.com</code> (stale fork). Legion is the <a href="https://github.com/MolochDaGod/grudge-ai-hub">grudge-ai-hub repo</a>.</li>
           <li>After catalog JSON changes: <code class="inline-code">npm run sync:docs</code> (Vercel <code class="inline-code">buildCommand</code> already runs it).</li>
         </ul>
       </div>
@@ -2154,7 +2154,7 @@ npx vercel --prod                 # info.grudge-studio.com + objectstore.grudge-
 
     <section id="asset-registries">
       <h2>Asset Registries</h2>
-      <p>JSON catalogs for <strong>2D icons, sprites, VFX, and UI</strong>. For live 3D GLB binaries use <a href="#3d-storage">3D Storage &amp; CDN</a> (<code class="inline-code">assets.grudge-studio.com</code> + <code class="inline-code">api.grudge-studio.com/assets</code>) — not this section.</p>
+      <p>JSON catalogs for <strong>2D icons, sprites, VFX, and UI</strong>. For live 3D GLB binaries use <a href="#3d-storage">3D Storage &amp; CDN</a> (<code class="inline-code">assets.grudge-studio.com</code> + <code class="inline-code">objectstore.grudge-studio.com/v1/assets</code>) — not this section.</p>
 
       <div class="endpoint-card">
         <div class="endpoint-header">
@@ -2162,7 +2162,7 @@ npx vercel --prod                 # info.grudge-studio.com + objectstore.grudge-
           <span class="endpoint-url">/api/v1/asset-registry.json</span>
         </div>
         <div class="endpoint-body">
-          <p class="endpoint-desc">ObjectStore master index (sprites, icons, paths) — <strong>not</strong> the Cloudflare D1 <code class="inline-code">asset_registry</code> table. For 3D model UUID → CDN URL, query <code class="inline-code">GET https://api.grudge-studio.com/assets/uuid/:uuid</code>.</p>
+          <p class="endpoint-desc">ObjectStore master index (sprites, icons, paths) — <strong>not</strong> the Cloudflare D1 <code class="inline-code">asset_registry</code> table. For a model file, search <code class="inline-code">GET https://objectstore.grudge-studio.com/v1/assets?q=</code>.</p>
         </div>
       </div>
 
@@ -2235,7 +2235,7 @@ npx vercel --prod                 # info.grudge-studio.com + objectstore.grudge-
       <p>Two registries serve RTS 3D content — use both, for different purposes:</p>
       <ul>
         <li><strong>ObjectStore</strong> <code class="inline-code">/api/v1/rtsModels.json</code> — design-time paths and prefab wiring for the RTS game mode.</li>
-        <li><strong>Live D1 + R2</strong> <code class="inline-code">api.grudge-studio.com/assets</code> — production GLB binaries on CDN with searchable metadata (category, bone map, animation packs).</li>
+        <li><strong>Live file search</strong> <code class="inline-code">objectstore.grudge-studio.com/v1/models</code> — the model files on the CDN, with category and tags.</li>
       </ul>
 
       <div class="endpoint-card">
@@ -2251,10 +2251,10 @@ npx vercel --prod                 # info.grudge-studio.com + objectstore.grudge-
       <div class="endpoint-card">
         <div class="endpoint-header">
           <span class="method">GET</span>
-          <span class="endpoint-url">https://api.grudge-studio.com/assets/category/environment</span>
+          <span class="endpoint-url">https://objectstore.grudge-studio.com/v1/models?limit=50</span>
         </div>
         <div class="endpoint-body">
-          <p class="endpoint-desc">Live D1 index of environment GLBs (maps, arenas). Each row includes <code class="inline-code">r2_key</code> → <code class="inline-code">https://assets.grudge-studio.com/{r2_key}</code>.</p>
+          <p class="endpoint-desc">Every indexed model file. Download one at <code class="inline-code">/v1/models/{id}/file</code>. Search by name with <code class="inline-code">/v1/assets?q=</code>, where each row has a <code class="inline-code">key</code> → <code class="inline-code">https://assets.grudge-studio.com/{key}</code>.</p>
         </div>
       </div>
     </section>
