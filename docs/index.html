@@ -7,7 +7,7 @@
   <meta name="description" content="Complete API documentation for Grudge Warlords game data">
   <!-- CANONICAL_META:START -->
     <link rel="canonical" href="https://info.grudge-studio.com/docs">
-    <meta name="grudge-canonical-generated" content="2027-01-02T13:03:02.725Z">
+    <meta name="grudge-canonical-generated" content="2027-01-02T13:41:49.066Z">
     <!-- CANONICAL_META:END -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -602,14 +602,14 @@ GET https://info.grudge-studio.com/api/v1/map-registry.json</code></pre>
 
     <section id="lore">
       <h2>Lore</h2>
-      <p>Public copy of the Warlords roster. Names come from GrudgeBuilder <code class="inline-code">lore.ts</code> + <code class="inline-code">heroCodex.ts</code>. Do not invent Sir Aldric / Grommash substitutes.</p>
+      <p>Public copy of the Warlords roster. Names come from <a href="https://github.com/MolochDaGod/Grudge-Builder">Grudge-Builder</a> <code class="inline-code">lore.ts</code> + <code class="inline-code">heroCodex.ts</code>. Do not invent Sir Aldric / Grommash substitutes.</p>
       <div class="endpoint-card">
         <div class="endpoint-header">
           <span class="method">GET</span>
           <span class="endpoint-url">/api/v1/lore.json</span>
         </div>
         <div class="endpoint-body">
-          <p class="endpoint-desc">The world, 3 gods and the 10 heroes written so far, out of the full roster of 24. Read them in the <a href="../LORE.html">Lore Book</a>. Built from <a href="../docs/loreHeroes.txt">loreHeroes.txt</a>.</p>
+          <p class="endpoint-desc">The world, 3 gods and all 24 roster heroes, each with a story, portrait, home region, bonds and quests. Ten have the full-length story (<code class="inline-code">storyLength: "full"</code>); the rest have the short one. Read them in the <a href="../LORE.html">Lore Book</a>. Built from <a href="../docs/loreHeroes.txt">loreHeroes.txt</a> and <a href="../docs/hero-roster.json">hero-roster.json</a>, copied from Grudge-Builder by <code class="inline-code">scripts/pull-hero-roster.mjs</code>.</p>
         </div>
       </div>
     </section>

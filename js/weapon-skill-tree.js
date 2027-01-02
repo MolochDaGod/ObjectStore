@@ -523,7 +523,7 @@
     return next;
   }
 
-  /** Merge mainhand five-slot + optional E (block) off-hand override (slots 1–3 only) */
+  /** Merge mainhand five-slot + optional F (block) off-hand override (slots 1–3 only) */
   function resolveEffectiveLoadout(mainhand, offhand, opts = {}) {
     const playerTier = opts.playerTier ?? mainhand?.tier ?? 1;
     const offhandToggleActive = opts.offhandToggleActive ?? opts.blockActive ?? false;
@@ -1233,7 +1233,7 @@
     return html;
   }
 
-  /** Render offhand modifier browser (SHIELD types or TOME coupling modes) — five-slot subset for E (block) */
+  /** Render offhand modifier browser (SHIELD types or TOME coupling modes) — five-slot subset for F (block) */
   function renderOffhandModifierColumns(typeId, opts = {}) {
     const def = getTypeDef(typeId);
     if (!def) return '<div class="wst-empty">Off-hand data not loaded.</div>';
@@ -1275,7 +1275,7 @@
     return `${intro}${renderSlotColumnsHTML(pseudo, { asset, playerTier, selectedSkills: {} })}`;
   }
 
-  /** Paired loadout controls — preview mainhand + shield/tome with E (block) */
+  /** Paired loadout controls — preview mainhand + shield/tome with F (block) */
   function renderPairedLoadoutBar(opts = {}) {
     const mainTypeId = String(opts.mainTypeId || '').toUpperCase();
     if (mainTypeId && !ONE_HAND_TYPES.has(mainTypeId)) return '';
