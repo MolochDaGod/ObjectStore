@@ -1,6 +1,6 @@
 /**
  * Builds the data behind LORE.html and SPELL_BOOK.html from files already in this repo.
- *   docs/loreHeroes.txt            → api/v1/lore.json
+ *   docs/loreHeroes.txt + docs/hero-roster.json → api/v1/lore.json
  *   api/v1/master-weaponSkills.json → api/v1/spell-book.json
  * Called by sync-docs-canonical.mjs. Nothing here is written by hand: a hero or spell
  * that is not in the source does not appear.
@@ -8,7 +8,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
 
-const PORTRAIT_CLASS = { mage: 'mage', warrior: 'warrior', ranger: 'ranger', worges: 'worg' };
 const field = (block, key) => (block.match(new RegExp(`^-?\\s*${key}:\\s*(.+)$`, 'm')) || [])[1]?.trim() || null;
 const quoted = (s) => [...String(s || '').matchAll(/"([^"]+)"(?:\s*\(([^)]+)\))?/g)];
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s-])\w/g, (c) => c.toUpperCase()).replace(/ (The|Of) /g, (c) => c.toLowerCase());
@@ -32,34 +31,43 @@ export function buildLore(root) {
     blessing: field(b, 'Blessing Effect'),
     temples: field(b, 'Temple Locations'),
   }));
-  const parts = text.split(/^HERO #\d+: /m).slice(1);
-  const heroes = parts.map((b) => {
-    const [, race, cls, faction] = b.match(/^RACE: (.+?) \| CLASS: (.+?) \| FACTION: (.+)$/m) || [];
-    const key = Object.keys(PORTRAIT_CLASS).find((k) => cls.toLowerCase().startsWith(k));
-    const file = `${race.toLowerCase()}_${PORTRAIT_CLASS[key]}`;
+  // The long stories in loreHeroes.txt, by roster id ("aurion_radiant" → "aurion").
+  const long = new Map(text.split(/^HERO #\d+: /m).slice(1).map((b) => [field(b, 'ID').split('_')[0], {
+    id: field(b, 'ID'),
+    titles: quoted(field(b, 'TITLE')).map((m) => m[1]),
+    knownAs: titleCase(b.split('\n')[0].replace(/\s*\(.*\)\s*$/, '')),
+    backstory: section(b, 'BACKSTORY').split(/\n\n/).map((p) => p.replace(/\n/g, ' ').trim()).filter(Boolean),
+    traits: field(b, 'Primary Traits'),
+    specialty: field(b, 'Specialty'),
+    weakness: field(b, 'Weakness'),
+    abilities: quoted(field(b, 'Signature Abilities')).map((m) => ({ name: m[1], effect: m[2] || null })),
+    philosophy: quoted(field(b, 'Fighting Philosophy'))[0]?.[1] || null,
+  }]));
+  const roster = JSON.parse(readFileSync(join(root, 'docs', 'hero-roster.json'), 'utf8')).heroes;
+  const stray = [...long.keys()].filter((k) => !roster.some((r) => r.id === k));
+  if (stray.length) throw new Error(`[build-books] not in the roster: ${stray}`);
+  const nameOf = Object.fromEntries(roster.map((r) => [r.id, r.name]));
+  const heroes = roster.map((r) => {
     // Check the copies the page shows: heroes/ is in .vercelignore, so it is missing on Vercel.
-    if (!existsSync(join(root, 'docs', 'portraits', `${file}.webp`))) throw new Error(`[build-books] docs/portraits/${file}.webp is missing`);
+    if (!existsSync(join(root, 'docs', 'portraits', `${r.id}.webp`))) throw new Error(`[build-books] docs/portraits/${r.id}.webp is missing`);
+    const t = long.get(r.id);
     return {
-      id: field(b, 'ID'),
-      name: titleCase(b.split('\n')[0].replace(/\s*\(.*\)\s*$/, '')),
-      titles: quoted(field(b, 'TITLE')).map((m) => m[1]),
-      race, class: cls, faction,
-      portrait: `https://assets.grudge-studio.com/heroes/portraits/${file}.png`,
-      backstory: section(b, 'BACKSTORY').split(/\n\n/).map((p) => p.replace(/\n/g, ' ').trim()).filter(Boolean),
-      traits: field(b, 'Primary Traits'),
-      specialty: field(b, 'Specialty'),
-      weakness: field(b, 'Weakness'),
-      abilities: quoted(field(b, 'Signature Abilities')).map((m) => ({ name: m[1], effect: m[2] || null })),
-      philosophy: quoted(field(b, 'Fighting Philosophy'))[0]?.[1] || null,
+      id: t?.id || r.id, rosterId: r.id, name: r.name, knownAs: t?.knownAs || null, titles: [r.title, ...(t?.titles || []).filter((x) => x !== r.title)],
+      race: r.race, class: r.class, faction: r.faction, level: r.level, region: r.region,
+      portrait: `https://info.grudge-studio.com/docs/portraits/${r.id}.webp`,
+      backstory: t?.backstory || [r.lore, r.backstory], storyLength: t ? 'full' : 'short',
+      traits: t?.traits || null, specialty: t?.specialty || r.strengths.join(', '), weakness: t?.weakness || r.weaknesses.join(', '),
+      weapons: r.weapons, abilities: t?.abilities || r.abilities, philosophy: t?.philosophy || null, quote: r.quote, tagline: r.tagline,
+      bonds: r.bonds.filter((x) => nameOf[x.hero]).map((x) => ({ ...x, name: nameOf[x.hero] })), quests: r.quests,
     };
   });
   if (gods.length !== 3 || !heroes.length || heroes.some((h) => !h.id || !h.race || !h.backstory.length)) {
-    throw new Error(`[build-books] loreHeroes.txt did not parse: ${gods.length} gods, ${heroes.length} heroes`);
+    throw new Error(`[build-books] the lore did not parse: ${gods.length} gods, ${heroes.length} heroes`);
   }
   const world = section(text, 'THE WORLD OF GRUDGE WARLORDS').split(/\n\s*\n|\n=/)[0].replace(/\n/g, ' ').replace('THE COSMIC WATERFALL', 'the Cosmic Waterfall');
   if (/={3}/.test(world)) throw new Error('[build-books] world text ran into the next heading');
   return {
-    version: '2.0.0', source: 'docs/loreHeroes.txt', page: 'https://info.grudge-studio.com/LORE.html',
+    version: '3.0.0', source: ['docs/loreHeroes.txt', 'docs/hero-roster.json'], page: 'https://info.grudge-studio.com/LORE.html',
     era: 'warlords', world, totalGods: gods.length, totalHeroes: heroes.length, gods, heroes,
     rawTextUrl: 'https://info.grudge-studio.com/docs/loreHeroes.txt',
   };

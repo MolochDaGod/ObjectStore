@@ -361,7 +361,7 @@ All frontend assets from grudgewarlords.com (Grudge-Builder) are now served from
 | `/api/v1/regions.json` | 5 world regions with zone mappings |
 | `/api/v1/battleFormations.json` | Player/enemy row formations |
 | `/api/v1/randomEvents.json` | 8 random event templates |
-| `/api/v1/lore.json` | 3 gods + hero lore entries |
+| `/api/v1/lore.json` | 3 gods + 24 heroes |
 | `/api/v1/audio.json` | 450 sound effect registry |
 | `/api/v1/video.json` | 6 cinematic video registry |
 | `/api/v1/heroes.json` | 36 hero portrait + effect images |
