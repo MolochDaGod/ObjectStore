@@ -7,7 +7,7 @@
   <meta name="description" content="Complete API documentation for Grudge Warlords game data">
   <!-- CANONICAL_META:START -->
     <link rel="canonical" href="https://info.grudge-studio.com/docs">
-    <meta name="grudge-canonical-generated" content="2027-01-02T12:53:10.961Z">
+    <meta name="grudge-canonical-generated" content="2027-01-02T12:59:01.741Z">
     <!-- CANONICAL_META:END -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -141,8 +141,8 @@
     <nav class="banners" aria-label="Eras">
       <a class="banner era-warlords" href="#combat-warlords"><strong>Warlords</strong><span>Medieval. Steel, bows and magic, with 300 skills.</span></a>
       <a class="banner era-nexus" href="#combat-nexus"><strong>Nexus</strong><span>Today to 2200. Cards, guns, streets and skate parks.</span></a>
-      <a class="banner era-voxel" href="#combat-voxel"><strong>Voxel</strong><span>Scriptable worlds, helpers and mods, plus Grudges survival.</span></a>
-      <a class="banner era-armada" href="#era-systems"><strong>Armada</strong><span>Deep sci-fi. Ships and mechs, models only so far.</span></a>
+      <a class="banner era-voxel" href="#voxel-assets"><strong>Voxel</strong><span>Scriptable worlds, helpers, mods and libraries.</span></a>
+      <a class="banner era-armada" href="#combat-armada"><strong>Armada</strong><span>Deep sci-fi. Starships, mechs and survival in Grudges.</span></a>
     </nav>
 
     <section id="overview">
@@ -1530,7 +1530,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       </table>
       <div class="warning">
         <div class="warning-title">Handoff + product lock</div>
-        <p>Play URL is always <code class="inline-code">?characterId=&lt;RFC-UUID&gt;&amp;era=&lt;era&gt;</code>. Grudges <strong>play roster is <code class="inline-code">era=voxel</code></strong>. Nexus is the stat/API name and the Grudges main-panel sheet — do not default Grudges heroes to <code class="inline-code">era=nexus</code>. Combat and weapons per era: <a href="#era-combat">Combat &amp; weapons by era</a>.</p>
+        <p>Play URL is always <code class="inline-code">?characterId=&lt;RFC-UUID&gt;&amp;era=&lt;era&gt;</code>. Grudges is an armada game, but its <strong>saved heroes still carry <code class="inline-code">era=voxel</code></strong>, so load them with that tag. Nexus is the stat/API name and the Grudges main-panel sheet — do not default Grudges heroes to <code class="inline-code">era=nexus</code>. Combat and weapons per era: <a href="#era-combat">Combat &amp; weapons by era</a>.</p>
       </div>
       <div class="endpoint-card">
         <div class="endpoint-header">
@@ -1561,22 +1561,21 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       <ul>
         <li><span class="era era-warlords">warlords</span> Medieval and fantasy.</li>
         <li><span class="era era-nexus">nexus</span> Today up to the year 2200.</li>
-        <li><span class="era era-armada">armada</span> Deep science fiction: starships and mechs.</li>
-        <li><span class="era era-voxel">voxel</span> Scriptable worlds, helpers, mods and libraries. Also Grudges, by product lock.</li>
+        <li><span class="era era-armada">armada</span> Deep science fiction: starships, mechs, lost worlds and survival.</li>
+        <li><span class="era era-voxel">voxel</span> Scriptable worlds, helpers, mods and libraries.</li>
       </ul>
-      <p>"Not set" means none of the four fits yet.</p>
+
       <!-- SPAWN_WORLDS:START -->
       <div class="chips" id="worldChips" role="group" aria-label="Filter worlds by era">
         <button type="button" class="chip on" data-era="" aria-pressed="true">All 33</button>
         <button type="button" class="chip era-warlords" data-era="warlords" aria-pressed="false">warlords 10</button>
-        <button type="button" class="chip era-nexus" data-era="nexus" aria-pressed="false">nexus 16</button>
-        <button type="button" class="chip era-voxel" data-era="voxel" aria-pressed="false">voxel 4</button>
-        <button type="button" class="chip era-armada" data-era="armada" aria-pressed="false">armada 2</button>
-        <button type="button" class="chip era-unset" data-era="unset" aria-pressed="false">not set 1</button>
+        <button type="button" class="chip era-nexus" data-era="nexus" aria-pressed="false">nexus 15</button>
+        <button type="button" class="chip era-voxel" data-era="voxel" aria-pressed="false">voxel 3</button>
+        <button type="button" class="chip era-armada" data-era="armada" aria-pressed="false">armada 5</button>
       </div>
       <div class="scroll"><table class="worlds" id="worldTable">
         <tr><th>World</th><th>Era</th><th>IDs (select to copy)</th></tr>
-        <tr data-era="voxel"><td><a href="https://www.spawn.co/@survival/grudges">Grudges</a><br><small>@survival/grudges</small></td><td><span class="era era-voxel">voxel</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d" title="Copy app ID">3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d</button><br><span>world</span> <button type="button" class="copy-id" data-copy="e51b543f-7c9f-488f-9d48-9bcde5cd9ee0" title="Copy world ID">e51b543f-7c9f-488f-9d48-9bcde5cd9ee0</button></td></tr>
+        <tr data-era="armada"><td><a href="https://www.spawn.co/@survival/grudges">Grudges</a><br><small>@survival/grudges</small></td><td><span class="era era-armada">armada</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d" title="Copy app ID">3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d</button><br><span>world</span> <button type="button" class="copy-id" data-copy="e51b543f-7c9f-488f-9d48-9bcde5cd9ee0" title="Copy world ID">e51b543f-7c9f-488f-9d48-9bcde5cd9ee0</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/nexus-nemesis-season-1">Nexus Nemesis: Season 1</a><br><small>@survival/nexus-nemesis-season-1</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="cee9f535-4f05-48c1-bd4a-31e438df3484" title="Copy app ID">cee9f535-4f05-48c1-bd4a-31e438df3484</button><br><span>world</span> <button type="button" class="copy-id" data-copy="f2c48349-5890-4a2b-a3fa-c411c4c5d2a2" title="Copy world ID">f2c48349-5890-4a2b-a3fa-c411c4c5d2a2</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/nexus-nemesis-season-1-2">Nexus Nemesis: Season 1</a><br><small>@survival/nexus-nemesis-season-1-2</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="b3019635-c6f1-42b7-914e-7ca263d1ccf0" title="Copy app ID">b3019635-c6f1-42b7-914e-7ca263d1ccf0</button><br><span>world</span> <button type="button" class="copy-id" data-copy="d5cfccfd-cfd6-49df-8d9a-e1c5c61a02c2" title="Copy world ID">d5cfccfd-cfd6-49df-8d9a-e1c5c61a02c2</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/grudge-links">Grudge Links</a><br><small>@survival/grudge-links</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="0eab05fa-f4ba-4678-bd2d-ca7b9c9b5503" title="Copy app ID">0eab05fa-f4ba-4678-bd2d-ca7b9c9b5503</button><br><span>world</span> <button type="button" class="copy-id" data-copy="6377c9c1-e86c-4ca2-8176-2c91cee1bb96" title="Copy world ID">6377c9c1-e86c-4ca2-8176-2c91cee1bb96</button></td></tr>
@@ -1596,7 +1595,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@doperbud/1-spawn-survival">1 Spawn - Survival</a><br><small>@doperbud/1-spawn-survival</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="3e54a848-3505-45d3-9308-bc5f5a80f08d" title="Copy app ID">3e54a848-3505-45d3-9308-bc5f5a80f08d</button><br><span>world</span> <button type="button" class="copy-id" data-copy="4e6ce53c-d7f0-4838-be89-008fb97b3d74" title="Copy world ID">4e6ce53c-d7f0-4838-be89-008fb97b3d74</button></td></tr>
         <tr data-era="warlords"><td><a href="https://www.spawn.co/@doperbud/g-t-t-g-grudge-table-top-games">G.T.T.G: Grudge Table Top Games</a><br><small>@doperbud/g-t-t-g-grudge-table-top-games</small></td><td><span class="era era-warlords">warlords</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="c8f6fcc7-e1e5-4b36-b207-12a7dc966474" title="Copy app ID">c8f6fcc7-e1e5-4b36-b207-12a7dc966474</button><br><span>world</span> <button type="button" class="copy-id" data-copy="0fecf87f-b0b6-4190-a5d6-7b02be31b424" title="Copy world ID">0fecf87f-b0b6-4190-a5d6-7b02be31b424</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@doperbud/grudge-links-7">Grudge Links 7</a><br><small>@doperbud/grudge-links-7</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="268da2ff-5433-4b0a-bb39-9e8f6a3cac3f" title="Copy app ID">268da2ff-5433-4b0a-bb39-9e8f6a3cac3f</button><br><span>world</span> <button type="button" class="copy-id" data-copy="96f635b2-40bc-44f4-9223-cabd529c39e0" title="Copy world ID">96f635b2-40bc-44f4-9223-cabd529c39e0</button></td></tr>
-        <tr data-era="nexus"><td><a href="https://www.spawn.co/@doperbud/grudges">Grudges</a><br><small>@doperbud/grudges</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="61dd7e53-747d-45ed-8767-b63b6f355f0f" title="Copy app ID">61dd7e53-747d-45ed-8767-b63b6f355f0f</button><br><span>world</span> <button type="button" class="copy-id" data-copy="c0f8f67a-1348-463c-aa4a-4e94cb96ea0a" title="Copy world ID">c0f8f67a-1348-463c-aa4a-4e94cb96ea0a</button></td></tr>
+        <tr data-era="armada"><td><a href="https://www.spawn.co/@doperbud/grudges">Grudges</a><br><small>@doperbud/grudges</small></td><td><span class="era era-armada">armada</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="61dd7e53-747d-45ed-8767-b63b6f355f0f" title="Copy app ID">61dd7e53-747d-45ed-8767-b63b6f355f0f</button><br><span>world</span> <button type="button" class="copy-id" data-copy="c0f8f67a-1348-463c-aa4a-4e94cb96ea0a" title="Copy world ID">c0f8f67a-1348-463c-aa4a-4e94cb96ea0a</button></td></tr>
         <tr data-era="warlords"><td><a href="https://www.spawn.co/@doperbud/warfield-grudge">Warfield Grudge</a><br><small>@doperbud/warfield-grudge</small></td><td><span class="era era-warlords">warlords</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="b826a036-ca76-4f63-bdab-2fe215f29f0c" title="Copy app ID">b826a036-ca76-4f63-bdab-2fe215f29f0c</button><br><span>world</span> <button type="button" class="copy-id" data-copy="25eee7d7-ebcb-4d67-9976-5a5371eb5020" title="Copy world ID">25eee7d7-ebcb-4d67-9976-5a5371eb5020</button></td></tr>
         <tr data-era="warlords"><td><a href="https://www.spawn.co/@molochdadev/game-2">New Game</a><br><small>@molochdadev/game-2</small></td><td><span class="era era-warlords">warlords</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="3ad03790-3baf-4690-81e3-b699ab427008" title="Copy app ID">3ad03790-3baf-4690-81e3-b699ab427008</button><br><span>world</span> <button type="button" class="copy-id" data-copy="51daf9f8-cbf6-4935-ab75-6138c3767b6d" title="Copy world ID">51daf9f8-cbf6-4935-ab75-6138c3767b6d</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@racalvin/budb-solver">BUDB SOLVER</a><br><small>@racalvin/budb-solver</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="73d5da3c-761a-40a1-9b73-3992de49237f" title="Copy app ID">73d5da3c-761a-40a1-9b73-3992de49237f</button><br><span>world</span> <button type="button" class="copy-id" data-copy="e6726eaa-84cc-4822-969c-7e05f9d9fcdc" title="Copy world ID">e6726eaa-84cc-4822-969c-7e05f9d9fcdc</button></td></tr>
@@ -1607,7 +1606,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/grudge-lock">Grudge Lock</a><br><small>@survival/grudge-lock</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="1ccd7326-243b-429c-8422-80e328a4373e" title="Copy app ID">1ccd7326-243b-429c-8422-80e328a4373e</button><br><span>world</span> <button type="button" class="copy-id" data-copy="60cf4ba0-7809-4cb8-89d9-d29b86447255" title="Copy world ID">60cf4ba0-7809-4cb8-89d9-d29b86447255</button></td></tr>
         <tr data-era="armada"><td><a href="https://www.spawn.co/@survival/helix-the-infusion">HELIX: The Infusion</a><br><small>@survival/helix-the-infusion</small></td><td><span class="era era-armada">armada</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="e40c2a05-18e1-4a11-9151-69dc82a5141e" title="Copy app ID">e40c2a05-18e1-4a11-9151-69dc82a5141e</button><br><span>world</span> <button type="button" class="copy-id" data-copy="67e9978c-8920-44ae-9be1-9ea2121aad84" title="Copy world ID">67e9978c-8920-44ae-9be1-9ea2121aad84</button></td></tr>
         <tr data-era="warlords"><td><a href="https://www.spawn.co/@survival/i-am-mmo">I AM MMO</a><br><small>@survival/i-am-mmo</small></td><td><span class="era era-warlords">warlords</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="37b1c18e-85be-44a9-a092-4635328cdfe2" title="Copy app ID">37b1c18e-85be-44a9-a092-4635328cdfe2</button><br><span>world</span> <button type="button" class="copy-id" data-copy="5e557724-f5ea-4512-931b-05261388784e" title="Copy world ID">5e557724-f5ea-4512-931b-05261388784e</button></td></tr>
-        <tr data-era="unset"><td><a href="https://www.spawn.co/@survival/pre">Pre</a><br><small>@survival/pre</small></td><td><span class="era era-unset">not set</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="26609814-560c-44dd-a819-32ebb108ca87" title="Copy app ID">26609814-560c-44dd-a819-32ebb108ca87</button><br><span>world</span> <button type="button" class="copy-id" data-copy="9b9f1410-1299-44f5-8b52-fc7a5fd57887" title="Copy world ID">9b9f1410-1299-44f5-8b52-fc7a5fd57887</button></td></tr>
+        <tr data-era="armada"><td><a href="https://www.spawn.co/@survival/pre">Pre</a><br><small>@survival/pre</small></td><td><span class="era era-armada">armada</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="26609814-560c-44dd-a819-32ebb108ca87" title="Copy app ID">26609814-560c-44dd-a819-32ebb108ca87</button><br><span>world</span> <button type="button" class="copy-id" data-copy="9b9f1410-1299-44f5-8b52-fc7a5fd57887" title="Copy world ID">9b9f1410-1299-44f5-8b52-fc7a5fd57887</button></td></tr>
         <tr data-era="nexus"><td><a href="https://www.spawn.co/@survival/spawn-poker">Spawn Poker</a><br><small>@survival/spawn-poker</small></td><td><span class="era era-nexus">nexus</span></td><td class="ids"><span>app</span> <button type="button" class="copy-id" data-copy="6b10a8aa-264f-4f32-896a-e22f1f39a344" title="Copy app ID">6b10a8aa-264f-4f32-896a-e22f1f39a344</button><br><span>world</span> <button type="button" class="copy-id" data-copy="26a956c8-bb30-4608-8b8b-faadb9b9e5f0" title="Copy world ID">26a956c8-bb30-4608-8b8b-faadb9b9e5f0</button></td></tr>
       </table></div>
       <!-- SPAWN_WORLDS:END -->
@@ -1668,7 +1667,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
 
     <section id="survival-codex">
       <h2>Survival Codex items</h2>
-      <p>The item list for <a href="https://grudges.grudge-studio.com">Grudges</a>, the voxel-era survival game: <strong>373 items</strong> and <strong>171 recipes</strong>. The table below loads live from the game's own list, so it cannot go out of date.</p>
+      <p>The item list for <a href="https://grudges.grudge-studio.com">Grudges</a>, the armada-era survival game: <strong>373 items</strong> and <strong>171 recipes</strong>. The table below loads live from the game's own list, so it cannot go out of date.</p>
       <div class="endpoint-card">
         <div class="endpoint-header"><span class="method">GET</span><span class="endpoint-url">https://grudges.grudge-studio.com/data/items.json</span></div>
         <div class="endpoint-body">
@@ -1720,9 +1719,10 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       <table>
         <tr><th>Era</th><th>Fighting style</th><th>Weapons from</th></tr>
         <tr><td><strong>warlords</strong></td><td>Melee, bows and magic</td><td><a href="../api/v1/master-weapon-prefabs.json">master-weapon-prefabs.json</a> · <a href="../api/v1/master-weaponSkills.json">master-weaponSkills.json</a></td></tr>
-        <tr><td><strong>voxel</strong> (Grudges)</td><td>Survival melee, guns and aimed abilities</td><td><a href="https://grudges.grudge-studio.com/data/items.json">items.json</a> · <a href="https://grudges.grudge-studio.com/data/systems-combat.json">systems-combat.json</a></td></tr>
+        <tr><td><strong>armada</strong> (Grudges)</td><td>Survival melee, guns and aimed abilities</td><td><a href="https://grudges.grudge-studio.com/data/items.json">items.json</a> · <a href="https://grudges.grudge-studio.com/data/systems-combat.json">systems-combat.json</a></td></tr>
         <tr><td><strong>nexus</strong></td><td>Turn-based cards</td><td><a href="https://nemesis.grudge-studio.com/api/cards/season0/all">Season 0 cards</a></td></tr>
-        <tr><td><strong>armada</strong></td><td>Ships and mechs with hardpoints. Not open yet.</td><td><a href="../api/v1/grudge-armada.json">grudge-armada.json</a> lists models only. No weapon numbers yet.</td></tr>
+        <tr><td><strong>armada</strong> (ships, mechs)</td><td>Ships and mechs with hardpoints. Not open yet.</td><td><a href="../api/v1/grudge-armada.json">grudge-armada.json</a> lists models only. No weapon numbers yet.</td></tr>
+        <tr><td><strong>voxel</strong></td><td>None of its own. Helpers and mods follow the game they are used in.</td><td>–</td></tr>
       </table>
 
       <h3 id="combat-warlords">Warlords</h3>
@@ -1731,7 +1731,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
         <tr><th>Rule</th><th>How it works</th></tr>
         <tr><td>Starter weapon (T0)</td><td>3 skill slots. Two are filled, the player picks the third.</td></tr>
         <tr><td>Crafted weapon (T1–T8)</td><td>5 slots.</td></tr>
-        <tr><td>Shield or tome</td><td>Hold <code class="inline-code">E</code> with a one-handed weapon: the off-hand skills take slots 1–3. Slots 4 and 5 stay. The skill file and skill page say E; the prefab file still says F.</td></tr>
+        <tr><td>Shield or tome</td><td>Hold <code class="inline-code">F</code> with a one-handed weapon: the skills of the shield or tome in your other hand take slots 1–3. Slots 4 and 5 stay. <code class="inline-code">E</code> is always interact.</td></tr>
         <tr><td>Defense</td><td><code class="inline-code">damage taken = incoming × (100 − √defense) / 100</code></td></tr>
         <tr><td>Block</td><td>On a successful block: <code class="inline-code">damage × (1 − block factor)</code>. Chance is capped at 75%. A blocked hit cannot crit.</td></tr>
         <tr><td>Critical</td><td><code class="inline-code">damage × crit factor</code>. Chance is capped at 75%.</td></tr>
@@ -1741,7 +1741,7 @@ npm run home-island:upload            # R2 put (skip if size matches)</code></pr
       </table>
       <p>Formulas: <a href="../api/v1/master-attributes.json">master-attributes.json</a>. Bleed, burn and other stacks are <a href="#weapon-passives">designed but not built yet</a>.</p>
 
-      <h3 id="combat-voxel">Voxel (Grudges)</h3>
+      <h3 id="combat-armada">Armada (Grudges)</h3>
       <table>
         <tr><th>Input</th><th>Does</th></tr>
         <tr><td>Left mouse</td><td>Weapon combo</td></tr>

@@ -139,7 +139,7 @@
     },
     "voxel": {
       "id": "voxel",
-      "setting": "Scriptable worlds, helpers, mods and libraries. Also Grudges, by product lock.",
+      "setting": "Scriptable worlds, helpers, mods and libraries.",
       "status": "canonical",
       "slots": 4,
       "pipeline": "voxel / Mixamo explorer / TVS",
@@ -162,11 +162,11 @@
         "tvs": "models/voxels/tvs/",
         "generic": "models/voxel/"
       },
-      "productLock": "Grudges = voxel-era lead game. Do not default Grudges heroes to era=nexus."
+      "productLock": "Save tag only: Grudges heroes are stored with era=voxel. The game itself is armada era. Do not default Grudges heroes to era=nexus."
     },
     "armada": {
       "id": "armada",
-      "setting": "Deep science fiction: starships and mechs.",
+      "setting": "Deep science fiction: starships, mechs, lost worlds and survival.",
       "status": "gated",
       "slots": 4,
       "pipeline": "naval / mech hardpoints",
@@ -194,7 +194,15 @@
         "HPL",
         "HPR",
         "core"
-      ]
+      ],
+      "games": [
+        "@survival/grudges",
+        "@racalvin/armada",
+        "@doperbud/grudges",
+        "@survival/helix-the-infusion",
+        "@survival/pre"
+      ],
+      "savedHeroes": "Grudges is an armada-era game, but its web version saves heroes with era=voxel. Load them with GET /api/characters?era=voxel until the game and its saved heroes are moved."
     }
   },
   "updatePattern": {

@@ -21,7 +21,7 @@
  *   Iguana form exception (ALE): LMB = Rejuvenation; key 1 is a form skill. LMB ≠ key 1.
  *
  * Off-hand rules:
- *   SHIELD + TOME — hold E (block) replaces mainhand skill slots (keys 2–4: former 1–3);
+ *   SHIELD + TOME — hold F (block) replaces mainhand skill slots (keys 2–4: former 1–3);
  *   key 1 stays the basic attack; key 5 is the style picks (old Button 4) and stays on the main weapon.
  *   The old Button 5 type-ultimate has no key yet.
  *   Passives stay visible with no hotbar key.
@@ -91,7 +91,7 @@
     arcane: 'ranged',
   };
 
-  const OFFHAND_TOGGLE_KEY = 'E';
+  const OFFHAND_TOGGLE_KEY = 'F';
   const OFFHAND_INJECT_SLOTS = ['primary', 'secondary', 'ability'];
 
   const SLOT_TYPES = ['primary', 'secondary', 'ability', 'ultimate'];
