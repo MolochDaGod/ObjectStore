@@ -13,7 +13,7 @@
  * NEVER backfill SPA HTML as .js / .glb — info.grudge-studio.com 200s the hub.
  */
 /** Where a file the bucket lacks is looked for. Pages holds the whole repo; info leaves pictures and models out and answers its home page instead. */
-const FALLBACKS = ['https://molochdagod.github.io/ObjectStore', 'https://info.grudge-studio.com'];
+const FALLBACKS = ['https://molochdagod.github.io/ObjectStore', 'https://raw.githubusercontent.com/MolochDaGod/ObjectStore/main', 'https://info.grudge-studio.com'];
 const VERSION = '2.3.3';
 
 /** Bytes read to tell a web page from a real file */
