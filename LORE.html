@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lore Book - Grudge Warlords</title>
+  <meta name="description" content="The world, gods and heroes of Grudge Warlords.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/grudge-game-fonts.css">
+  <link rel="stylesheet" href="./docs/docs.css">
+</head>
+<body>
+  <main class="book">
+    <h1>Lore Book</h1>
+    <p class="lede" id="world">Loading the lore…</p>
+    <h2>The three gods</h2>
+    <div class="gods" id="gods"></div>
+    <h2>The heroes</h2>
+    <p id="count"></p>
+    <div id="heroChips" role="group" aria-label="Jump to a hero"></div>
+    <div id="heroes"></div>
+    <p style="margin-top:32px">Data: <a href="./api/v1/lore.json">lore.json</a>. Dialogue and the long stories: <a href="./docs/loreHeroes.txt">loreHeroes.txt</a>. Spells: <a href="./SPELL_BOOK.html">Spell Book</a>.</p>
+  </main>
+  <script>
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function put(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
+  function load(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function facts(rows) { var d = el('dl'); rows.forEach(function (r) { if (r[1]) put(d, put(el('div'), el('dt', '', r[0]), el('dd', '', r[1]))); }); return d; }
+  load('./api/v1/lore.json').then(function (d) {
+    document.getElementById('world').textContent = d.world;
+    var gods = document.getElementById('gods'), heroes = document.getElementById('heroes'), chips = document.getElementById('heroChips');
+    d.gods.forEach(function (g) {
+      put(gods, put(el('section'), el('h3', '', g.name), el('p', '', g.role), facts([['Patron of', g.patronOf], ['Domain', g.domain], ['Artifacts', g.artifacts], ['Blessing', g.blessing], ['Temples', g.temples]])));
+    });
+    document.getElementById('count').textContent = d.totalHeroes + ' heroes across three factions. Pick one, or read on.';
+    var chipFor = {}, idOf = {}, seen = {};
+    d.heroes.forEach(function (h) { idOf[h.rosterId] = h.id; });
+    d.heroes.forEach(function (h) {
+      var side = h.faction.replace('The ', '').toLowerCase();
+      if (!seen[side]) {
+        seen[side] = 1;
+        var head = el('h2', 'faction ' + side, h.faction); head.id = side; put(heroes, head);
+        var group = el('div', 'chips ' + side); put(chips, put(group, el('span', 'chip-label', h.faction)));
+        chipFor[side] = group;
+      }
+      var row = el('article', 'hero-row ' + side); row.id = h.id;
+      var art = el('div');
+      if (h.portrait) { var i = el('img'); i.src = './docs/portraits/' + h.rosterId + '.webp'; i.alt = 'Portrait of ' + h.name; i.loading = 'lazy'; i.width = 560; i.height = 800; put(art, i); }
+      var txt = put(el('div'), el('h3', '', h.name), el('p', 'who', h.titles.join(', ') + '. ' + h.race + ' ' + h.class + ', level ' + h.level + ', of ' + h.region + '.'));
+      var say = h.philosophy || h.quote || h.tagline;
+      put(txt, el('blockquote', '', h.philosophy || h.quote ? '“' + say + '”' : say));
+      h.backstory.forEach(function (p) { put(txt, el('p', 'story', p)); });
+      var f = facts([['Nature', h.traits], ['Carries', h.weapons], ['Good at', h.specialty], ['Weak points', h.weakness], ['Signature moves', h.abilities.map(function (a) { return a.name + (a.effect ? ' (' + a.effect + ')' : ''); }).join(', ')]]);
+      f.className = 'facts'; put(txt, f);
+      if (h.bonds.length) {
+        var b = el('p', 'bonds');
+        h.bonds.forEach(function (r, n) { var a = el('a', '', r.name); a.href = '#' + idOf[r.hero]; if (n) put(b, el('br')); put(b, el('b', '', r.type.replace('_', ' ') + ': '), a); b.appendChild(document.createTextNode('. ' + r.description.replace(/\.$/, '') + '.')); });
+        put(txt, b);
+      }
+      if (h.quests.length) {
+        var q = el('details'), ul = el('ul'); put(q, el('summary', '', 'Quests (' + h.quests.length + ')'));
+        h.quests.forEach(function (x) { var li = put(el('li'), el('b', '', x.title)); li.appendChild(document.createTextNode(': ' + x.description + '.')); put(ul, li); });
+        put(txt, put(q, ul));
+      }
+      put(heroes, put(row, art, txt));
+      var c = el('a', 'chip', h.name); c.href = '#' + h.id; put(chipFor[side], c);
+    });
+    var t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView();
+  }).catch(function () { document.getElementById('world').textContent = 'The lore did not load. Try again, or read loreHeroes.txt below.'; });
+  </script>
+  <script src="./js/nav.js"></script>
+  <script src="./docs/docs.js"></script>
+</body>
+</html>

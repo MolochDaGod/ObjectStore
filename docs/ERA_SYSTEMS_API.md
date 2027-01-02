@@ -27,7 +27,7 @@ Handoff into any game: `?characterId=<uuid>&era=<era>`.
 | **voxel** | Grudges + Mine-Loader + GRUDOX | BIO…GRA in Grudges | TVS / explorer | `?era=voxel` |
 | **armada** | gated naval/mech | ship hardpoints | armada packs | `?era=armada` |
 
-**Product lock:** Grudges heroes are **`era=voxel`**. Nexus remains the stat/API name and the Grudges main-panel sheet.
+**Grudges:** the game is **armada** era. Its saved heroes still carry the tag **`era=voxel`**, so load them with `?era=voxel`. Nexus remains the stat/API name and the Grudges main-panel sheet.
 
 UI contracts (slots/tabs): `https://ui.grudge-studio.com/api/main-panel/{era}`.
 

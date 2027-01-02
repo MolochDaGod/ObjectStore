@@ -21,7 +21,7 @@
  *   Iguana form exception (ALE): LMB = Rejuvenation; key 1 is a form skill. LMB ≠ key 1.
  *
  * Off-hand rules:
- *   SHIELD + TOME — hold E (block) replaces mainhand skill slots (keys 2–4: former 1–3);
+ *   SHIELD + TOME — hold F (block) replaces mainhand skill slots (keys 2–4: former 1–3);
  *   key 1 stays the basic attack; key 5 is the style picks (old Button 4) and stays on the main weapon.
  *   The old Button 5 type-ultimate has no key yet.
  *   Passives stay visible with no hotbar key.
@@ -91,7 +91,7 @@
     arcane: 'ranged',
   };
 
-  const OFFHAND_TOGGLE_KEY = 'E';
+  const OFFHAND_TOGGLE_KEY = 'F';
   const OFFHAND_INJECT_SLOTS = ['primary', 'secondary', 'ability'];
 
   const SLOT_TYPES = ['primary', 'secondary', 'ability', 'ultimate'];
@@ -523,7 +523,7 @@
     return next;
   }
 
-  /** Merge mainhand five-slot + optional E (block) off-hand override (slots 1–3 only) */
+  /** Merge mainhand five-slot + optional F (block) off-hand override (slots 1–3 only) */
   function resolveEffectiveLoadout(mainhand, offhand, opts = {}) {
     const playerTier = opts.playerTier ?? mainhand?.tier ?? 1;
     const offhandToggleActive = opts.offhandToggleActive ?? opts.blockActive ?? false;
@@ -1233,7 +1233,7 @@
     return html;
   }
 
-  /** Render offhand modifier browser (SHIELD types or TOME coupling modes) — five-slot subset for E (block) */
+  /** Render offhand modifier browser (SHIELD types or TOME coupling modes) — five-slot subset for F (block) */
   function renderOffhandModifierColumns(typeId, opts = {}) {
     const def = getTypeDef(typeId);
     if (!def) return '<div class="wst-empty">Off-hand data not loaded.</div>';
@@ -1275,7 +1275,7 @@
     return `${intro}${renderSlotColumnsHTML(pseudo, { asset, playerTier, selectedSkills: {} })}`;
   }
 
-  /** Paired loadout controls — preview mainhand + shield/tome with E (block) */
+  /** Paired loadout controls — preview mainhand + shield/tome with F (block) */
   function renderPairedLoadoutBar(opts = {}) {
     const mainTypeId = String(opts.mainTypeId || '').toUpperCase();
     if (mainTypeId && !ONE_HAND_TYPES.has(mainTypeId)) return '';

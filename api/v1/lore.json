@@ -1,7 +1,1738 @@
 {
-  "gods": [],
-  "heroes": [],
-  "totalGods": 0,
-  "totalHeroes": 0,
-  "rawTextUrl": "https://raw.githubusercontent.com/MolochDaGod/ObjectStore/main/docs/loreHeroes.txt"
+  "version": "3.0.0",
+  "source": [
+    "docs/loreHeroes.txt",
+    "docs/hero-roster.json"
+  ],
+  "page": "https://info.grudge-studio.com/LORE.html",
+  "era": "warlords",
+  "world": "The realm consists of endless floating islands drifting through an infinite sky. At the edge of existence lies the Cosmic Waterfall - a void of pure entropy that slowly consumes islands, pulling them into oblivion. The closer to the Waterfall, the stronger the magic flows from the gods. The further away, the safer but weaker. All races struggle between power and survival in this eternal migration.",
+  "totalGods": 3,
+  "totalHeroes": 24,
+  "gods": [
+    {
+      "id": "odin",
+      "name": "Odin the All-Father",
+      "patronOf": "The Crusade (Humans, Barbarians)",
+      "domain": "War, Wisdom, Fate, Victory",
+      "artifacts": "Gungnir (cosmic spear), Ravens Huginn & Muninn, Wolves Geri & Freki",
+      "essence": "Gold lightning, celestial runes, one all-seeing eye",
+      "role": "Patron of warriors who seek victory through strength and strategy",
+      "blessing": "+25% combat damage, reveals enemy weaknesses",
+      "temples": "Mountain peaks near the Waterfall's edge"
+    },
+    {
+      "id": "madra",
+      "name": "Madra the Chaos Mother",
+      "patronOf": "The Legion (Orcs, Undead)",
+      "domain": "Entropy, Transformation, Destruction, Rebirth",
+      "artifacts": "The Void Crown, Arms of Infinite Reach, The Shatter Stone",
+      "essence": "Purple-black chaos storms, reality fractures",
+      "role": "Force of necessary destruction and evolution",
+      "blessing": "+30% chaos damage, chance to corrupt enemy abilities",
+      "temples": "Islands closest to the Waterfall (most dangerous)"
+    },
+    {
+      "id": "omni",
+      "name": "The Omni - the Eternal One",
+      "patronOf": "The Fabled (Elves, Dwarves)",
+      "domain": "Balance, Unity, Infinity, Harmony",
+      "artifacts": "Third Eye of Creation, Scales of Existence, The Unifying Light",
+      "essence": "Pure white-silver transcendent radiance",
+      "role": "Keeper of cosmic balance, prevents total annihilation",
+      "blessing": "+20% all resistances, healing amplification",
+      "temples": "Central islands, equidistant from Waterfall and outer rim"
+    }
+  ],
+  "heroes": [
+    {
+      "id": "aurion_radiant",
+      "rosterId": "aurion",
+      "name": "Aurion Solbrand",
+      "knownAs": "Aurion the Radiant",
+      "titles": [
+        "The Radiant",
+        "The Golden Dawn",
+        "Odin's Chosen Flame"
+      ],
+      "race": "Human",
+      "class": "Mage",
+      "faction": "The Crusade",
+      "level": 50,
+      "region": "Ethereal Falls",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/aurion.webp",
+      "backstory": [
+        "Aurion was born during a solar eclipse on an island that would be consumed by the Waterfall three days later. His mother, a temple priestess of Odin, gave birth as golden light erupted from the sky - Odin himself marking the child. The entire village evacuated, but Aurion's first cry caused a beam of divine energy to shoot into the sky, temporarily pushing back the Waterfall's advance.",
+        "Raised in the Crusade's central temples, Aurion showed unprecedented magical aptitude. By age 12, he could channel pure solar energy. By 20, he had fought in the front lines of three Waterfall Retreats, saving countless refugees. Now at 34, he leads the Crusade's magical corps and is considered the most powerful human mage in living memory.",
+        "His burden is heavy - he knows his power comes from proximity to danger. The further from the Waterfall he goes, the weaker he becomes. So he stays near the edge, a guardian between oblivion and his people."
+      ],
+      "storyLength": "full",
+      "traits": "Noble, self-sacrificing, inspirational, secretly lonely",
+      "specialty": "Solar magic, healing light, divine smiting",
+      "weakness": "Dark magic, enclosed spaces, night combat",
+      "weapons": "Staff / Orb",
+      "abilities": [
+        {
+          "name": "Dawn's Embrace",
+          "effect": "mass heal"
+        },
+        {
+          "name": "Solar Lance",
+          "effect": "piercing beam"
+        }
+      ],
+      "philosophy": "Light reveals truth, and truth defeats evil",
+      "quote": "The dawn always defeats the night.",
+      "tagline": "Where Aurion stands, the dark is measured.",
+      "bonds": [
+        {
+          "hero": "silesh",
+          "type": "rival",
+          "description": "Ancient enemies — light versus dread",
+          "name": "Silesh Dreadmire"
+        },
+        {
+          "hero": "aelindor",
+          "type": "friend",
+          "description": "Fought together in many battles",
+          "name": "Aelindor Swiftwind"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Light Against the Dark",
+          "description": "Cleanse corrupted shrines near the Waterfall"
+        },
+        {
+          "title": "Dawn Patrol",
+          "description": "Scout advancing void zones"
+        },
+        {
+          "title": "The Radiant Path",
+          "description": "Escort refugees to safety"
+        },
+        {
+          "title": "Solar Artifact Hunt",
+          "description": "Recover pieces of ancient sun relics"
+        },
+        {
+          "title": "Healing the Wounded Land",
+          "description": "Restore magic to fading islands"
+        }
+      ]
+    },
+    {
+      "id": "sigurd_unbreakable",
+      "rosterId": "sigurd",
+      "name": "Sigurd Ironcrown",
+      "knownAs": "Sigurd the Unbreakable",
+      "titles": [
+        "The Unbreakable",
+        "The Mountain",
+        "Shield of the Crusade"
+      ],
+      "race": "Human",
+      "class": "Warrior",
+      "faction": "The Crusade",
+      "level": 55,
+      "region": "Frostbite Expanse",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/sigurd.webp",
+      "backstory": [
+        "Born to a blacksmith family on a mid-rim island, Sigurd grew up hammering steel. When the Legion attacked his home at age 16, he picked up his father's warhammer and single-handedly held the bridge while his village evacuated. He fought for three days without rest, breaking seven weapons before the enemy retreated. They called him \"Unbreakable\" - not for his armor, but his will.",
+        "Sigurd rose through Crusade ranks not through politics but pure battlefield prowess. He has never lost a duel. He has never abandoned a position. He has never broken a promise. His legendary stubbornness is both his greatest strength and his tragic flaw - he will die before retreating, even when retreat is the wise choice.",
+        "Now the Supreme Commander of Crusade ground forces, Sigurd faces his greatest challenge: teaching young warriors that true strength includes knowing when to fall back. He struggles with this lesson himself."
+      ],
+      "storyLength": "full",
+      "traits": "Stubborn, honorable, protective, secretly fears failure",
+      "specialty": "Defensive mastery, counter-attacks, shield techniques",
+      "weakness": "Magic (relies on armor), speed-based enemies",
+      "weapons": "Sword + Shield",
+      "abilities": [
+        {
+          "name": "Unbreakable Stance",
+          "effect": "damage immunity"
+        },
+        {
+          "name": "Mountain's Wrath",
+          "effect": "AoE slam"
+        }
+      ],
+      "philosophy": "Stand firm. Strike true. Never yield.",
+      "quote": "State your business.",
+      "tagline": "The line holds because he does.",
+      "bonds": [
+        {
+          "hero": "thrax",
+          "type": "blood_brother",
+          "description": "Seven-hour duel, then brothers",
+          "name": "Thrax Bloodmaw"
+        },
+        {
+          "hero": "gruk",
+          "type": "rival",
+          "description": "Worthy opponent across the war",
+          "name": "Gruk Blacktusk"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Trial by Combat",
+          "description": "Survive Sigurd’s training gauntlet"
+        },
+        {
+          "title": "Hold the Line",
+          "description": "Survive waves of enemies"
+        },
+        {
+          "title": "The Weight of Command",
+          "description": "Make hard tactical choices"
+        },
+        {
+          "title": "Forging Champions",
+          "description": "Train NPC recruits"
+        },
+        {
+          "title": "The Old Veteran's Wisdom",
+          "description": "Listen for hidden war lore"
+        }
+      ]
+    },
+    {
+      "id": "kael_shadowblade",
+      "rosterId": "kael",
+      "name": "Kael Nightwhisper",
+      "knownAs": "Kael the Shadowblade",
+      "titles": [
+        "The Shadowblade",
+        "The Unseen",
+        "Odin's Whisper"
+      ],
+      "race": "Human",
+      "class": "Ranger",
+      "faction": "The Crusade",
+      "level": 48,
+      "region": "Stormbreak Reef",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/kael.webp",
+      "backstory": [
+        "No one knows Kael's true origin - and that's intentional. He appeared in the Crusade's spy network fifteen years ago, already a master of shadows. Some whisper he was born in the Legion lands and defected. Others say he's actually three different people using one name. Kael encourages all rumors equally.",
+        "What IS known: he has prevented seventeen assassination attempts on Crusade leaders, mapped the interior of three Legion fortresses, and once stole a crown directly off an Orc warlord's head - replacing it with a Crusade banner.",
+        "Kael serves as the Crusade's intelligence master, but his methods trouble the more honorable leaders. He believes information is the true weapon, and he'll obtain it by any means necessary. His loyalty to the Crusade is absolute, but his morality is... flexible."
+      ],
+      "storyLength": "full",
+      "traits": "Mysterious, pragmatic, morally grey, protective of secrets",
+      "specialty": "Stealth assassination, poison, information warfare",
+      "weakness": "Direct confrontation, honor-bound duels",
+      "weapons": "Longbow + Quiver",
+      "abilities": [
+        {
+          "name": "Shadow Step",
+          "effect": "teleport"
+        },
+        {
+          "name": "Marked for Death",
+          "effect": "execute"
+        }
+      ],
+      "philosophy": "The best fight is the one your enemy never sees coming.",
+      "quote": "You never saw me.",
+      "tagline": "Shadows are just arrows waiting to be loosed.",
+      "bonds": [],
+      "quests": [
+        {
+          "title": "Whispers in the Dark",
+          "description": "Eavesdrop on NPC conversations"
+        },
+        {
+          "title": "The Poisoner's Art",
+          "description": "Learn to craft toxins"
+        },
+        {
+          "title": "Shadow Walking",
+          "description": "Navigate without detection"
+        },
+        {
+          "title": "The Information Trade",
+          "description": "Exchange secrets for secrets"
+        },
+        {
+          "title": "No Witnesses",
+          "description": "Eliminate targets quietly"
+        }
+      ]
+    },
+    {
+      "id": "theron_wildkin",
+      "rosterId": "theron",
+      "name": "Theron Greyclaw",
+      "knownAs": "Theron Wildkin",
+      "titles": [
+        "Wildkin",
+        "The Primal Heart",
+        "Brother of Beasts"
+      ],
+      "race": "Human",
+      "class": "Worges",
+      "faction": "The Crusade",
+      "level": 45,
+      "region": "Ethereal Falls",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/theron.webp",
+      "backstory": [
+        "Theron was lost in the Wildwood at age 5 when his village was attacked. A pack of dire wolves found him and, instead of killing him, adopted him. He lived as a wolf for twelve years, forgetting human speech entirely. When Crusade rangers found him, he attacked - defending his pack.",
+        "It took three years of patient work by an elderly druid to help Theron bridge both worlds. Now he walks between civilization and nature, translating for both. His wolf-brother Fenrix is not a pet but an equal partner - they share thoughts and even pain through their magical bond.",
+        "Theron struggles with human society's complexities. He finds politics confusing, lying incomprehensible, and cities suffocating. But he understands that to protect nature from the Waterfall and the Legion, he must work with humans."
+      ],
+      "storyLength": "full",
+      "traits": "Direct, loyal, protective of nature, struggles with subtlety",
+      "specialty": "Beast coordination, tracking, nature magic",
+      "weakness": "Fire, confined spaces, complex tactics",
+      "weapons": "Claws / Natural weapons",
+      "abilities": [
+        {
+          "name": "Pack Tactics",
+          "effect": "bonus with companion"
+        },
+        {
+          "name": "Feral Fury",
+          "effect": "transformation"
+        }
+      ],
+      "philosophy": "Hunt as a pack. Protect the pack. Be the pack.",
+      "quote": "The wild needs defenders. Will you run with us?",
+      "tagline": "In the space between howl and silence, death waits.",
+      "bonds": [],
+      "quests": [
+        {
+          "title": "The Hunt",
+          "description": "Track and defeat dangerous prey"
+        },
+        {
+          "title": "Pack Bond",
+          "description": "Bond with companion creatures"
+        },
+        {
+          "title": "Nature's Guardian",
+          "description": "Protect groves from corruption"
+        },
+        {
+          "title": "Speak to the Wild",
+          "description": "Translate for animal NPCs"
+        },
+        {
+          "title": "Feral Training",
+          "description": "Learn beast-fighting techniques"
+        }
+      ]
+    },
+    {
+      "id": "thrax_savage",
+      "rosterId": "thrax",
+      "name": "Thrax Bloodmaw",
+      "knownAs": "Thrax the Savage",
+      "titles": [
+        "The Savage",
+        "The Bloodstorm",
+        "Odin's Berserker"
+      ],
+      "race": "Barbarian",
+      "class": "Warrior",
+      "faction": "The Crusade",
+      "level": 52,
+      "region": "Convergence Nexus",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/thrax.webp",
+      "backstory": [
+        "The Barbarian tribes were once enemies of the \"civilized\" Crusade. That changed when Thrax was born. A prophecy marked him: \"The Red Storm shall unite the axes with the swords, or all shall fall to the endless dark.\"",
+        "Thrax grew to be the strongest warrior his tribe had ever produced. At age 18, he challenged and defeated every tribal champion in single combat - not to rule, but to unite. He then marched alone to the Crusade capital and challenged their greatest warrior (Sigurd) to single combat for the right to speak.",
+        "The battle lasted seven hours. Neither won. Both collapsed, laughing. When they woke, Thrax simply said: \"Fight together good. Fight apart stupid. We ally now?\"",
+        "Now the Barbarian tribes stand with the Crusade, with Thrax as their voice. He struggles with politics and patience but understands the importance of unity."
+      ],
+      "storyLength": "full",
+      "traits": "Passionate, honest, loves battle, surprisingly wise",
+      "specialty": "Berserker rage, dual-wielding, intimidation",
+      "weakness": "Range attacks, magic, stopping once started",
+      "weapons": "Sword + Shield",
+      "abilities": [
+        {
+          "name": "Blood Rage",
+          "effect": "damage boost, reduced defense"
+        },
+        {
+          "name": "Axe Storm",
+          "effect": "spinning attack"
+        }
+      ],
+      "philosophy": "FIGHT! BLEED! WIN! FEAST!",
+      "quote": "RAAAAGH! BLOOD FOR ODIN!",
+      "tagline": "The Red Storm does not negotiate.",
+      "bonds": [
+        {
+          "hero": "sigurd",
+          "type": "blood_brother",
+          "description": "Blood brothers after the legendary duel",
+          "name": "Sigurd Ironcrown"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Blood and Glory",
+          "description": "Defeat worthy opponents"
+        },
+        {
+          "title": "Tribal Rites",
+          "description": "Participate in barbarian ceremonies"
+        },
+        {
+          "title": "The Red Storm",
+          "description": "Lead a raid against Legion forces"
+        }
+      ]
+    },
+    {
+      "id": "grok_spiritcaller",
+      "rosterId": "grok",
+      "name": "Grok Stormhowl",
+      "knownAs": "Grok Spiritcaller",
+      "titles": [
+        "Spiritcaller",
+        "The Spirit Walker",
+        "Voice of the Ancestors"
+      ],
+      "race": "Barbarian",
+      "class": "Shaman",
+      "faction": "The Crusade",
+      "level": 47,
+      "region": "Frostbite Expanse",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/grok.webp",
+      "backstory": [
+        "Grok was born dead. For three minutes, his spirit wandered the ancestor realm before being pulled back by his grandmother's magic. He returned... different. He could see the spirits that guided his tribe, hear the ancestors whisper, and channel their power through wild, untamed magic.",
+        "Unlike structured Crusade mages, Grok's magic is chaotic and primal. He doesn't cast spells - he asks the spirits for help, and they respond in their own way. This makes him unpredictable but incredibly powerful. The spirits love him.",
+        "Grok serves as the bridge between the Barbarian spiritual traditions and the Crusade's structured faith in Odin. He teaches that all paths to the divine are valid, a philosophy that sometimes puts him at odds with Crusade priests."
+      ],
+      "storyLength": "full",
+      "traits": "Mystical, cryptic, wise, sees multiple realities",
+      "specialty": "Spirit summoning, chaotic magic, ancestor blessings",
+      "weakness": "Cold iron, skeptics (weakens spirit connection)",
+      "weapons": "Totem Staff",
+      "abilities": [
+        {
+          "name": "Ancestor's Wrath",
+          "effect": "summons warrior spirits"
+        },
+        {
+          "name": "Spirit Walk",
+          "effect": "temporary invulnerability"
+        }
+      ],
+      "philosophy": "The ancestors fight through me. We are many.",
+      "quote": "The spirits already know your answer.",
+      "tagline": "Smoke rises. Truth follows.",
+      "bonds": [
+        {
+          "hero": "thrax",
+          "type": "ally",
+          "description": "Reads the Red Storm’s path",
+          "name": "Thrax Bloodmaw"
+        },
+        {
+          "hero": "kira",
+          "type": "mentor",
+          "description": "Taught her to listen before she bites",
+          "name": "Kira Redfang"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Smoke and Bone",
+          "description": "Gather spirit reagents in the highlands"
+        },
+        {
+          "title": "Dream of the Red Storm",
+          "description": "Survive a vision trial of Thrax’s prophecy"
+        },
+        {
+          "title": "Silence the False Totem",
+          "description": "Destroy a corrupted Legion idol"
+        }
+      ]
+    },
+    {
+      "id": "kira_fang",
+      "rosterId": "kira",
+      "name": "Kira Redfang",
+      "knownAs": "Kira the Fang",
+      "titles": [
+        "The Fang",
+        "The Alpha's Daughter",
+        "Moonbound"
+      ],
+      "race": "Barbarian",
+      "class": "Worges",
+      "faction": "The Crusade",
+      "level": 52,
+      "region": "Thornwood Wilds",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/kira.webp",
+      "backstory": [
+        "Kira's tribe are the Wolf Singers - Barbarians who have worshipped wolves since before recorded history. Each tribe member bonds with a wolf at birth; their souls are literally linked. When one dies, the other follows within days.",
+        "Kira's bond is unique. During a Waterfall surge that destroyed her tribe's home island, she and her wolf Shadowfang nearly died. In that moment of shared near- death, their souls fused more deeply than any bond before. Kira can now fully transform into a wolf, share Shadowfang's senses, and their minds are one.",
+        "She is the last of the Wolf Singers. Her quest is to rebuild her tribe by finding others worthy of the wolf bond. This makes her selective about allies but fiercely protective of those she accepts."
+      ],
+      "storyLength": "full",
+      "traits": "Loyal, selective, fierce, protective of pack",
+      "specialty": "Mountain tracking, Form combat, Ambush in NE peaks",
+      "weakness": "Hates confinement, Pack before orders, Low armor in human form",
+      "weapons": "Claws / Natural weapons",
+      "abilities": [
+        {
+          "name": "Bear Form",
+          "effect": "+defense and max HP, reduced speed"
+        },
+        {
+          "name": "Feral Rage",
+          "effect": "+attack speed and damage"
+        },
+        {
+          "name": "Raptor Form",
+          "effect": "Stealth DPS with crit bonus"
+        },
+        {
+          "name": "Pack Call",
+          "effect": "Summon pack allies for a short time"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Hunt with me, or be hunted by me.",
+      "tagline": "Snow holds tracks. She holds grudges.",
+      "bonds": [
+        {
+          "hero": "theron",
+          "type": "mentor",
+          "description": "Learned pack-bond ways from Wildkin",
+          "name": "Theron Greyclaw"
+        },
+        {
+          "hero": "grok",
+          "type": "ally",
+          "description": "Respects spirit-sight",
+          "name": "Grok Stormhowl"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Ice Tunnel Ambush",
+          "description": "Clear Legion scouts from Crown Peaks"
+        },
+        {
+          "title": "Prove the Fang",
+          "description": "Complete a solo hunt trial"
+        },
+        {
+          "title": "Theron's Lesson",
+          "description": "Deliver a message to Wildkin in Dried Basin"
+        }
+      ]
+    },
+    {
+      "id": "vox_skyhunter",
+      "rosterId": "vox",
+      "name": "Vox Skysplit",
+      "knownAs": "Vox Skyhunter",
+      "titles": [
+        "Skyhunter",
+        "The Eagle's Eye",
+        "Never-Miss Vox"
+      ],
+      "race": "Barbarian",
+      "class": "Ranger",
+      "faction": "The Crusade",
+      "level": 48,
+      "region": "Ashen Wastes",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/vox.webp",
+      "backstory": [
+        "Born on a cliff-edge island where the only food was flying creatures, Vox learned to shoot before he learned to walk. His tribe, the Skyhunters, are specialists in aerial combat - using gliders, grappling hooks, and incredible archery to hunt the massive sky-beasts that drift between islands.",
+        "Vox earned his name at age 14 when he shot down a Sky Leviathan - a creature the size of a small island - with a single arrow to its eye. The beast fell, providing his tribe with food for a year. He's been the tribe's champion hunter ever since.",
+        "His missing ear is a point of honor and shame. An Orc ranger named Vexol the Silent took it in their only encounter. Vox has sworn to hunt Vexol across every island until he reclaims his ear and takes both of Vexol's. This rivalry is legendary among rangers of all factions."
+      ],
+      "storyLength": "full",
+      "traits": "Competitive, patient (for shots), boastful, obsessive about rivalry",
+      "specialty": "Extreme range, aerial combat, trick shots",
+      "weakness": "Close combat, enclosed spaces",
+      "weapons": "Longbow + Quiver",
+      "abilities": [
+        {
+          "name": "Sky Strike",
+          "effect": "impossible range shot"
+        },
+        {
+          "name": "Hunter's Mark",
+          "effect": "tracks target anywhere"
+        }
+      ],
+      "philosophy": "The best warrior never lets the enemy get close enough to fight.",
+      "quote": "If it has a shadow, I own the moment it lands.",
+      "tagline": "Wrecks below. Truth above.",
+      "bonds": [
+        {
+          "hero": "kael",
+          "type": "ally",
+          "description": "Trades sky maps for dock rumors",
+          "name": "Kael Nightwhisper"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Junkyard Nest",
+          "description": "Clear harpies from a wreck spire"
+        },
+        {
+          "title": "Chart the Lane",
+          "description": "Map a safe air/sail corridor for merchants"
+        },
+        {
+          "title": "Racalvin's Debt",
+          "description": "Deliver a sealed chart to Center docks"
+        }
+      ]
+    },
+    {
+      "id": "gruk_skullcrusher",
+      "rosterId": "gruk",
+      "name": "Gruk Blacktusk",
+      "knownAs": "Gruk Skullcrusher",
+      "titles": [
+        "Skullcrusher",
+        "The Annihilator",
+        "Madra's Fist"
+      ],
+      "race": "Orc",
+      "class": "Warrior",
+      "faction": "The Legion",
+      "level": 58,
+      "region": "Haven Shore",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/gruk.webp",
+      "backstory": [
+        "Gruk was the runt of his litter - the smallest, weakest orc born to the Skullcrusher clan. By orc tradition, runts are left to die. But Gruk refused. He crawled back to camp. They threw him out. He crawled back. Seven times.",
+        "On the seventh return, the clan's warlord, impressed by his tenacity, gave him a chance: survive one night in the Bonefield alone. No weapons. No armor. The Bonefield was where the clan disposed of their dead - and where the restless undead rose each night.",
+        "Gruk survived by hiding in a pile of corpses. But hiding wasn't enough. When dawn came, he emerged dragging the skull of a Death Knight he had killed with his bare hands during the night. He had found a femur bone and beaten it to death. He was 8 years old.",
+        "Now Gruk is the largest, strongest orc alive. His iron jaw was a gift from Madra herself after he sacrificed his original one in a ritual of dedication. He leads the Legion's vanguard, the first into every battle, seeking a glorious death that never seems to come."
+      ],
+      "storyLength": "full",
+      "traits": "Brutal, respectful of strength, honorable (orc honor), seeks worthy death",
+      "specialty": "Overwhelming force, fear tactics, unstoppable charges",
+      "weakness": "Magic, tactics, patience",
+      "weapons": "Greataxe",
+      "abilities": [
+        {
+          "name": "Worldbreaker Slam",
+          "effect": "massive AoE"
+        },
+        {
+          "name": "Skull Trophy",
+          "effect": "buff from kills"
+        }
+      ],
+      "philosophy": "CRUSH. KILL. COLLECT.",
+      "quote": "We Consume All!",
+      "tagline": "The Pit does not forge cowards.",
+      "bonds": [
+        {
+          "hero": "sigurd",
+          "type": "rival",
+          "description": "Mutual respect through endless war",
+          "name": "Sigurd Ironcrown"
+        },
+        {
+          "hero": "morgash",
+          "type": "ally",
+          "description": "Flamecaller softens walls for him",
+          "name": "Morgash Ashborn"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Pit Tribute",
+          "description": "Deliver trophies from Crusade camps"
+        },
+        {
+          "title": "Break the Wall",
+          "description": "Assault a fortified Crusade outpost"
+        },
+        {
+          "title": "Rival’s Name",
+          "description": "Survive a duel scenario vs Sigurd’s banner"
+        }
+      ]
+    },
+    {
+      "id": "nazgrim_profane",
+      "rosterId": "nazgrim",
+      "name": "Nazgrim Voidhand",
+      "knownAs": "Nazgrim the Profane",
+      "titles": [
+        "The Profane",
+        "The Death Speaker",
+        "Herald of Madra"
+      ],
+      "race": "Orc",
+      "class": "Necromancer",
+      "faction": "The Legion",
+      "level": 53,
+      "region": "Abyssal Trench",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/nazgrim.webp",
+      "backstory": [
+        "Nazgrim was once a proud orc warrior until a Crusade ambush left him dying alone on a battlefield. As his life faded, Madra appeared to him. She offered him a choice: true death, or service. He chose service.",
+        "Madra reached into his chest and replaced his heart with a shard of the Void. He arose not as undead, but as something between - a living conduit of death magic. His first act was to raise the bodies of both orc and human from that battlefield and march them home. He arrived with an army.",
+        "Now Nazgrim serves as the Legion's high priest of Madra and their most powerful mage. He can raise the dead, corrupt the living, and channel the Waterfall's destructive energy. He believes the Waterfall is Madra's embrace - not something to flee, but something to join. This puts him at odds with even some Legion."
+      ],
+      "storyLength": "full",
+      "traits": "Devout, cold, philosophical about death, secretly regrets lost life",
+      "specialty": "Necromancy, corruption, life drain",
+      "weakness": "Holy magic, Odin's artifacts, living plants",
+      "weapons": "Bone Staff / Grimoire",
+      "abilities": [
+        {
+          "name": "Mass Resurrection",
+          "effect": "raises fallen enemies"
+        },
+        {
+          "name": "Void Touch",
+          "effect": "instant death chance"
+        }
+      ],
+      "philosophy": "Death is not an ending. It is a promotion.",
+      "quote": "Death is only the first order I give.",
+      "tagline": "The tide brings soldiers free of pay.",
+      "bonds": [
+        {
+          "hero": "silesh",
+          "type": "ally",
+          "description": "Shared drowned rites",
+          "name": "Silesh Dreadmire"
+        },
+        {
+          "hero": "dredge",
+          "type": "mentor",
+          "description": "Uses Dredge’s risen as officers",
+          "name": "Dredge Gravewake"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Tide Gate Keys",
+          "description": "Recover seals from flooded chambers"
+        },
+        {
+          "title": "Choir of the Drowned",
+          "description": "Empower an undead patrol"
+        },
+        {
+          "title": "Madra's Tithe",
+          "description": "Sacrifice a relic to a submerged altar"
+        }
+      ]
+    },
+    {
+      "id": "vexol",
+      "rosterId": "vexol",
+      "name": "Vexol Quietblade",
+      "knownAs": null,
+      "titles": [
+        "The Silent"
+      ],
+      "race": "Orc",
+      "class": "Ranger",
+      "faction": "The Legion",
+      "level": 48,
+      "region": "Ember Depths",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/vexol.webp",
+      "backstory": [
+        "Vexol Quietblade, the Silent — orc ranger of Ember Depths. Speaks little; his arrows end arguments. The endgame caldera is his hunting ground.",
+        "Tongue cut in a clan betrayal; he answered by putting arrows through every traitor’s eye at night. Now he watches claim flags change hands and sells shots to the highest Madra whisper."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "SE warzone ambushes, Claim-flag denial, Single-target execute",
+      "weakness": "No speeches, limited quest dialogue, Isolated, Weak vs mass rush",
+      "weapons": "Longbow + Quiver",
+      "abilities": [
+        {
+          "name": "Precision",
+          "effect": "Passive accuracy and crit bonus"
+        },
+        {
+          "name": "Power Shot",
+          "effect": "High damage ranged attack"
+        },
+        {
+          "name": "Multi Shot",
+          "effect": "Fire a spread of projectiles"
+        },
+        {
+          "name": "Rain of Arrows",
+          "effect": "Massive AoE ranged barrage"
+        }
+      ],
+      "philosophy": null,
+      "quote": null,
+      "tagline": "Silence is a full sentence.",
+      "bonds": [
+        {
+          "hero": "bone",
+          "type": "ally",
+          "description": "Shares SE kill-zones",
+          "name": "Bone Rattlebone"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Quiet March",
+          "description": "Eliminate scouts without raising alarms"
+        },
+        {
+          "title": "Flag Shadow",
+          "description": "Contest a claim flag under 2 minutes"
+        },
+        {
+          "title": "One Arrow",
+          "description": "Assassinate a named Crusade officer"
+        }
+      ]
+    },
+    {
+      "id": "morgash",
+      "rosterId": "morgash",
+      "name": "Morgash Ashborn",
+      "knownAs": null,
+      "titles": [
+        "The Flamecaller"
+      ],
+      "race": "Orc",
+      "class": "Mage",
+      "faction": "The Legion",
+      "level": 50,
+      "region": "Haven Shore",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/morgash.webp",
+      "backstory": [
+        "Morgash Ashborn, the Flamecaller — orc mage of volcanic forges and Haven Shore’s southern smoke-lines. He turns lava into war machines and ash into spells.",
+        "Apprenticed under ash-sorcerers until he burned the school down — on purpose — to “graduate.” Gruk trusts him to soften walls; Madra’s temples pulse when he chants."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "AoE fire, Forge synergy, Siege magic",
+      "weakness": "Water and frost, Friendly fire risk, Glass if rushed",
+      "weapons": "Staff / Orb",
+      "abilities": [
+        {
+          "name": "Mana Shield",
+          "effect": "Absorb damage using mana"
+        },
+        {
+          "name": "Fireball",
+          "effect": "High single-target fire damage"
+        },
+        {
+          "name": "Frost Nova",
+          "effect": "AoE slow / freeze around caster"
+        },
+        {
+          "name": "Arcane Barrage",
+          "effect": "Sustained multi-missile burst"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Ash is just future shape.",
+      "tagline": "He speaks in sparks.",
+      "bonds": [
+        {
+          "hero": "gruk",
+          "type": "ally",
+          "description": "Softens walls for Skullcrusher",
+          "name": "Gruk Blacktusk"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Ember Sanctuaries",
+          "description": "Defend lava forges from saboteurs"
+        },
+        {
+          "title": "War Machine Heart",
+          "description": "Retrieve a magma core"
+        },
+        {
+          "title": "Madra's Breath",
+          "description": "Ignite a ritual at a temple"
+        }
+      ]
+    },
+    {
+      "id": "silesh",
+      "rosterId": "silesh",
+      "name": "Silesh Dreadmire",
+      "knownAs": null,
+      "titles": [
+        "The Dread"
+      ],
+      "race": "Undead",
+      "class": "Mage",
+      "faction": "The Legion",
+      "level": 55,
+      "region": "Abyssal Trench",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/silesh.webp",
+      "backstory": [
+        "Silesh Dreadmire, the Dread — undead mage and Aurion Solbrand’s ancient rival. Where solar light ends at Ethereal Falls, Silesh begins. She rules dread rites in the Abyssal Trench’s dark.",
+        "Once living, she sought immortality through Madra and found something colder. Aurion’s light burned her first form; she returned as The Dread, collecting the fear of islands as they sink toward the Waterfall."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Fear and void magic, Anti-light counters, Deep lore quests",
+      "weakness": "Aurion’s solar marks, Holy relics, Hubris",
+      "weapons": "Staff / Orb",
+      "abilities": [
+        {
+          "name": "Mana Shield",
+          "effect": "Absorb damage using mana"
+        },
+        {
+          "name": "Fireball",
+          "effect": "High single-target fire damage"
+        },
+        {
+          "name": "Frost Nova",
+          "effect": "AoE slow / freeze around caster"
+        },
+        {
+          "name": "Arcane Barrage",
+          "effect": "Sustained multi-missile burst"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Fear is the only honest prayer.",
+      "tagline": "She curates nightmares.",
+      "bonds": [
+        {
+          "hero": "aurion",
+          "type": "enemy",
+          "description": "Ancient enemies",
+          "name": "Aurion Solbrand"
+        },
+        {
+          "hero": "nazgrim",
+          "type": "ally",
+          "description": "Shared drowned power",
+          "name": "Nazgrim Voidhand"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Eclipse the Shrine",
+          "description": "Desecrate an Odin wayshrine"
+        },
+        {
+          "title": "Name of Dread",
+          "description": "Collect fear essences from three zones"
+        },
+        {
+          "title": "Rival Light",
+          "description": "Survive a duel vision against Aurion"
+        }
+      ]
+    },
+    {
+      "id": "bone",
+      "rosterId": "bone",
+      "name": "Bone Rattlebone",
+      "knownAs": null,
+      "titles": [
+        "The Collector"
+      ],
+      "race": "Undead",
+      "class": "Warrior",
+      "faction": "The Legion",
+      "level": 50,
+      "region": "Ember Depths",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/bone.webp",
+      "backstory": [
+        "Bone Rattlebone, the Collector — undead warrior who stacks trophies of bone and steel on Ember Depths. Every claim war leaves him richer in remains.",
+        "A Crusade captain who died on SE soil and woke laughing. He collects spines of officers from all three factions “for the museum Madra promised.”"
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Durable undead tank, SE warzone presence, Trophy quests",
+      "weakness": "Slow, Holy damage, Predictable patrols",
+      "weapons": "Sword + Shield",
+      "abilities": [
+        {
+          "name": "Shield Bash",
+          "effect": "Stun target briefly and generate threat"
+        },
+        {
+          "name": "Cleave",
+          "effect": "Cone melee hit on multiple enemies"
+        },
+        {
+          "name": "Battle Cry",
+          "effect": "Buff nearby allies' damage"
+        },
+        {
+          "name": "Last Stand",
+          "effect": "Massive damage reduction when low HP"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Leave the bones. I catalog them.",
+      "tagline": "War is just inventory.",
+      "bonds": [
+        {
+          "hero": "vexol",
+          "type": "ally",
+          "description": "Shares SE kill-zones",
+          "name": "Vexol Quietblade"
+        },
+        {
+          "hero": "whisper",
+          "type": "ally",
+          "description": "Trades secrets for specimens",
+          "name": "Whisper Pale"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Rare Specimens",
+          "description": "Recover unique enemy remains"
+        },
+        {
+          "title": "Claim Charnal",
+          "description": "Hold a claim flag for 5 minutes"
+        },
+        {
+          "title": "Officer’s Spine",
+          "description": "Defeat a named enemy champion"
+        }
+      ]
+    },
+    {
+      "id": "whisper",
+      "rosterId": "whisper",
+      "name": "Whisper Pale",
+      "knownAs": null,
+      "titles": [
+        "The Hollow"
+      ],
+      "race": "Undead",
+      "class": "Rogue",
+      "faction": "The Legion",
+      "level": 47,
+      "region": "Ashen Wastes",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/whisper.webp",
+      "backstory": [
+        "Whisper Pale, the Hollow — undead rogue of the Ashen Wastes. She steals names, faces, and last words. Salvagers swear the wind in wrecks is her voice.",
+        "Died in a betrayal mid-heist; returned without the part of her that felt guilt. Works for Legion intel the way Kael works for Crusade — mirror knives across the map."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Stealth in ruins, Identity theft quests, Anti-scavenger ops",
+      "weakness": "Direct fair fights, Holy ground, Overconfidence",
+      "weapons": "Daggers",
+      "abilities": [
+        {
+          "name": "Backstab",
+          "effect": "Massive damage from behind"
+        },
+        {
+          "name": "Shadow Step",
+          "effect": "Teleport behind target"
+        },
+        {
+          "name": "Poison Blade",
+          "effect": "Apply stacking damage over time"
+        },
+        {
+          "name": "Smoke Bomb",
+          "effect": "Break aggro and enter stealth"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Your name is already mine.",
+      "tagline": "Wrecks keep secrets. She keeps better ones.",
+      "bonds": [
+        {
+          "hero": "kael",
+          "type": "rival",
+          "description": "Mirror spies across factions",
+          "name": "Kael Nightwhisper"
+        },
+        {
+          "hero": "bone",
+          "type": "ally",
+          "description": "Trades secrets for specimens",
+          "name": "Bone Rattlebone"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Name Trade",
+          "description": "Steal documents from a merchant guild"
+        },
+        {
+          "title": "False Face",
+          "description": "Infiltrate a camp in disguise"
+        },
+        {
+          "title": "Last Words",
+          "description": "Recover a dying officer’s confession"
+        }
+      ]
+    },
+    {
+      "id": "dredge",
+      "rosterId": "dredge",
+      "name": "Dredge Gravewake",
+      "knownAs": null,
+      "titles": [
+        "The Risen"
+      ],
+      "race": "Undead",
+      "class": "Cleric",
+      "faction": "The Legion",
+      "level": 45,
+      "region": "Abyssal Trench",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/dredge.webp",
+      "backstory": [
+        "Dredge Gravewake, the Risen — undead cleric of the Abyssal Trench who heals Legion lines with stolen life. Madra’s mercy is a contradiction he embodies: unlife that mends unlife.",
+        "A battlefield medic who prayed to Odin as he died and was answered by Madra instead. He still wears prayer beads — cracked, inverted. Drowned Quarter patrols rally when his hollow hymns start."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Undead healing, Support aura, SW temple defense",
+      "weakness": "Low personal DPS, Focus-fired easily, Holy silence",
+      "weapons": "Mace + Holy Symbol",
+      "abilities": [
+        {
+          "name": "Holy Light",
+          "effect": "Heal target ally"
+        },
+        {
+          "name": "Smite",
+          "effect": "Holy damage on a single foe"
+        },
+        {
+          "name": "Blessing",
+          "effect": "Buff party defenses"
+        },
+        {
+          "name": "Resurrection Ward",
+          "effect": "Prevent a lethal blow once"
+        }
+      ],
+      "philosophy": null,
+      "quote": "I mend what the living waste.",
+      "tagline": "His hospital never closes. Patients never leave.",
+      "bonds": [
+        {
+          "hero": "nazgrim",
+          "type": "ally",
+          "description": "Supports drowned armies",
+          "name": "Nazgrim Voidhand"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Black Triage",
+          "description": "Defend undead medics during a clash"
+        },
+        {
+          "title": "Inverted Beads",
+          "description": "Recover a corrupted holy relic"
+        },
+        {
+          "title": "Life Tithe",
+          "description": "Drain life from wildlife for the Risen"
+        }
+      ]
+    },
+    {
+      "id": "aelindor",
+      "rosterId": "aelindor",
+      "name": "Aelindor Swiftwind",
+      "knownAs": null,
+      "titles": [
+        "The Swift"
+      ],
+      "race": "Elf",
+      "class": "Warrior",
+      "faction": "The Fabled",
+      "level": 50,
+      "region": "Frostbite Expanse",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/aelindor.webp",
+      "backstory": [
+        "Aelindor Swiftwind, the Swift — elven warrior of Frostbite Expanse. Blade-dancer of The Omni’s faithful, friend of Aurion Solbrand, edge of Fabled war doctrine.",
+        "Trained for centuries in balance-combat: never overcommit, never waste motion. Fought beside Aurion in the early Waterfall wars and still owes him a life — a debt he repays with speed."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "High mobility melee, Highland defense, Alliance with Aurion",
+      "weakness": "Lower raw HP than orc/dwarf tanks, Overextends for honor, Dislikes siege grinding",
+      "weapons": "Sword + Shield",
+      "abilities": [
+        {
+          "name": "Shield Bash",
+          "effect": "Stun target briefly and generate threat"
+        },
+        {
+          "name": "Cleave",
+          "effect": "Cone melee hit on multiple enemies"
+        },
+        {
+          "name": "Battle Cry",
+          "effect": "Buff nearby allies' damage"
+        },
+        {
+          "name": "Last Stand",
+          "effect": "Massive damage reduction when low HP"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Balance is a blade edge. Stand on it.",
+      "tagline": "His second strike arrives before the first lands.",
+      "bonds": [
+        {
+          "hero": "aurion",
+          "type": "friend",
+          "description": "Fought together in many battles",
+          "name": "Aurion Solbrand"
+        },
+        {
+          "hero": "lyra",
+          "type": "ally",
+          "description": "Coordinates center diplomacy",
+          "name": "Lyra Threadweaver"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Highland Vigil",
+          "description": "Defend Omni shrines"
+        },
+        {
+          "title": "Debt of Light",
+          "description": "Assist Aurion’s refugees"
+        },
+        {
+          "title": "Edge of Balance",
+          "description": "Duel corrupted bladesmen"
+        }
+      ]
+    },
+    {
+      "id": "silvaine",
+      "rosterId": "silvaine",
+      "name": "Silvaine Moonsong",
+      "knownAs": null,
+      "titles": [
+        "Starwhisper"
+      ],
+      "race": "Elf",
+      "class": "Mage",
+      "faction": "The Fabled",
+      "level": 52,
+      "region": "Thornwood Wilds",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/silvaine.webp",
+      "backstory": [
+        "Silvaine Moonsong, Starwhisper — elven mage of Thornwood Wilds. She reads storms and star-paths where dwarven forge-gates sealed during the Grudge Wars.",
+        "Sealed herself in a star-observatory for a decade after a failed prophecy. Returned speaking in half-verse, half-equation. Fabled high command trusts her forecasts more than scouts."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Storm and star magic, NE peak knowledge, Prophetic quests",
+      "weakness": "Cryptic instructions, Fragile, Avoids politics",
+      "weapons": "Staff / Orb",
+      "abilities": [
+        {
+          "name": "Mana Shield",
+          "effect": "Absorb damage using mana"
+        },
+        {
+          "name": "Fireball",
+          "effect": "High single-target fire damage"
+        },
+        {
+          "name": "Frost Nova",
+          "effect": "AoE slow / freeze around caster"
+        },
+        {
+          "name": "Arcane Barrage",
+          "effect": "Sustained multi-missile burst"
+        }
+      ],
+      "philosophy": null,
+      "quote": "The stars already argued. I only translate.",
+      "tagline": "Frost and starlight share her tongue.",
+      "bonds": [
+        {
+          "hero": "durgin",
+          "type": "ally",
+          "description": "Shares sealed-gate lore",
+          "name": "Durgin Stonefist"
+        },
+        {
+          "hero": "thordak",
+          "type": "mentor",
+          "description": "Compares runes to star-scripts",
+          "name": "Thordak Runebinder"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Wrong Star",
+          "description": "Investigate a fallen crystal in Crown Peaks"
+        },
+        {
+          "title": "Storm Reading",
+          "description": "Survive a peak storm while holding a focus"
+        },
+        {
+          "title": "Sealed Gate Echo",
+          "description": "Study a dwarf forge-gate ward"
+        }
+      ]
+    },
+    {
+      "id": "lyra",
+      "rosterId": "lyra",
+      "name": "Lyra Threadweaver",
+      "knownAs": null,
+      "titles": [
+        "The Weaver"
+      ],
+      "race": "Elf",
+      "class": "Cleric",
+      "faction": "The Fabled",
+      "level": 48,
+      "region": "Convergence Nexus",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/lyra.webp",
+      "backstory": [
+        "Lyra Threadweaver, the Weaver — elven cleric of Convergence Nexus. She threads diplomacy between faction embassies, weaving peace that never quite holds — and healing that does.",
+        "Named for the loom of fate, not the storm (despite bard confusion with other Lyras). Stationed at Center because The Omni asked for a heart where all ships dock. She and Helga run the quiet hospital behind the Arena."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Healing and buffs, Center diplomacy, Faction-neutral quests",
+      "weakness": "Low damage, Target for kidnappers, Cannot force peace",
+      "weapons": "Mace + Holy Symbol",
+      "abilities": [
+        {
+          "name": "Holy Light",
+          "effect": "Heal target ally"
+        },
+        {
+          "name": "Smite",
+          "effect": "Holy damage on a single foe"
+        },
+        {
+          "name": "Blessing",
+          "effect": "Buff party defenses"
+        },
+        {
+          "name": "Resurrection Ward",
+          "effect": "Prevent a lethal blow once"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Unity is a weave. Pull one thread carefully.",
+      "tagline": "She heals wars one sailor at a time.",
+      "bonds": [
+        {
+          "hero": "helga",
+          "type": "ally",
+          "description": "Co-runs Center care",
+          "name": "Helga Hearthhand"
+        },
+        {
+          "hero": "aelindor",
+          "type": "ally",
+          "description": "Military arm of her diplomacy",
+          "name": "Aelindor Swiftwind"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Embassy Peace",
+          "description": "Deliver terms between faction HQs"
+        },
+        {
+          "title": "Arena Aftermath",
+          "description": "Heal fighters after a bout"
+        },
+        {
+          "title": "Tangled Treaty",
+          "description": "Recover a stolen treaty scroll"
+        }
+      ]
+    },
+    {
+      "id": "fenwick",
+      "rosterId": "fenwick",
+      "name": "Fenwick Darkbough",
+      "knownAs": null,
+      "titles": [
+        "Shadowleaf"
+      ],
+      "race": "Elf",
+      "class": "Rogue",
+      "faction": "The Fabled",
+      "level": 46,
+      "region": "Stormbreak Reef",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/fenwick.webp",
+      "backstory": [
+        "Fenwick Darkbough, Shadowleaf — elven rogue of Stormbreak Reef. He walks iron beams and smuggler docks, ensuring Fabled interests in the shipbuilding monopoly are… adjusted.",
+        "Former tree-warden who learned cities after a Legion fire. Prefers knives to speeches. Brenna pretends not to notice when contracts “update themselves” overnight."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Dock sabotage, Smuggler contacts, Vertical combat",
+      "weakness": "Daylight crowds, Direct honor duels, Thin armor",
+      "weapons": "Daggers",
+      "abilities": [
+        {
+          "name": "Backstab",
+          "effect": "Massive damage from behind"
+        },
+        {
+          "name": "Shadow Step",
+          "effect": "Teleport behind target"
+        },
+        {
+          "name": "Poison Blade",
+          "effect": "Apply stacking damage over time"
+        },
+        {
+          "name": "Smoke Bomb",
+          "effect": "Break aggro and enter stealth"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Leaves fall quiet. So do I.",
+      "tagline": "Industrial night is still a forest to him.",
+      "bonds": [
+        {
+          "hero": "brenna",
+          "type": "ally",
+          "description": "Industrial cover for his work",
+          "name": "Brenna Forgehammer"
+        },
+        {
+          "hero": "kael",
+          "type": "rival",
+          "description": "Competing shadows on the docks",
+          "name": "Kael Nightwhisper"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Night Contract",
+          "description": "Sabotage a hostile workshop"
+        },
+        {
+          "title": "Smuggler Ledger",
+          "description": "Steal a cargo book"
+        },
+        {
+          "title": "Beam Run",
+          "description": "Traverse Switchyard without alarms"
+        }
+      ]
+    },
+    {
+      "id": "durgin",
+      "rosterId": "durgin",
+      "name": "Durgin Stonefist",
+      "knownAs": null,
+      "titles": [
+        "Ironheart"
+      ],
+      "race": "Dwarf",
+      "class": "Warrior",
+      "faction": "The Fabled",
+      "level": 55,
+      "region": "Thornwood Wilds",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/durgin.webp",
+      "backstory": [
+        "Durgin Stonefist, Ironheart — dwarf warrior of Thornwood’s highland forges. Guardian of sealed forge-gates from the Grudge Wars. The mountain’s patience given a beard and a shield.",
+        "47th of a line that sealed the deep forges when frost wyrms came. He still walks the gates each dawn with a hammer that has never been reforged — only resharpened by vows."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Peak defense, Gate knowledge, Unbreakable guard",
+      "weakness": "Slow, Hates haste, Predictable posts",
+      "weapons": "Mace + Tower Shield",
+      "abilities": [
+        {
+          "name": "Shield Bash",
+          "effect": "Stun target briefly and generate threat"
+        },
+        {
+          "name": "Cleave",
+          "effect": "Cone melee hit on multiple enemies"
+        },
+        {
+          "name": "Battle Cry",
+          "effect": "Buff nearby allies' damage"
+        },
+        {
+          "name": "Last Stand",
+          "effect": "Massive damage reduction when low HP"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Deeper than stone. Harder than iron. We endure.",
+      "tagline": "The mountain does not move. Neither does he.",
+      "bonds": [
+        {
+          "hero": "silvaine",
+          "type": "ally",
+          "description": "Shares sealed-gate lore",
+          "name": "Silvaine Moonsong"
+        },
+        {
+          "hero": "thordak",
+          "type": "ally",
+          "description": "Brother of the rune and the gate",
+          "name": "Thordak Runebinder"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Gate Vigil",
+          "description": "Defend a forge-gate for a full cycle"
+        },
+        {
+          "title": "Wyrm Sign",
+          "description": "Scout frost wyrm nests"
+        },
+        {
+          "title": "Vow Hammer",
+          "description": "Recover ancestral tools"
+        }
+      ]
+    },
+    {
+      "id": "brenna",
+      "rosterId": "brenna",
+      "name": "Brenna Forgehammer",
+      "knownAs": null,
+      "titles": [
+        "The Forgemaster"
+      ],
+      "race": "Dwarf",
+      "class": "Warrior",
+      "faction": "The Fabled",
+      "level": 50,
+      "region": "Stormbreak Reef",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/brenna.webp",
+      "backstory": [
+        "Brenna Forgehammer, the Forgemaster — dwarf warrior-smith of Stormbreak Reef. She turns industrial monopoly into Fabled steel. If it floats and fights, Brenna’s mark may be under the deck.",
+        "Left the peaks to “teach iron to remember honor” in the dockyards. Runs a forge that supplies Fabled captains and quietly starves Legion orders. Fenwick is her night shift she pretends not to employ."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Crafting quests, Ship gear, Industrial control",
+      "weakness": "Stubborn contracts, Not a field sprinter, Bribes offend her",
+      "weapons": "Mace + Tower Shield",
+      "abilities": [
+        {
+          "name": "Shield Bash",
+          "effect": "Stun target briefly and generate threat"
+        },
+        {
+          "name": "Cleave",
+          "effect": "Cone melee hit on multiple enemies"
+        },
+        {
+          "name": "Battle Cry",
+          "effect": "Buff nearby allies' damage"
+        },
+        {
+          "name": "Last Stand",
+          "effect": "Massive damage reduction when low HP"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Steel tells truth. People lie. I trust steel.",
+      "tagline": "Sparks are her punctuation.",
+      "bonds": [
+        {
+          "hero": "fenwick",
+          "type": "ally",
+          "description": "Night contracts",
+          "name": "Fenwick Darkbough"
+        },
+        {
+          "hero": "thordak",
+          "type": "ally",
+          "description": "Rune work on her steel",
+          "name": "Thordak Runebinder"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Alloy Run",
+          "description": "Gather rare ores for Switchyard"
+        },
+        {
+          "title": "Starve the Red Order",
+          "description": "Intercept Legion supply crates"
+        },
+        {
+          "title": "Launch Mark",
+          "description": "Bless a warship with Fabled runes"
+        }
+      ]
+    },
+    {
+      "id": "thordak",
+      "rosterId": "thordak",
+      "name": "Thordak Runebinder",
+      "knownAs": null,
+      "titles": [
+        "Runekeeper"
+      ],
+      "race": "Dwarf",
+      "class": "Mage",
+      "faction": "The Fabled",
+      "level": 48,
+      "region": "Frostbite Expanse",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/thordak.webp",
+      "backstory": [
+        "Thordak Runebinder, Runekeeper — dwarf mage of Frostbite Expanse. He keeps Omni’s forge-secrets that dwarves swear The Omni taught them. Runes are his scripture.",
+        "Blind in one eye from a rune backlash that let him “see” magic structures. Advises Durgin on seals and Silvaine on star-scripts that rhyme with stone-scripts."
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Rune wards, Anti-chaos magic, Lore dumps",
+      "weakness": "Slow casting, Poor mobility, Obsession with perfect seals",
+      "weapons": "Staff / Orb",
+      "abilities": [
+        {
+          "name": "Mana Shield",
+          "effect": "Absorb damage using mana"
+        },
+        {
+          "name": "Fireball",
+          "effect": "High single-target fire damage"
+        },
+        {
+          "name": "Frost Nova",
+          "effect": "AoE slow / freeze around caster"
+        },
+        {
+          "name": "Arcane Barrage",
+          "effect": "Sustained multi-missile burst"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Every rune is a law. Break one, learn gravity.",
+      "tagline": "He writes spells that outlive empires.",
+      "bonds": [
+        {
+          "hero": "durgin",
+          "type": "ally",
+          "description": "Gate and rune brotherhood",
+          "name": "Durgin Stonefist"
+        },
+        {
+          "hero": "silvaine",
+          "type": "ally",
+          "description": "Star-script exchange",
+          "name": "Silvaine Moonsong"
+        },
+        {
+          "hero": "brenna",
+          "type": "ally",
+          "description": "Runes on her steel",
+          "name": "Brenna Forgehammer"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Leak in the Law",
+          "description": "Locate a failing ward"
+        },
+        {
+          "title": "Star and Stone",
+          "description": "Compare scripts with Silvaine"
+        },
+        {
+          "title": "Omni’s Chisel",
+          "description": "Recover a mythic rune tool"
+        }
+      ]
+    },
+    {
+      "id": "helga",
+      "rosterId": "helga",
+      "name": "Helga Hearthhand",
+      "knownAs": null,
+      "titles": [
+        "The Mender"
+      ],
+      "race": "Dwarf",
+      "class": "Cleric",
+      "faction": "The Fabled",
+      "level": 45,
+      "region": "Convergence Nexus",
+      "portrait": "https://info.grudge-studio.com/docs/portraits/helga.webp",
+      "backstory": [
+        "Helga Hearthhand, the Mender — dwarf cleric of Convergence Nexus. She and Lyra Threadweaver keep the Domain from drowning in blood after Arena bouts and dock brawls. Omni’s mercy with dwarven practicality.",
+        "Battlefield surgeon of three Grudge Wars. Retired to Center because “idiots cluster where ships dock.” Still carries a war-hammer “for setting bones and ending arguments.”"
+      ],
+      "storyLength": "short",
+      "traits": null,
+      "specialty": "Best dwarf healing, Center safe content, Anti-bleed kits",
+      "weakness": "Low damage, Limited field range, Hates bureaucracy",
+      "weapons": "Mace + Holy Symbol",
+      "abilities": [
+        {
+          "name": "Holy Light",
+          "effect": "Heal target ally"
+        },
+        {
+          "name": "Smite",
+          "effect": "Holy damage on a single foe"
+        },
+        {
+          "name": "Blessing",
+          "effect": "Buff party defenses"
+        },
+        {
+          "name": "Resurrection Ward",
+          "effect": "Prevent a lethal blow once"
+        }
+      ],
+      "philosophy": null,
+      "quote": "Hold still. Complaining is optional; bleeding is not.",
+      "tagline": "She heals first. Lectures second.",
+      "bonds": [
+        {
+          "hero": "lyra",
+          "type": "ally",
+          "description": "Co-runs Center care",
+          "name": "Lyra Threadweaver"
+        }
+      ],
+      "quests": [
+        {
+          "title": "Arena Aftermath",
+          "description": "Treat fighters after matches"
+        },
+        {
+          "title": "Herb Run",
+          "description": "Gather healing herbs from Haven Shore"
+        },
+        {
+          "title": "Bone and Steel",
+          "description": "Retrieve medical kits from a wreck"
+        }
+      ]
+    }
+  ],
+  "rawTextUrl": "https://info.grudge-studio.com/docs/loreHeroes.txt"
 }

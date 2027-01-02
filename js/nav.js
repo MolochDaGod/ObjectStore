@@ -10,6 +10,7 @@
   var CDN = (window.GrudgeAsset && window.GrudgeAsset.CDN) || 'https://assets.grudge-studio.com';
   var ICN = CDN + '/icons';
   function assetUrl(u) {
+    if (/^https:\/\//.test(u)) return u; // already a full address
     return (window.GrudgeAsset && window.GrudgeAsset.assetUrl) ? window.GrudgeAsset.assetUrl(u) : (CDN + (String(u).charAt(0) === '/' ? u : '/' + u));
   }
   function iconImg(url, w, h) {
@@ -24,8 +25,10 @@
     { label: 'API Docs',     href: './docs/',                     icon: ICN + '/496_rpg_icons/I_Scroll.png' },
     { label: 'Browse Hub',   href: './hub.html',                  icon: ICN + '/Icons_Essential/v1.2/Icons/Home.png' },
     { label: 'Items',        href: './GRUDGE_Item_Database.html',  icon: ICN + '/Icons_Essential/v1.2/Icons/ChestTreasure.png' },
-    { label: 'Sprites',      href: './SPRITE_DATABASE.html',       icon: ICN + '/ui/buttons/people.png' },
+    { label: 'Sprites',      href: './SPRITE_DATABASE.html',       icon: ICN + '/Icons_Essential/v1.2/Icons/PaintBrush.png' },
     { label: 'Weapon Skills', href: './WEAPON_SKILLS.html',        icon: ICN + '/496_rpg_icons/S_Sword07.png' },
+    { label: 'Spell Book',   href: './SPELL_BOOK.html',          icon: ICN + '/496_rpg_icons/S_Magic05.png' },
+    { label: 'Lore Book',    href: './LORE.html',                icon: ICN + '/496_rpg_icons/I_Book.png' },
     { label: '2D Models',    href: './2D_MODELS.html',             icon: ICN + '/Icons_Essential/v1.2/Icons/PaintBrush.png' },
     { label: 'VFX',          href: './VFX_BROWSER.html',           icon: ICN + '/496_rpg_icons/S_Fire05.png' },
     { label: '3DFX',         href: './3dfx-viewer.html',           icon: ICN + '/496_rpg_icons/S_Thunder03.png' },
@@ -38,7 +41,7 @@
     { label: 'Stats',        href: './stats-guide.html',            icon: ICN + '/496_rpg_icons/I_Book.png' },
     { label: 'Professions',  href: './professions.html',            icon: ICN + '/Icons_Essential/v1.2/Icons/Hammer.png' },
     { label: 'Crafting',     href: './crafting.html',               icon: ICN + '/496_rpg_icons/S_Fire05.png' },
-    { label: 'Builder',      href: './character-builder.html',      icon: ICN + '/ui/buttons/people.png' },
+    { label: 'Builder',      href: './character-builder.html',      icon: ICN + '/Icons_Essential/v1.2/Icons/PaintBrush.png' },
     { label: 'Panel',        href: './main-panel.html',             icon: ICN + '/Icons_Essential/v1.2/Icons/Gamepad.png' },
     { label: 'Admin',        href: './admin.html',                 icon: ICN + '/Icons_Essential/v1.2/Icons/Gear.png' }
   ];
@@ -69,6 +72,8 @@
     if (href === './' || href === '../') {
       return loc.endsWith('/index.html') || loc.endsWith('/ObjectStore/') || loc === '/';
     }
+    // './docs/' has no file name: match the folder, with or without the last slash
+    if (href.slice(-1) === '/') return (loc.replace(/\/?(index\.html)?$/, '') + '/').slice(-href.length + 1) === href.slice(1);
     var filename = href.split('/').pop();
     return loc.indexOf(filename) !== -1;
   }
