@@ -23,12 +23,12 @@ const BUCKET = {
   },
   async delete() { deleted++; }, async put() {},
 };
-const site = { 'map/only-on-site.png': ['image/png', '\u2030PNG real'], 'models/pointer.glb': ['application/octet-stream', 'version https://git-lfs'] };
-globalThis.fetch = async (u) => { const f = site[new URL(u).pathname.slice(1)]; return f ? new Response(f[1], { headers: { 'content-type': f[0] } }) : new Response('<!DOCTYPE html><html>hub</html>', { headers: { 'content-type': 'text/html' } }); };
+const site = { 'map/only-on-site.png': ['image/png', '\u2030PNG real'], 'kit (unity)/a b.fbx': ['application/octet-stream', 'Kaydara'], 'models/pointer.glb': ['application/octet-stream', 'version https://git-lfs'] };
+globalThis.fetch = async (u) => { const on = new URL(u); if (on.hostname !== 'molochdagod.github.io') return new Response('<!DOCTYPE html>', { headers: { 'content-type': 'text/html' } }); const f = site[decodeURIComponent(on.pathname.replace('/ObjectStore/', ''))]; return f ? new Response(f[1], { headers: { 'content-type': f[0] } }) : new Response('<!DOCTYPE html><html>hub</html>', { headers: { 'content-type': 'text/html' } }); };
 globalThis.caches = { default: { match: async () => undefined, put: async () => {}, delete: async () => true } };
 const ask = (path, init) => cdn.default.fetch(new Request('https://assets.grudge-studio.com' + path, init), { BUCKET }, { waitUntil() {} });
 
-for (const [p, status] of [['/icons/real.svg', 200], ['/models/real.dae', 200], ['/models/real.glb', 200], ['/page.html', 200], ['/models/fake.glb', 404], ['/models/none.glb', 404], ['/icons/none.png', 404], ['/map/only-on-site.png', 200], ['/models/pointer.glb', 404]]) assert.equal((await ask(p)).status, status, p);
+for (const [p, status] of [['/icons/real.svg', 200], ['/models/real.dae', 200], ['/models/real.glb', 200], ['/page.html', 200], ['/models/fake.glb', 404], ['/models/none.glb', 404], ['/icons/none.png', 404], ['/map/only-on-site.png', 200], ['/kit%20(unity)/a%20b.fbx', 200], ['/models/pointer.glb', 404]]) assert.equal((await ask(p)).status, status, p);
 const part = await ask('/models/real.glb', { headers: { Range: 'bytes=0-3' } });
 assert.equal(part.status, 206); assert.equal(await part.text(), 'glTF');
 assert.equal((await ask('/_purge?path=models/real.glb', { method: 'POST' })).status, 401, 'purge is shut without its secret');
