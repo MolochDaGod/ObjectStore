@@ -8,7 +8,7 @@
  * Resolution order:
  *   1. CF Edge Cache
  *   2. R2 bucket (grudge-assets) — saved web pages under asset names answer 404. Nothing is ever deleted here
- *   3. GitHub/info fallback ONLY for text that is not HTML (never for meshes)
+ *   3. GitHub/info fallback for real files only: a web page or a broken .glb from there is a 404
  *
  * NEVER backfill SPA HTML as .js / .glb — info.grudge-studio.com 200s the hub.
  */
@@ -43,13 +43,6 @@ const MIME = {
 const PRE_COMPRESSED = new Set([
   '.glb', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp3', '.ogg',
   '.mp4', '.webm', '.woff', '.woff2', '.ktx2', '.basis', '.flac',
-]);
-
-/** Never GitHub/info-fallback these — missing means 404, not the Warlords hub. */
-const NO_GITHUB_FALLBACK = new Set([
-  '.glb', '.gltf', '.bin', '.fbx', '.png', '.jpg', '.jpeg', '.webp', '.gif',
-  '.wasm', '.ktx2', '.basis', '.mp3', '.ogg', '.wav', '.mp4', '.webm',
-  '.woff', '.woff2', '.ttf', '.otf',
 ]);
 
 function getCacheControl(key) {
@@ -230,11 +223,6 @@ async function serveAsset(request, url, key, env, ctx) {
     return resp;
   }
 
-  if (NO_GITHUB_FALLBACK.has(ext) || key.includes('_optimized/') || key.includes('_converted/')) {
-    trackHit(env, ctx, 'miss');
-    return Response.json({ error: 'Not found', path: key, checked: ['edge','r2'], reason: 'no-binary-fallback' }, { status: 404 });
-  }
-
   const gh = await fetch(`${GITHUB_PAGES_BASE}/${key}`, {
     headers: { 'User-Agent': 'GrudgeAssetCDN/2.3' },
   });
@@ -246,11 +234,12 @@ async function serveAsset(request, url, key, env, ctx) {
 
   const body = await gh.arrayBuffer();
   const peek = new Uint8Array(body, 0, Math.min(PEEK, body.byteLength));
-  if (ghLooksLikeHtml(gh.headers.get('content-type'), peek)) {
+  const brokenGlb = ext === '.glb' && new TextDecoder().decode(peek.subarray(0, 4)) !== 'glTF';
+  if (brokenGlb || (ext !== '.html' && ext !== '.htm' && ghLooksLikeHtml(gh.headers.get('content-type'), peek))) {
     trackHit(env, ctx, 'miss');
     return Response.json({
       error: 'Not found', path: key, checked: ['edge','r2','github'],
-      reason: 'html-hub-rejected',
+      reason: 'not-a-real-file',
     }, { status: 404 });
   }
 
