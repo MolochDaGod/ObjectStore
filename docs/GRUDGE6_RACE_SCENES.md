@@ -9,7 +9,7 @@ Pipeline kills stretch and old body-swap systems.
 loadRaceKit (Toon RTS GLB, no fallback for play)
   → EquipmentManager catalog (Units_* / weapon_* visibility)
   → exclusive loadout (hardenVisibility)
-  → fitRootUniformSi to the race height, 1.52–2.13 m (bone structural measure)
+  → fitRootUniformSi 1.8 m for every race in this viewer (games use each race's own height, 1.52–2.13 m)
   → anim pack idle from anims/baked (weapon → pack)
 ```
 

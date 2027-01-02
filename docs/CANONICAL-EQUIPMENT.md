@@ -146,7 +146,7 @@ Same pattern as weapons:
 
 ## Stats, attributes & skills
 
-Weapon **base stats**, **SKIL-*** abilities, and **8 attributes** are wired on every prefab via `statConnections`.
+Weapon **base stats**, **SKIL-*** abilities, and **8 attributes** are wired through `statConnections` on 877 of the 925 prefabs.
 
 | File | Role |
 |------|------|

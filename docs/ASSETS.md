@@ -122,11 +122,13 @@ Validate: `npm run cdn:verify-magic` (real files, not error pages) · `npm run t
 ### grudge6 race library (preferred)
 
 ```bash
-# Bake all race kits into dist/prod/grudge6/
+# Bake all whole race kits into dist/prod/grudge6/
 npm run bake:grudge6
 ```
 
-Pipeline notes:
+`bake:grudge6` makes the whole kits only. The separate per-piece files in `library/{race}/` are already on the CDN, but the script that made them is not in this repo, so do not overwrite them or re-point D1 without it.
+
+How the library was made:
 
 1. Import FBX in Blender (preserve hierarchy; no auto bone reorient).  
 2. One Bip001 armature; one mesh node per equipment piece.  

@@ -97,7 +97,7 @@ Every Grudge app reads from ObjectStore:
 
 ## Icon assets (ICON-*)
 - **Source of truth:** `api/v1/icon-registry.json` + `assets.grudge-studio.com/game-assets/icons/...`
-- **Resolve URLs:** `grudgeSDK.resolveIconUrl(pathOrUuid)` or `GET /api/v1/icons/by-path`
+- **Resolve URLs:** `api/v1/icon-path-index.json` (path → ID + address). There is no `/api/v1/icons` route.
 - **Do not use** legacy `asset-registry.json` `SPRT-*` UUIDs for new integrations
 - **Item cross-refs:** `master-registry.json` entries include `iconUuid` + `iconCdnUrl` where linked
 - After icon changes: `npm run sync:icons` then `npm run icons:status`

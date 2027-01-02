@@ -18,7 +18,7 @@ api/v1/icon-path-index.json    ← /icons/... → UUID lookup
 api/v1/assets-api.json         ← API manifest for games + agents
     │
     ▼  objectstore.grudge-studio.com
-JSON files  +  SDK grudgeSDK.resolveIconUrl()
+/api/v1/icon-*.json
 ```
 
 ---
@@ -98,30 +98,33 @@ Static JSON (also on CDN at `assets.grudge-studio.com/game-assets/api/v1/`):
 
 ---
 
-## SDK usage
+## In code
 
 ```javascript
-import { GrudgeSDK } from '@grudge-studio/objectstore/sdk';
+const base = 'https://objectstore.grudge-studio.com/api/v1';
+const get = (file) => fetch(`${base}/${file}`).then((r) => r.json());
 
-const sdk = new GrudgeSDK({ baseUrl: 'https://objectstore.grudge-studio.com' });
+// An old /icons/... path → its ID and address
+const { index } = await get('icon-path-index.json');
+const strength = index['/icons/sigils/strength.png'];
+// strength.grudgeUuid → ICON-…   strength.cdnUrl → https://assets.grudge-studio.com/game-assets/icons/sigils/strength.png
 
-// Resolve any reference
-const url = await sdk.resolveIconUrl('/icons/sigils/strength.png');
-const url2 = await sdk.resolveIconUrl('ICON-C331-855B-1EF2');
+// Every icon in one category
+const { icons } = await get('icon-shards/weapon.json');     // { u: ID, n: name, p: path, c: address, s: folder }
 
-// Browse
-const icons = await sdk.getIconsByCategory('ability');
-const reg = await sdk.getIconRegistry();
+// Search by name. Each row is [ID, name, path, category, folder, address]
+const all = await get('icon-search-index.json');
+const fire = all.icons.filter(([, name]) => name.toLowerCase().includes('fire'));
 ```
 
-Shared resolver (Node/ESM): `@grudge-studio/objectstore/icon-resolver`
+Grudge-Builder has its own helper: `resolveIconUrl()` in `client/src/lib/iconResolver.ts`. `utils/icon-resolver.js` in this repo picks an icon for an item (`getIconUrl(item)`). The `GrudgeSDK` has no icon methods.
 
 ---
 
 ## Game integration rules
 
 1. **Never hardcode** `molochdagod.github.io/ObjectStore/icons/…` or legacy `objectstore.grudge-studio.com/icons/…` paths in production.
-2. **Prefer** `resolveIconUrl()` for display.
+2. **Look the address up** in `icon-path-index.json`, or use the game's own helper.
 3. **Legacy** `/icons/...` paths in item JSON are normalized to `https://assets.grudge-studio.com/game-assets/icons/...` via the path index.
 4. **Do not** use `asset-registry.json` `SPRT-*` UUIDs for new work — superseded by `ICON-*` in `icon-registry.json`.
 5. After adding icons locally, run `npm run sync:icons` and upload to R2 before shipping game builds.

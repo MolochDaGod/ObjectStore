@@ -51,16 +51,18 @@ Pick the one that matches your layer. The machine rules are in [`uuid-law.json`]
 | **Algorithm** | `sha1("grudge-asset:" + r2Key)` → `ICON-XXXX-XXXX-XXXX` |
 | **Source of truth** | [`api/v1/icon-registry.json`](../api/v1/icon-registry.json) |
 | **CDN path** | `https://assets.grudge-studio.com/game-assets/icons/...` |
-| **Resolver** | `@grudge-studio/objectstore/icon-resolver` or GrudgeBuilder `resolveIconUrl()` |
+| **Resolver** | `icon-path-index.json`, or `resolveIconUrl()` in Grudge-Builder (`client/src/lib/iconResolver.ts`) |
 
 Same R2 key → same UUID forever. Re-uploads never orphan references.
 
 ```javascript
-import { resolveIconUrl } from '@grudge-studio/objectstore/icon-resolver';
-// or in GrudgeBuilder: import { resolveIconUrl } from '@/lib/iconResolver';
+const base = 'https://objectstore.grudge-studio.com/api/v1';
+const get = (file) => fetch(`${base}/${file}`).then((r) => r.json());
 
-const url = resolveIconUrl('/icons/sigils/strength.png');
-// → https://assets.grudge-studio.com/game-assets/icons/sigils/strength.png
+// An old /icons/... path → its ID and address
+const { index } = await get('icon-path-index.json');
+const strength = index['/icons/sigils/strength.png'];
+// strength.grudgeUuid → ICON-…   strength.cdnUrl → https://assets.grudge-studio.com/game-assets/icons/sigils/strength.png
 ```
 
 ### 2. Character UUID — Player heroes (Railway)
@@ -126,8 +128,9 @@ These describe a kind of thing, not one player's copy of it. [`master-registry.j
 | **Algorithm** | `sha1("grudge-asset:" + r2Key)` → UUID (same stable-key idea as `ICON-*`) |
 | **D1 database** | `grudge-assets-db` · table `asset_registry` |
 | **R2 bucket** | `grudge-assets` → `https://assets.grudge-studio.com/{r2Key}` |
-| **Search files** | `GET https://objectstore.grudge-studio.com/v1/assets?q=sword&limit=20` · one file: `/v1/assets/{id}` · models only: `/v1/models` |
-| **Retired** | `api.grudge-studio.com/assets/…`. It still answers, but do not build on it. |
+| **Lookup** | Only the retired `api.grudge-studio.com/assets/…` reads this table today. It still answers, but do not build on it. Load files by their `r2Key` instead. |
+
+**File search is a different index.** `GET https://objectstore.grudge-studio.com/v1/assets?q=sword&limit=20` searches `grudge-objectstore`. One file is `/v1/assets/{id}`, models only is `/v1/models`. Its `id` is its own number, not the asset UUID above. Each row has a `key`, and the file is at `https://assets.grudge-studio.com/{key}`.
 
 **Do not confuse with** ObjectStore `api/v1/asset-registry.json` — that is the JSON game-design index on `objectstore.grudge-studio.com`, not the live D1 search API.
 
@@ -219,9 +222,8 @@ There is no live icon search route. `/api/v1/icons`, `/icons/search`, `/icons/by
 import { GrudgeSDK } from '@grudge-studio/objectstore/sdk';
 
 const sdk = new GrudgeSDK({ baseUrl: 'https://objectstore.grudge-studio.com' });
-const registry = await sdk.getIconRegistry();
-const url = sdk.resolveIconUrl('ICON-A3D8-55CC-14D5');
-const skills = await sdk.fetch('/api/v1/skills.json');
+const skills = await sdk.getWeaponSkills();
+const icons = await sdk.fetch('/api/v1/icon-path-index.json');   // any file under /api/v1
 ```
 
 ---
@@ -307,10 +309,8 @@ Pages using this today: `/character`, `/crafting`, `/professions`, `/database`.
 ### ObjectStore consumer
 
 ```javascript
-import { resolveIconUrl, buildIconIndexes } from '@grudge-studio/objectstore/icon-resolver';
-
-const registry = await fetch('https://objectstore.grudge-studio.com/api/v1/icon-registry.json').then(r => r.json());
-const indexes = buildIconIndexes(registry);
+const { index } = await fetch('https://objectstore.grudge-studio.com/api/v1/icon-path-index.json').then((r) => r.json());
+img.src = index['/icons/sigils/strength.png'].cdnUrl;
 ```
 
 ---
