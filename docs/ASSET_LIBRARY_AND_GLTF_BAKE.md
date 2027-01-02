@@ -11,9 +11,9 @@
 
 | Source | Finding |
 |--------|---------|
-| `D:\Games\Models\Models.zip` | Unzips to **one MagicaVoxel multi-model file**: `Models.vox` (~2.9 MB). Not a folder of GLBs. |
+| `Models.zip` | Unzips to **one MagicaVoxel multi-model file**: `Models.vox` (~2.9 MB). Not a folder of GLBs. |
 | [fuzzymanstudios Voxel Art (itch)](https://fuzzymanstudios.itch.io/voxel-art) | **Scene quality bar** — Medieval Theme Voxels (363 Magica models). Screenshot-pretty open-world scenes from modular shops/graveyards/dungeons/biomes + lighting + post. Seeds: `fuzzyman-scene-kits.seed.json`. |
-| `D:\Games\Models\` flat dump | Hundreds of zip/glb/fbx/png mixed (nature, weapons, voxels, Meshy, craftpix, Toon RTS, docks…). Needs **role folders**, not runtime scanning of the whole disk. |
+| Flat model dump | Hundreds of zip/glb/fbx/png mixed (nature, weapons, voxels, Meshy, craftpix, Toon RTS, docks…). Needs **role folders**, not runtime scanning of the whole disk. |
 | `voxgrudge` | Mature path: `models/{kenney,voxels/tvs,creatures,buildings}`, `scripts/optimize-glb.mjs` (Meshopt+WebP), `assets/voxels/catalog.json` UUID catalog, `upload-r2.mjs`. |
 | Fleet convert | `grudge-convert`: fbx2gltf / glb2glb, height bake, WebP, colliders, manifest. |
 | Warlords CDN | Stylized nature multipacks + grudge6 FBX races; isolate `meshName`; magic-byte verify. |
@@ -22,10 +22,10 @@
 
 ## 2. Target disk layout (authoring → bake → CDN)
 
-Organize **source** under `D:\Games\Models\library\` (or keep zip sources and only promote baked packs):
+Organize **source** under `library/` (or keep zip sources and only promote baked packs):
 
 ```text
-D:\Games\Models\library\
+library\
   raw\                          # never ship to browser
     vox\                        # MagicaVoxel .vox (Models.vox, Medieval Voxel, etc.)
     fbx\                        # grudge6 races, Mixamo, weapon FBX
@@ -165,25 +165,25 @@ A mode **deploy** fails CI if any **required** role lacks a production GLB + reg
 4. **D1 seed** from catalog (`seed-d1` / ObjectStore registry scripts).  
 5. **Smoke:** load one hero, one building, one nature mesh, one weapon per mode.  
 6. **Vercel games:** rewrite `/models/*` optional; prefer absolute `assets.grudge-studio.com` so deploys stay small.  
-7. **Do not** commit the entire `D:\Games\Models` dump into git — only seeds + scripts + small inventory JSON.
+7. **Do not** commit the entire model dump into git — only seeds + scripts + small inventory JSON.
 
 ### Commands (canonical)
 
 ```bash
-cd F:\GitHub\ObjectStore
+cd ObjectStore
 npm run convert:doctor
 npm run convert -- glb2glb staged/weapons/sword.glb -o production/weapons/sword.glb --texture-size 1024
 npm run convert -- inspect production/weapons/sword.glb
 
 # Vox inventory
-node scripts/inventory-vox.mjs D:\Games\Models\_models_unzip\Models.vox
+node scripts/inventory-vox.mjs Models.vox
 
 # Organize roles (dry-run)
 node scripts/organize-models-library.mjs --dry-run
 
 # VoxGrudge-style optimize (Meshopt+WebP)
-cd F:\GitHub\voxgrudge
-npm run optimize:glb -- models/creatures --out dist/models
+cd voxgrudge
+npm run convert:glb -- models/creatures --out dist/models
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Weapon skills — one catalog, one browse page
 
-**Browse (PARKED):** `WEAPON_SKILLS.html` + skill PNGs may 404 — do not invent fixes.  
+**Browse:** https://info.grudge-studio.com/WEAPON_SKILLS.html  
 **JSON SSOT:** https://objectstore.grudge-studio.com/api/v1/master-weaponSkills.json  
 **T0:** https://objectstore.grudge-studio.com/api/v1/t0-weapons.json  
 **Hosts map:** `api/v1/_meta/weapon-skills-hosts.json`
@@ -10,8 +10,8 @@ Do **not** invent skill rows. Do **not** use sprite sheets for slot icons — ea
 | Role | URL |
 |------|-----|
 | Catalog / JSON SSOT | `objectstore.grudge-studio.com` (Cloudflare Worker) — **prefer Worker** links |
-| Browse (PARKED) | `WEAPON_SKILLS.html` — may 404; do not invent fixes |
-| Docs HTML | `info.grudge-studio.com` — docs host only, **not** catalog SSOT |
+| Browse | `info.grudge-studio.com/WEAPON_SKILLS.html` |
+| Docs and source of the JSON | `info.grudge-studio.com`. Games still call `objectstore`. |
 | Pages mirror | `grudge-objectstore.pages.dev/api/v1` fallback only |
 | Drafts / promote | `weapon-skills.grudge-studio.com` — Casting production overrides, **not** the catalog |
 

@@ -9,6 +9,8 @@ on:
       - 'api/v1/**'
       - 'scripts/sync-docs-canonical.mjs'
       - 'scripts/build-books.mjs'
+      - 'scripts/check-docs.mjs'
+      - 'package.json'
       - 'docs/**'
   pull_request:
     paths: *docs
@@ -27,3 +29,5 @@ jobs:
           node-version: '20'
       - name: Build /docs, the Lore Book and the Spell Book from api/v1
         run: node scripts/sync-docs-canonical.mjs
+      - name: Check the guides for dead links, missing commands and private paths
+        run: node scripts/check-docs.mjs

@@ -82,7 +82,7 @@ If you load a Warlords hero and are not using `loadRaceKit` / ObjectStore parity
    - Live: contract JSON + 6 Toon kits + green surface URLs HEAD  
    - Local: scans repos for Toon/contract markers vs banned patterns  
 
-4. **Per-app smoke (already):** Multiverse `node scripts/smoke-character.mjs`  
+4. **Per-app smoke (already):** in the grudge-multiverse repo, `node scripts/smoke-character.mjs`  
    Asserts CDN + contract + (optional) browser `__mvCharacterSource`.
 
 5. **Deploy gate rule:** any new Warlords play host PR must  

@@ -16,9 +16,9 @@
 | **Atlas** | R2 | `assets…/textures/grudge6/{folder}/*.webp` | Load / optional **rebind** (never overwrite R2 from lab) |
 | **Anim bakes** | Bake pipeline | `assets…/anims/baked/{pack}/*.json` (Bip001) | Preview if present; **never invent tracks** |
 | **Mesh inventory / defs** | ObjectStore | `info…/api/v1/*` | Propose JSON patches on `main` |
-| **Player heroes** | Railway | `api.grudge-studio.com` `char_*` | **Out of scope** for this lab |
+| **Player heroes** | Railway | `/api/characters`, standard UUID | **Out of scope** for this lab |
 | **Author FBX / TGA** | Desktop Toon_RTS | — | Input for **offline bake only** |
-| **Tier weapons (external)** | `D:\Games\Models\_glb_weapons` | promote → `assets…/models/grudge6/lab-weapons/*.glb` | Catalog + hand attach preview |
+| **Tier weapons (external)** | author files | promote → `assets…/models/grudge6/lab-weapons/*.glb` | Catalog + hand attach preview |
 | **Mounts / siege** | Toon_RTS `*_Cavalry_customizable.FBX`, BoltThrower/Catapult | bake → `models/grudge6/races/*.glb` | List + status only until CDN |
 | **Sets boards** | Imgur `a/sFHXx2X` | — | Visual mesh/armour/mount review |
 
@@ -48,8 +48,8 @@ Never bake tier weapons *into* race kit without a deliberate re-bake plan. Staff
 | **Prefix** | `WK_` `ELF_` `BRB_` `UD_` `ORC_` `DWF_` | Strip before slot match | EquipmentManager |
 | **Anim pack id** | `sword_shield` `longbow` `magic` `rifle` | Clip set | Weapon → pack map |
 | **ICON-*** | icon registry | UI icons | Not mesh |
-| **char_*** | player hero row | Railway | Not kit binary |
-| **HERO-/EQIP-/ITEM-*** | catalog rows | ObjectStore / D1 | Link to mesh_ids / iconUuid |
+| **Character UUID** | player hero row | Railway | Not kit binary |
+| **ITEM-*** | catalog rows | ObjectStore | Link to mesh_ids |
 | **Slot-tier UUID** | crafted instances | loot | Not kit |
 
 **Mesh identifier rule:**  
@@ -108,7 +108,7 @@ Barbarian exception (author pack): `BRB_body_A` (no `Units_`) — loaders must m
 ### C. New **animation** (Warlords combat)
 
 ```
-1. Author: D:\Games\Models\_anim_packs\{pack}\*.fbx  (or approved pack)
+1. Author: {pack}/*.fbx from the animation packs
 2. Bake: Bip001 rotation-first JSON → anims/baked/{pack}/{clip}.json
 3. Upload CDN / open same-origin
 4. Map weapon slot → pack in grudge6-anim-packs.js (or combat-runtime SSOT)
@@ -136,12 +136,12 @@ Never parent-bake into infantry Characters.glb without a full re-bake plan.
 
 | Source button | Purpose | Production? |
 |---------------|---------|-------------|
-| **Prod GLB ★** | Fleet SSOT kit | **Yes — default** |
-| Toon RTS GLB | Alternate bake review | Review only if differs |
+| **Toon RTS GLB ★** | What every game plays | **Yes — default** |
+| Prod races GLB | Compare bake | Review only |
 | Metaverse GLB | Legacy/stub check | Prefer not for ship |
 | Race FBX (author) | Author diagnostics | **Never** play default |
 
-Fallback order: prod → toonRts → metaverse → fbx last.
+For play there is no fallback: if the Toon RTS file fails, stop. See [the play path](./GRUDGE6_PLAY_PATH_PURGE.md).
 
 ---
 

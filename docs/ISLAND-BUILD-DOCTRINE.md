@@ -2,7 +2,6 @@
 
 **Updated:** 2026-09-16  
 **Machine JSON:** [`/api/v1/island-build-doctrine.json`](../api/v1/island-build-doctrine.json) · [`/api/v1/buildable-prefabs.json`](../api/v1/buildable-prefabs.json) · [`/api/v1/faction-kits.json`](../api/v1/faction-kits.json) · [`/api/v1/npc-roster.json`](../api/v1/npc-roster.json)  
-**Live client REST:** `/api/v1/production` · `/api/v1/blueprints` · `/api/v1/assets/buildable`  
 **Related:** [WARLORDS-PRODUCTION-SSOT.md](./WARLORDS-PRODUCTION-SSOT.md) · [home-island-contract.json](../api/v1/home-island-contract.json) · [biome-ecosystems.json](../api/v1/biome-ecosystems.json)
 
 This is the **canonical island, NPC, and buildable-asset contract** that the Warlords play client executes. Definitions live in ObjectStore. Binaries live on R2. Player island seed lives on Railway `home_islands`.
@@ -16,7 +15,7 @@ This is the **canonical island, NPC, and buildable-asset contract** that the War
 | Home-island world diameter | **1024 m** | `home-island-contract.json` |
 | RTS core (upsampled into the 1024 m center) | 200 m | same |
 | Prop-scale human (buildings, doors, gates) | **2.0 m** | same |
-| GOLDEN grudge6 kit plant height | **1.8 m** | `grudge6-canonical.json` · meter-grid `CHAR_HEIGHT_M` |
+| Race character height | **1.52 m (dwarf) to 2.13 m (orc)**, human 1.83 m. Plan doors for 1.8 m. | `TOON_RTS_HEIGHT_M` in `js/grudge6-kit.js` · meter-grid `CHAR_HEIGHT_M` |
 | Character radius | 0.32 m | meter-grid |
 | Gate opening | **1.6 × 3.2 m** | admits 1.8 m kit and 2.0 m reference |
 | Invisible occupy grid | **1 m × 1 m** | `GRID_M` |
@@ -157,23 +156,17 @@ Harvest nodes (stone, herb, trees) **regen in 4 hours**.
 
 ---
 
-## 11. REST (live client)
+## 11. Where to read it
 
-```
-GET /api/v1/production
-GET /api/v1/home-island
-GET /api/v1/assets/buildable?faction=crusade
-GET /api/v1/assets/misc
-GET /api/v1/assets/gaps?faction=crusade&grade=hub
-GET /api/v1/factions/{id}/kit
-GET /api/v1/factions/{id}/npcs?grade=hub
-GET /api/v1/blueprints
-GET /api/v1/blueprints/{islandId}/plan
-GET /api/v1/dock-crew
-GET /api/v1/ships
-GET /api/v1/stations
-GET /api/v1/hud
-GET /api/v1/nature
-```
+The island rules are files, not live routes. `/api/v1/production`, `/api/v1/blueprints` and the other routes this page used to list are not on `grudgewarlords.com`.
 
-ObjectStore mirrors: `island-build-doctrine.json`, `buildable-prefabs.json`, `faction-kits.json`, `npc-roster.json`.
+| Need | File |
+|------|------|
+| Grid, phases, gaps | [`island-build-doctrine.json`](../api/v1/island-build-doctrine.json) |
+| Buildings and benches | [`buildable-prefabs.json`](../api/v1/buildable-prefabs.json) |
+| Faction kits | [`faction-kits.json`](../api/v1/faction-kits.json) |
+| Jobs and dock crew | [`npc-roster.json`](../api/v1/npc-roster.json) |
+| Ships, dock, build layers | [`warlords-production.json`](../api/v1/warlords-production.json) |
+| In-game bars | [`warlords-hud.json`](../api/v1/warlords-hud.json) |
+
+Player island state is live on Railway: `GET` and `PATCH /api/island/state`.

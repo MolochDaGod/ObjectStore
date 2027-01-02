@@ -6,10 +6,10 @@ Pipeline kills stretch and old body-swap systems.
 ## Pipeline (locked)
 
 ```
-loadRaceKit (GLB → FBX fallback)
+loadRaceKit (Toon RTS GLB, no fallback for play)
   → EquipmentManager catalog (Units_* / weapon_* visibility)
   → exclusive loadout (hardenVisibility)
-  → fitRootUniformSi 1.8 m (bone structural measure)
+  → fitRootUniformSi to the race height, 1.52–2.13 m (bone structural measure)
   → anim pack idle from anims/baked (weapon → pack)
 ```
 
@@ -53,5 +53,4 @@ Includes loadouts, anim pack ids, optional PNG thumbs (after **Bake resource thu
 | `js/grudge6-race-scene.js` | Scene controller |
 | `grudge6-race-scenes.html` | UI |
 
-Local anim author source: `D:\Games\Models\_anim_packs\{pack}\*.fbx`  
 Runtime: `assets.grudge-studio.com/anims/baked/...`

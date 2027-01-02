@@ -16,10 +16,9 @@ grudge-assets R2  →  assets.grudge-studio.com/game-assets/icons/...
 api/v1/icon-registry.json      ← canonical UUID catalog (ICON-*)
 api/v1/icon-path-index.json    ← /icons/... → UUID lookup
 api/v1/assets-api.json         ← API manifest for games + agents
-api/v1/master-registry.json    ← items cross-linked with iconUuid
     │
     ▼  objectstore.grudge-studio.com
-REST /api/v1/icons/*  +  SDK grudgeSDK.resolveIconUrl()
+JSON files  +  SDK grudgeSDK.resolveIconUrl()
 ```
 
 ---
@@ -30,7 +29,6 @@ REST /api/v1/icons/*  +  SDK grudgeSDK.resolveIconUrl()
 |--------|-------|-----------|
 | `ICON` | All image assets on R2 | Deterministic: `sha1("grudge-asset:" + r2Key)` → `ICON-XXXX-XXXX-XXXX` |
 | `ITEM` | Game items (weapons, armor, …) | Runtime/tier rows in `master-registry.json` |
-| `HERO` / `EQIP` | Characters & equipment models | `grudge-backend` asset catalog |
 
 **Rule:** The same R2 key always yields the same `ICON-*` UUID. Re-uploads never orphan references.
 
@@ -53,7 +51,6 @@ Example:
 | [`api/v1/assets-api.json`](../api/v1/assets-api.json) | REST + SDK manifest — **start here for integration** |
 | [`ICON_BROWSER.html`](../ICON_BROWSER.html) | **Visual browser** — search, filter, copy UUID/path/CDN |
 | [`api/v1/icon-upload-status.json`](../api/v1/icon-upload-status.json) | CDN upload progress by category |
-| [`api/v1/master-registry.json`](../api/v1/master-registry.json) | Item UUIDs + `iconUuid` / `iconCdnUrl` cross-refs |
 | [`api/v1/catalog.json`](../api/v1/catalog.json) | Fleet catalog; see `iconLibrary` block |
 
 ### Categories (16)
@@ -74,7 +71,7 @@ node scripts/upload-icon-registry-r2.mjs --skip-existing --skip-remote-verify
 # Upload one category
 node scripts/upload-icon-registry-r2.mjs --category=skill --skip-remote-verify
 
-# Sync source-of-truth JSON (path index, master-registry links, catalog)
+# Sync source-of-truth JSON (path index, catalog)
 npm run sync:icon-truth
 
 # Full pipeline: registry + sync
@@ -86,17 +83,13 @@ npm run icons:status
 
 ---
 
-## REST API (ObjectStore Express)
+## Finding icons
 
-Base: `https://objectstore.grudge-studio.com`
+There is no live icon search route: `/api/v1/icons`, `/icons/search`, `/icons/by-path` and `/icons/categories` return 404. Load a file instead, or ask for one icon with `GET https://ai.grudge-studio.com/v1/icons/ICON-…`.
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/v1/icons/categories` | Category counts |
-| `GET /api/v1/icons?category=skill&page=1&limit=50` | Paginated list |
-| `GET /api/v1/icons/search?q=fire&category=spell` | Search |
-| `GET /api/v1/icons/by-path?path=/icons/sigils/strength.png` | Resolve path |
-| `GET /api/v1/icons/:grudgeUuid` | Lookup by `ICON-*` UUID |
+- `/api/v1/icon-search-index.json`: search by name or ID
+- `/api/v1/icon-category-index.json`: category counts
+- `/api/v1/icon-shards/{category}.json`: one category
 
 Static JSON (also on CDN at `assets.grudge-studio.com/game-assets/api/v1/`):
 - `/api/v1/icon-registry.json`
@@ -117,7 +110,7 @@ const url = await sdk.resolveIconUrl('/icons/sigils/strength.png');
 const url2 = await sdk.resolveIconUrl('ICON-C331-855B-1EF2');
 
 // Browse
-const { icons, total } = await sdk.listIcons({ category: 'ability', limit: 100 });
+const icons = await sdk.getIconsByCategory('ability');
 const reg = await sdk.getIconRegistry();
 ```
 
@@ -128,7 +121,7 @@ Shared resolver (Node/ESM): `@grudge-studio/objectstore/icon-resolver`
 ## Game integration rules
 
 1. **Never hardcode** `molochdagod.github.io/ObjectStore/icons/…` or legacy `objectstore.grudge-studio.com/icons/…` paths in production.
-2. **Prefer** `iconUuid` from `master-registry` or `resolveIconUrl()` for display.
+2. **Prefer** `resolveIconUrl()` for display.
 3. **Legacy** `/icons/...` paths in item JSON are normalized to `https://assets.grudge-studio.com/game-assets/icons/...` via the path index.
 4. **Do not** use `asset-registry.json` `SPRT-*` UUIDs for new work — superseded by `ICON-*` in `icon-registry.json`.
 5. After adding icons locally, run `npm run sync:icons` and upload to R2 before shipping game builds.

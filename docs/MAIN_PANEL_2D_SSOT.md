@@ -92,9 +92,8 @@ Decorative motion: equip glow, tab underline, content fade-up, viewport idle rim
 | Catalogs | `info…/api/v1` |
 
 ```bash
-cd F:\GitHub\ObjectStore
-git push origin main
-# After Vercel:
+cd ObjectStore
+# Open a pull request. After it is merged and published:
 curl.exe -sI https://info.grudge-studio.com/main-panel.html
 curl.exe -sI https://info.grudge-studio.com/js/main-panel-canvas-2d.js
 curl.exe -sI https://info.grudge-studio.com/css/main-panel-readable.css
@@ -135,9 +134,8 @@ curl.exe -sI https://info.grudge-studio.com/ui/scroll/open.png
 4. Scroll frames under `/ui/scroll/` must ship with Pages (404 → snapOpen still shows UI).  
 
 ```bash
-cd F:\GitHub\ObjectStore
-git push origin main
-# After Vercel:
+cd ObjectStore
+# Open a pull request. After it is merged and published:
 curl.exe -sI https://info.grudge-studio.com/main-panel.html
 curl.exe -sI https://info.grudge-studio.com/js/main-panel-canvas-2d.js
 curl.exe -sI https://info.grudge-studio.com/css/main-panel-readable.css

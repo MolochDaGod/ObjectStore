@@ -2,8 +2,8 @@
 
 **Canonical hub:** [info.grudge-studio.com/docs](https://info.grudge-studio.com/docs) · [Creation of Truth](https://info.grudge-studio.com/docs#creation-truth) · [Island Build Doctrine](https://info.grudge-studio.com/docs#island-build)  
 **Machine JSON:** [`/api/v1/warlords-production.json`](../api/v1/warlords-production.json) · [`/api/v1/island-build-doctrine.json`](../api/v1/island-build-doctrine.json)  
-**Game repo:** GrudgeBuilder · **Battle satellite:** Grudge-Studio-Game  
-**Updated:** 2026-09-16
+**Game repo:** [Grudge-Builder](https://github.com/MolochDaGod/Grudge-Builder) · **Battle satellite:** Grudge-Studio-Game  
+**Updated:** 2027-01-02
 
 ---
 
@@ -15,7 +15,7 @@
 4. **Dock crew** = three roles only at harbor: Sailor, Weatherman, Gunner (race of captain, scale **0.9** grudge6).  
 5. **Build layers never mixed** — quick craft ≠ bench ≠ modular ≠ dock ≠ RTS train.  
 6. **Hardened HUD** — few tabs, visible costs, empty states, hotkeys, no silent fail on missing mesh.  
-7. **One play client** — primary host `client.grudge-studio.com` (Vercel `grudge-builder`); `grudgewarlords.com` is an alias only.  
+7. **One play client** — `grudgewarlords.com` (Vercel `grudge-builder`). `client.grudge-studio.com` is the same app and its front page sends players there.  
 8. **Occupy grid is 1 m** — buildings exclusive on ground; benches share a 1×1 with chairs/chests; small props sit on hosts.  
 9. **Homes outside the fence** — personal/faction houses are attackable lots outside the gated yard.  
 10. **Banned nature never loads** — CommonTree / Pine_1..5 / Rock_Medium / Bush_Common / nature-megakit are author-only.
@@ -31,20 +31,21 @@
 | Catalogs JSON | `objectstore.grudge-studio.com/api/v1` · `info…/api/v1` | weapons, races, recipes, **island-build-doctrine** |
 | Binary models | `assets.grudge-studio.com` | grudge6, buildings, ships, organized nature |
 | Docs / UUID browsers | `info.grudge-studio.com` | this site |
-| **Live play client (primary)** | **`client.grudge-studio.com`** | Hub `/home`, heroes, home-island, lobby, tutorial, play |
-| Live play client (alias) | `grudgewarlords.com` | Same Vercel project as client |
+| **Live play client** | **`grudgewarlords.com`** | Hub, airship, lobby, tutorial, play |
+| Home island | [Grudge Warlords on Spawn](https://www.spawn.co/@racalvin/grudge-warlords) | `grudgewarlords.com/home-island` sends players there |
+| Same app, old host | `client.grudge-studio.com` | Nexus heroes at `/heroes` |
 | Hero creation | `character.grudge-studio.com` | Foundry create-only → return with `characterId` |
 | Battle Triad | `game.grudge-studio.com` | Lane deploy builds (separate product) |
-| Crafting shell | `grudge-crafting.puter.site` | WCS benches |
+| Crafting | `grudgewarlords.com/craft/` | `grudge-crafting.puter.site` only redirects here |
 | AI | `ai.grudge-studio.com` | crew chat / mission agents |
 
 ### Create → play funnel (only this)
 
 ```
 id.grudge-studio.com/login
-  → client.grudge-studio.com/home
+  → grudgewarlords.com
   → character.grudge-studio.com (Foundry create)
-  → client /airship?characterId=&from=gcs
+  → grudgewarlords.com/airship?characterId=&from=gcs
   → /home-island | /play | /tutorial | lobby
 ```
 
@@ -58,7 +59,7 @@ Do **not** bounce `/play` / `/tutorial` / `/airship` to empty `/heroes` without 
 | `warlord-genesis.vercel.app` | Separate MOBA |
 | `open.grudge-studio.com` | Open combat sandbox |
 | `rts-grudge.vercel.app` when aliased to Warlords SPA | RTS URL hijacked — fix alias |
-| Failed Railway `grudge-warlords-rpg` + MySQL | Dead duplicate — use `grudge-api` only |
+| The `grudge-warlords-rpg` **service** and its MySQL on Railway | Old. The live server is the `grudge-api` service, in the Railway project that is also named `grudge-warlords-rpg`. |
 | Supabase | Not production player DB |
 
 ---
@@ -184,6 +185,6 @@ Docks are the hinge of the Grudge Wars: free folk bind timber to will before the
 
 ## Related links
 
-- [Island Build Doctrine](./ISLAND-BUILD-DOCTRINE.md) · [Best practices](./best-practices.html) · [GRUDGE6](./GRUDGE6.md) · [USAGE](./USAGE.md)  
+- [Island Build Doctrine](./ISLAND-BUILD-DOCTRINE.md) · [Best practices](../api/v1/best-practices.json) · [Race characters](./GRUDGE6_RACES_BEST_PRACTICES.md) · [Codex](./CANONICAL_CODEX.md)  
 - Icon browser · Weapon skills · 3DFX viewer (info hub)  
 - GrudgeBuilder: `docs/DOCK_CREW_AND_WATER_SSOT.md`, `docs/BUILD_SYSTEM_SSOT.md`, `docs/SAILING.md`

@@ -75,7 +75,7 @@ node scripts/wire-skill-prefab-anims.mjs --dry
 | DAGGER / MACE / HAMMER fallback art | art debt |
 | storm_barrier_physics, oil_mine, ship_cargo | P1 |
 
-Character play path remains: **Toon RTS ★** `loadRaceKit` → Railway player → client.grudge-studio.com.
+Character play path remains: **Toon RTS ★** `loadRaceKit` → Railway player → grudgewarlords.com.
 
 ## Game-ready checks
 
@@ -96,7 +96,7 @@ Character play path remains: **Toon RTS ★** `loadRaceKit` → Railway player �
 
 - Do **not** invent a second skill catalog or second mixer stack  
 - Do **not** write R2 from the browser editor (`cdnWrite: false`)  
-- Wire commits go through ObjectStore PR + `deploy:pages` / Vercel  
+- Wire commits go through an ObjectStore pull request  
 
 ## Verify
 

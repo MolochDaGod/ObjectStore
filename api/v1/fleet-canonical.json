@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "updated": "2026-07-19",
+  "version": "2.1.0",
+  "updated": "2027-01-02",
   "title": "Grudge Studio Fleet — Canonical SSOT Codex",
   "oneTruth": {
     "identity": "https://id.grudge-studio.com",
@@ -12,7 +12,11 @@
     "docs": "https://info.grudge-studio.com",
     "ai": "https://ai.grudge-studio.com",
     "portal": "https://grudge-studio.com",
-    "deprecated": ["https://api.grudge-studio.com", "molochdagod.github.io", "grudge-objectstore.pages.dev"]
+    "deprecated": [
+      "https://api.grudge-studio.com",
+      "molochdagod.github.io",
+      "grudge-objectstore.pages.dev"
+    ]
   },
   "directory": {
     "liveGames": {
@@ -21,16 +25,17 @@
       "characterStudio": "https://character.grudge-studio.com",
       "water": "https://water.grudge-studio.com",
       "forge": "https://forge.grudge-studio.com",
-      "rts": "https://rts-grudge.vercel.app",
       "grudges": "https://grudges.grudge-studio.com",
       "open": "https://open.grudge-studio.com",
       "grudox": "https://grudox.grudge-studio.com",
       "ui": "https://ui.grudge-studio.com",
       "info": "https://info.grudge-studio.com",
-      "crafting": "https://grudge-crafting.puter.site"
+      "crafting": "https://grudgewarlords.com/craft/",
+      "nexusHeroes": "https://client.grudge-studio.com/heroes",
+      "warlordsHomeIsland": "https://www.spawn.co/@racalvin/grudge-warlords"
     },
     "codeRepos": {
-      "gameState": "F:/GitHub/GrudgeBuilder",
+      "gameState": "https://github.com/MolochDaGod/Grudge-Builder",
       "fleetTs": "GrudgeBuilder/shared/fleet/manifest.ts",
       "dbMap": "GrudgeBuilder/shared/fleet/dbConnections.ts",
       "truthProbes": "GrudgeBuilder/shared/fleet/truthProbes.ts",
@@ -38,9 +43,8 @@
       "buildSystem": "GrudgeBuilder/shared/definitions/buildSystem.ts",
       "dockCrew": "GrudgeBuilder/shared/definitions/dockCrew.ts",
       "shipCatalog": "GrudgeBuilder/shared/definitions/shipCatalog.ts",
-      "objectStore": "F:/GitHub/ObjectStore",
-      "aiHub": "F:/GitHub/grudge-ai-hub",
-      "aiGatewayWorker": "GrudgeBuilder/workers/ai",
+      "objectStore": "https://github.com/MolochDaGod/ObjectStore",
+      "aiHub": "https://github.com/MolochDaGod/grudge-ai-hub",
       "battleGame": "Grudge-Studio-Game/artifacts/grudge-studio-game"
     },
     "docs": {
@@ -65,17 +69,41 @@
       "use": "UI icons"
     },
     {
+      "id": "catalog",
+      "prefix": "ITEM- | FOOD- | POTN- | CONS- | MATL- | RELC- | ENCH- | INFU- | BLDG- | MNT-",
+      "authority": "ObjectStore master-registry",
+      "use": "Definitions"
+    },
+    {
+      "id": "recipe",
+      "prefix": "RECP-",
+      "authority": "master-recipes.json",
+      "use": "Craft recipes"
+    },
+    {
+      "id": "skill",
+      "prefix": "SKIL-",
+      "authority": "master-weaponSkills.json",
+      "use": "Weapon skills"
+    },
+    {
+      "id": "node",
+      "prefix": "NODE-",
+      "authority": "master-harvest-nodes.json",
+      "use": "Harvest nodes"
+    },
+    {
+      "id": "prefab",
+      "prefix": "PFAB-",
+      "authority": "island-building-prefabs.json, warlords-entity-prefabs.json",
+      "use": "Buildings and entities"
+    },
+    {
       "id": "character",
-      "prefix": "char_ | UUID",
+      "prefix": "UUID",
       "authority": "Railway characters.id",
       "use": "Player heroes",
       "also": "grudgeCode GRDG-*"
-    },
-    {
-      "id": "catalog",
-      "prefix": "HERO- | EQIP- | ITEM- | SKIL-",
-      "authority": "ObjectStore master-registry",
-      "use": "Design catalog rows"
     },
     {
       "id": "slotTier",
@@ -149,10 +177,12 @@
     "login": "https://id.grudge-studio.com/login?redirect_uri=",
     "implementation": "Railway /api/auth/*",
     "tokenKeys": [
+      "grudge.open.token",
       "grudge_auth_token",
       "grudge_session_token",
       "grudge.token",
-      "sso_token"
+      "sso_token",
+      "grudge_token"
     ],
     "verify": "GET /api/auth/verify (Bearer)",
     "bootstrap": "https://id.grudge-studio.com/grudge-game-bootstrap.js",
@@ -167,11 +197,12 @@
     "cdn": "https://assets.grudge-studio.com",
     "fleetJs": "https://assets.grudge-studio.com/js/grudge-fleet.js",
     "grudge6Kit": "https://assets.grudge-studio.com/js/grudge6-kit.js",
-    "grudge6Races": "/models/grudge6/races/",
+    "grudge6Races": "/asset-packs/toon-rts-characters/glb/characters/",
     "buildings": "/models/buildings/",
     "ships": "/models/ships/",
     "icons": "/icons/ and game-assets/icons/",
-    "rule": "Magic-byte verify GLB/FBX; never HTML fake-200; isolate multipack nodeName"
+    "rule": "Magic-byte verify GLB/FBX; never HTML fake-200; isolate multipack nodeName",
+    "grudge6CompareBakes": "/models/grudge6/races/"
   },
   "ai": {
     "public": "https://ai.grudge-studio.com",
@@ -179,7 +210,7 @@
     "models": "https://ai.grudge-studio.com/v1/models",
     "chat": "POST /v1/chat",
     "agents": "GET /v1/agents · POST /v1/agents/:role/chat",
-    "repo": "F:/GitHub/grudge-ai-hub",
+    "repo": "https://github.com/MolochDaGod/grudge-ai-hub",
     "d1": "grudge-ai-hub"
   },
   "probes": {
@@ -203,7 +234,10 @@
     "/api/v1/warlords-production.json",
     "/api/v1/best-practices.json",
     "/api/v1/assets-api.json",
-    "/api/v1/grudge6-canonical.json",
-    "/api/v1/home-island-contract.json"
+    "/api/v1/grudge6-characters.json",
+    "/api/v1/home-island-contract.json",
+    "/api/v1/uuid-law.json",
+    "/api/v1/era-systems.json",
+    "/api/v1/grudge6-warlords-play-contract.json"
   ]
 }

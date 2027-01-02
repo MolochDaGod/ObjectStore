@@ -1,7 +1,6 @@
 # Kenney Skyrim Mods — fleet merge SSOT
 
 **Upstream:** https://github.com/KenneyNL/Skyrim-Mods.git  
-**Author clone:** `D:\Games\Models\KenneyNL-Skyrim-Mods`  
 **Web slice:** `ObjectStore/ui/kenney-skyrim/` (previews + settings + catalog)  
 **License:** **CC-BY 3.0** (credit Kenney) — *not* CC0 like Cursor Pack / RPG Audio
 
@@ -58,7 +57,7 @@ Catalog: `ui/kenney-skyrim/catalog.json`.
 
 | Layer | Path |
 |-------|------|
-| Author | `D:\Games\Models\KenneyNL-Skyrim-Mods` |
+| Author | the upstream repo above |
 | ObjectStore (indexable) | `ui/kenney-skyrim/**` |
 | R2 (optional promote) | `ui/kenney-skyrim/previews/*` |
 | D1 | optional **index row** pointing at catalog — binaries stay R2/Pages |

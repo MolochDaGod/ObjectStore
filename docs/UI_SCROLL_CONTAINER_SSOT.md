@@ -1,7 +1,6 @@
 # UI Scroll Container SSOT
 
 **Pack:** Humble Gift — World Map Scroll v1.0 (Appear / Disappear)  
-**Author disk:** `D:\Games\Models\gge\Humbl33e Gift - World Map Scroll v1.0\…\World Map\`  
 **Shipped:** `ObjectStore/ui/scroll/` · live `info.grudge-studio.com/ui/scroll/`  
 **CDN target:** `assets.grudge-studio.com/ui/scroll/` (upload when promoting binaries)
 

@@ -41,8 +41,8 @@ Never store JWT or `sak_` here. Never treat this as bag/wallet SSOT.
 ## Cook command
 
 ```powershell
-$env:SPAWN_TOKEN = (Get-Content $env:USERPROFILE\.spawn\SPAWN_TOKEN -Raw).Trim()
-cd F:\GitHub\ObjectStore
+$env:SPAWN_TOKEN = "<your Spawn token>"   # never commit or print it
+cd ObjectStore
 node scripts/sync-spawn-grudge-account.mjs
 # optional: $env:NEMESIS = "1"  # also fetch Nemesis owned-cards into spawn/player-state-nemesis.json
 ```
@@ -59,6 +59,8 @@ Outputs under `ObjectStore/spawn/` (gitignored if present — do not commit toke
 3. UI shows “stale / unlinked” if sync missing — never invent a hero.
 
 ## Next (Phase 2a — verify before burn)
+
+> **Not built.** The route below does not exist yet. See the note at the top of the linked doc.
 
 **Send to account wallet** for verify/testing — soft credit `fleet_bag_gbux`, no burn, no on-chain:
 

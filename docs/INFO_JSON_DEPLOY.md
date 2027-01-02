@@ -17,7 +17,7 @@ Do **not** start from `forge-editor.json`, a whole-repo WIP dump, or `molochdago
 | Binaries | `assets.grudge-studio.com` | Icons, GLB, audio |
 | Player bag / craft XP | Railway Postgres | Account mats · character profession XP |
 
-**Legacy (not catalog SSOT):** `info.grudge-studio.com` (Vercel `objectstore-grudge`) — catalog HTML.
+**How it gets there:** merging to `main` publishes the files on `info.grudge-studio.com` (Vercel `objectstore-grudge`). The `objectstore` Worker reads them from there. Games call `objectstore`.
 
 ## Game-ready family (runtime)
 
@@ -50,11 +50,12 @@ D1 = binary **index**. Scene files are not the player DB. Law: [`api/v1/uuid-law
 # ObjectStore, branch from origin/main, JSON only
 # 1. Edit api/v1/{game-data-manifest,master-items,master-recipes,master-materials,master-harvest-nodes,ssot}.json
 # 2. npm run sync:docs
-# 3. git push origin main
-# Worker objectstore.grudge-studio.com serves catalog from repo via wrangler binding.
+# 3. npm run validate:schemas
+# 4. Open a pull request. main takes no direct pushes. Merging publishes it.
+# The objectstore Worker reads the new files from info.grudge-studio.com.
 # Do not wrangler JSON to R2 manually.
 ```
 
 Machine pointer: [`api/v1/ssot.json`](../api/v1/ssot.json) `startHere` + `deploy`.
 
-**Note:** Legacy Vercel project `objectstore-grudge` (info.grudge-studio.com) is **not** catalog SSOT.
+**Note:** always give games the `objectstore.grudge-studio.com` address, not `info`.

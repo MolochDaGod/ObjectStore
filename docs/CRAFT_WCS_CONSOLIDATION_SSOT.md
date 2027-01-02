@@ -24,7 +24,7 @@
 
 ```bash
 # WCS hub (Cloudflare Pages project grudge-wcs)
-cd F:\GitHub\grudge-wcs
+cd grudge-wcs
 npx wrangler pages deploy pages-wcs --project-name=grudge-wcs
 
 # Full suite (GrudgeBuilder / Vercel grudge-builder)

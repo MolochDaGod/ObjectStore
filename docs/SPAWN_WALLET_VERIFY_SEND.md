@@ -80,11 +80,11 @@ $env:ADMIN_PASSWORD = "…"   # or $env:FLEET_ADMIN_JWT
 $env:GRUDGE_ID = "GRUDGE_MUUK35XI96361"
 $env:AMOUNT = "10"
 $env:PURPOSE = "spawn_verify"
-cd F:\GitHub\ObjectStore
+cd ObjectStore
 node scripts/verify-spawn-account-wallet.mjs
 
 # Optional: also resolve Spawn → JWT and read overview
-$env:SPAWN_TOKEN = (Get-Content $env:USERPROFILE\.spawn\SPAWN_TOKEN -Raw).Trim()
+$env:SPAWN_TOKEN = "<your Spawn token>"   # never commit or print it
 $env:CONFIRM_OVERVIEW = "1"
 node scripts/verify-spawn-account-wallet.mjs
 ```

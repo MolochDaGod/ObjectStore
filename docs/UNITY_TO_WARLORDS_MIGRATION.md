@@ -1,5 +1,7 @@
 # Unity → Warlords Asset Migration
 
+> **Record of a finished pass (August 2026).** The migration scripts named below are not in this repo any more. The results are: [`warlords-entity-prefabs.json`](../api/v1/warlords-entity-prefabs.json) and [`warlords-unity-migration-map.json`](../api/v1/warlords-unity-migration-map.json). `scripts/bake-warlords-entities.mjs` is the current bake script.
+
 **SSOT awareness map:** `api/v1/warlords-unity-migration-map.json`  
 **Entity catalog:** `api/v1/warlords-entity-prefabs.json`  
 **Script:** `node scripts/inventory-unity-warlords-migration.mjs`
@@ -8,8 +10,8 @@
 
 | Layer | Path |
 |-------|------|
-| Entity icons (UI SSOT) | `Desktop/icons/icons/entities` (~118 PNG) |
-| Unity game | `Desktop/grudgeproduction/grudgenew/FRESH GRUDGE` |
+| Entity icons (UI SSOT) | `icons/entities` (~118 PNG) |
+| Unity game | `FRESH GRUDGE` |
 | Prefabs | `Assets/uMMORPG/Prefabs` (~1322) |
 | Race mesh packs | `Assets/Toon_RTS`, `Assets/Character` |
 | Warlords CDN | `https://assets.grudge-studio.com` |
@@ -61,7 +63,7 @@
 ## Commands
 
 ```bash
-cd F:/GitHub/ObjectStore
+cd ObjectStore
 
 # 1) Inventory + match icons → Unity prefabs + extract sources
 node scripts/inventory-unity-warlords-migration.mjs

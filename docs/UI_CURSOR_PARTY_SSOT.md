@@ -2,11 +2,11 @@
 
 Two author packs → one fleet system each. Do **not** invent alternate cursor or party chrome.
 
-| Pack | Disk | Shipped | Code |
+| Pack | Source | Shipped | Code |
 |------|------|---------|------|
-| **Kenney Cursor Pack 1.1** (CC0) | `D:\Games\Models\kenney_cursor-pack.zip` | `/ui/cursors/{basic,outline}/` | `js/ui-cursor.js` · `css/ui-cursor.css` |
-| **Humble Player UI v1.1** | `D:\Games\Models\gge\Humble Gift - Player UI\…` | `/ui/player/sheet/` · slices | Party strip art cues |
-| **Smart UI** (companion holders) | `D:\Games\Models\gge\Humble 43Gift - Smart UI\…` | `/ui/player/smart/` | Slot frames / buttons |
+| **Kenney Cursor Pack 1.1** (CC0) | `kenney_cursor-pack.zip` | `/ui/cursors/{basic,outline}/` | `js/ui-cursor.js` · `css/ui-cursor.css` |
+| **Humble Player UI v1.1** | Humble Gift, Player UI | `/ui/player/sheet/` · slices | Party strip art cues |
+| **Smart UI** (companion holders) | Humble Gift, Smart UI | `/ui/player/smart/` | Slot frames / buttons |
 | **World Map Scroll** | (existing) | `/ui/scroll/` | Panel open/close for equipment |
 
 ---

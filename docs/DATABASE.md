@@ -1,7 +1,7 @@
 # Grudge Studio Database Architecture
 
 **Canonical docs:** [info.grudge-studio.com/docs](https://info.grudge-studio.com/docs) · [Creation of Truth](https://info.grudge-studio.com/docs#creation-truth)  
-**Updated:** 2026-07-29
+**Updated:** 2027-01-02
 
 ## Overview
 
@@ -25,10 +25,11 @@ No authentication required. Perfect for AI agents and definition browsers.
 ### Base URLs
 
 ```
-https://info.grudge-studio.com/api/v1/
-https://objectstore.grudge-studio.com/api/v1/
-https://molochdagod.github.io/ObjectStore/api/v1/   # mirror
+https://objectstore.grudge-studio.com/api/v1/<file>.json   # games call this
+https://info.grudge-studio.com/api/v1/<file>.json          # where it is published
 ```
+
+The bare folder is a 404, so always name a file. `molochdagod.github.io/ObjectStore` is an old copy. Do not use it.
 
 ### Common endpoints
 
@@ -43,7 +44,7 @@ https://molochdagod.github.io/ObjectStore/api/v1/   # mirror
 
 ```javascript
 const weapons = await fetch(
-  "https://info.grudge-studio.com/api/v1/weapons.json"
+  "https://objectstore.grudge-studio.com/api/v1/weapons.json"
 ).then((r) => r.json());
 ```
 
@@ -53,7 +54,7 @@ const weapons = await fetch(
 
 **Service:** `grudge-api-production-0d46.up.railway.app`  
 **Health:** `GET https://grudge-api-production-0d46.up.railway.app/api/health`  
-**Client access:** same-origin `https://client.grudge-studio.com/api/*` (Vercel rewrites)
+**Client access:** same-origin `https://grudgewarlords.com/api/*`, passed on to Railway
 
 ### Auth
 
@@ -65,7 +66,7 @@ const weapons = await fetch(
 
 | Concern | API | Notes |
 |---------|-----|--------|
-| Characters | `/api/characters` | Roster SSOT; era = `warlords` for product heroes |
+| Characters | `/api/characters` | Roster SSOT; one roster per era: `?era=warlords`, `nexus`, `voxel`, `armada` |
 | Progress | `/api/characters/:id/progress` | Professions, mastery |
 | Account bag | `/api/account/*`, `/api/inventory/*` | Shared across characters |
 | Wallet | `/api/wallet` | Server-side wallet |
@@ -95,9 +96,9 @@ const weapons = await fetch(
 |----------------|-------------|
 | Supabase as player DB | Railway Postgres |
 | `api.grudge-studio.com` for auth | `id.grudge-studio.com` |
-| `api.grudge-studio.com` as character API | Railway or client same-origin `/api` |
+| `api.grudge-studio.com` as character API | Railway or same-origin `/api` |
 | Puter KV alone for bag/XP | Railway + optional Puter cache |
-| `water.grudge-studio.com` as Warlords play SSOT | `client.grudge-studio.com` |
+| `water.grudge-studio.com` as Warlords play SSOT | `grudgewarlords.com` |
 
 ---
 
@@ -106,4 +107,4 @@ const weapons = await fetch(
 - [docs/index.html#creation-truth](./index.html#creation-truth)
 - [docs/index.html#production-wiring](./index.html#production-wiring)
 - [WARLORDS-PRODUCTION-SSOT.md](./WARLORDS-PRODUCTION-SSOT.md)
-- Agent skill: `grudge-production-wiring`
+- [CANONICAL_CODEX.md](./CANONICAL_CODEX.md)

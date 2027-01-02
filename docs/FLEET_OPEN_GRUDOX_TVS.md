@@ -47,7 +47,7 @@ unit-roster.json / catalog.json
 Scripts:
 
 ```bash
-cd F:\GitHub\voxgrudge
+# in a voxgrudge checkout
 npm run convert:tvs              # 38 heroes → dist/tvs/production
 npm run pipeline:tvs:statics     # env/props/animals batch
 npm run pipeline:tvs:full        # characters + statics
@@ -65,7 +65,7 @@ Seeds:
 https://fuzzymanstudios.itch.io/voxel-art → `Models.vox` (363 pieces)
 
 Compose scenes (shop street, goblin village, dungeon…) — **never** one multipack entity.  
-Authoring: `D:\Games\Models\library\raw\vox\Models.vox`  
+Authoring: `Models.vox`  
 Inventory: `library/inventory/Models.inventory.json`
 
 ## Placement accuracy

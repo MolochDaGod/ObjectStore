@@ -54,7 +54,7 @@ npm run deploy:helper   # same as helper -- deploy list
 
 | id | Live | Local |
 |----|------|--------|
-| `wcs` | wcs.grudge-studio.com | `F:\GitHub\grudge-wcs\pages-wcs` |
+| `wcs` | wcs.grudge-studio.com | grudge-wcs repo, `pages-wcs` |
 | `objectstore-pages` | info… (Pages path) | ObjectStore |
 | `objectstore-vercel` | info.grudge-studio.com | ObjectStore + vercel |
 | `craft` | grudgewarlords.com/craft/ | GrudgeBuilder |

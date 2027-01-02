@@ -1,7 +1,7 @@
 # Kenney Cursor Pack SSOT (Main Panel + fleet)
 
 **License:** CC0 — Kenney (kenney.nl)  
-**Author source:** `Desktop/grudgeproduction/icons/sloticons/kenney_cursor-pack (1)/PNG/Basic/Default`  
+**Author source:** Kenney cursor pack, `PNG/Basic/Default`  
 **Shipped:** `/ui/cursors/basic/` · `/ui/cursors/outline/`  
 **Code:** `js/ui-cursor.js` · `css/ui-cursor.css` · `ui/cursors/manifest.json`  
 **Live:** https://info.grudge-studio.com/main-panel.html  
@@ -63,11 +63,11 @@ configureCursors({ variant: 'outline' }); // Main Panel
 
 ---
 
-## Sync from Desktop
+## Sync from the pack
 
 ```powershell
 # Optional refresh from author pack (Basic/Default → basic/)
-$src = "C:\Users\nugye\Desktop\grudgeproduction\icons\sloticons\kenney_cursor-pack (1)\PNG\Basic\Default"
-$dst = "F:\GitHub\ObjectStore\ui\cursors\basic"
+$src = "<cursor pack>\PNG\Basic\Default"
+$dst = "ui\cursors\basic"
 Copy-Item "$src\*.png" $dst -Force
 ```

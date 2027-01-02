@@ -27,8 +27,8 @@
     "grudge6Kit": "https://assets.grudge-studio.com/js/grudge6-kit.js",
     "grudgeIdClient": "https://assets.grudge-studio.com/js/grudge-id-client.js",
     "fleetJs": "https://assets.grudge-studio.com/js/grudge-fleet.js",
-    "grudge6Canonical": "/api/v1/grudge6-canonical.json",
-    "grudge6GearPresets": "/api/v1/grudge6-gear-presets.json",
+    "grudge6Canonical": "/api/v1/grudge6-characters.json",
+    "grudge6GearPresets": "https://assets.grudge-studio.com/api/v1/grudge6-gear-presets.json",
     "playContract": "/api/v1/grudge6-warlords-play-contract.json",
     "accountUuid": "/api/v1/account-game-uuid-contract.json",
     "verifySend": "/api/v1/spawn-wallet-verify-send-contract.json",
@@ -80,9 +80,8 @@
     "converting": {
       "summary": "Blender FBX import → modular glTF library; preserve Bip001; no join/flatten; re-verify UV vs FBX",
       "commands": [
-        "npm run convert:grudge6-library",
-        "npm run convert:grudge6-library:upload",
-        "npm run validate:grudge6:strict",
+        "npm run bake:grudge6",
+          "npm run cdn:verify-magic",
         "npm run d1:meshes-library-urls:apply"
       ],
       "skills": ["gltf-asset-pipeline", "grudge6-modular-characters"],
@@ -210,7 +209,7 @@
     { "bad": "pelvis-as-feet grounding", "good": "bone structural box feet min.y" }
   ],
   "validate": {
-    "grudge6": "npm run validate:grudge6:strict",
+    "grudge6": "npm run cdn:verify-magic",
     "fleetAssets": "node scripts/verify-fleet-assets.mjs",
     "auth": "npm run probe:auth",
     "verifySend": "node scripts/verify-spawn-account-wallet.mjs",
