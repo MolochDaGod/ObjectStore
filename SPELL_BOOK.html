@@ -20,17 +20,14 @@
     <div class="chips" id="elements" role="group" aria-label="Filter by element"></div>
     <p id="count" aria-live="polite">Loading spells…</p>
     <div id="list"></div>
-    <h2>Tome sets</h2>
-    <p>These tomes carry five pages as one set.</p>
-    <div class="spells" id="sets"></div>
     <p style="margin-top:32px">Data: <a href="./api/v1/spell-book.json">spell-book.json</a>. 3D effects: <a href="./spell-vfx-library.html">Spell VFX library</a>. Heroes: <a href="./LORE.html">Lore Book</a>.</p>
   </main>
   <script>
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function put(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
   function load(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  var spells = [], element = '';
-  var SLOT = { primary: 'Basic attacks', secondary: 'Second slot', ability: 'Abilities', ultimate: 'Ultimates' };
+  var spells = [], sets = [], element = '';
+  var SLOT = { starter: 'Starter skills', primary: 'Basic attacks', secondary: 'Second slot', ability: 'Abilities', ultimate: 'Ultimates' };
   var q = document.getElementById('q'), weapon = document.getElementById('weapon'), list = document.getElementById('list'), count = document.getElementById('count'), chips = document.getElementById('elements');
   function icon(src) { var i; if (!src) return el('span', 'noicon'); i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; i.width = 52; i.height = 52; i.onerror = function () { i.replaceWith(el('span', 'noicon')); }; return i; }
   function name(w) { return w.charAt(0) + w.slice(1).toLowerCase(); }
@@ -44,17 +41,23 @@
     var hit = spells.filter(function (s) { return (!element || s.element === element) && (!weapon.value || s.weapon === weapon.value) && (!t || (s.name + ' ' + s.description).toLowerCase().indexOf(t) >= 0); });
     list.textContent = '';
     Object.keys(SLOT).forEach(function (k) { var g = hit.filter(function (s) { return s.slot === k; }); if (!g.length) return; var box = el('div', 'spells'); g.forEach(function (s) { put(box, card(s)); }); put(list, el('h2', '', SLOT[k]), box); });
-    count.textContent = hit.length ? hit.length + ' of ' + spells.length + ' spells' : 'No spell matches. Try another word or element.';
+    // A tome set is a tome with no single element: it shows when no element is picked.
+    var tomes = sets.filter(function (s) { return !element && (!weapon.value || weapon.value === 'TOME') && (!t || s.pages.join(' ').toLowerCase().indexOf(t) >= 0); });
+    if (tomes.length) {
+      var tb = el('div', 'spells');
+      tomes.forEach(function (s) { put(tb, put(el('article', 'spell'), icon(s.icon), put(el('div'), el('strong', '', s.pages[s.pages.length - 2]), el('p', '', s.pages.join(', ')), el('small', '', s.damage + ' damage · ' + s.cooldown + 's cooldown')))); });
+      put(list, el('h2', '', 'Tome sets'), el('p', '', 'These tomes carry five pages as one set.'), tb);
+    }
+    count.textContent = hit.length || tomes.length ? hit.length + ' of ' + spells.length + ' spells' + (tomes.length ? ' and ' + tomes.length + ' of ' + sets.length + ' tome sets' : '') : 'No spell matches. Try another word or element.';
   }
   load('./api/v1/spell-book.json').then(function (d) {
-    spells = d.spells;
+    spells = d.spells; sets = d.tomeSets;
     [''].concat(Array.from(new Set(spells.map(function (s) { return s.element; }))).sort()).forEach(function (e) {
       var b = el('button', 'chip ' + e + (e ? '' : ' on'), e ? e.charAt(0).toUpperCase() + e.slice(1) : 'All'); b.type = 'button'; b.setAttribute('aria-pressed', !e);
       b.onclick = function () { element = e; Array.from(chips.children).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); draw(); };
       put(chips, b);
     });
     q.addEventListener('input', draw); weapon.addEventListener('change', draw); draw();
-    d.tomeSets.forEach(function (s) { put(document.getElementById('sets'), put(el('article', 'spell'), icon(s.icon), put(el('div'), el('strong', '', s.pages[s.pages.length - 2]), el('p', '', s.pages.join(', ')), el('small', '', s.damage + ' damage · ' + s.cooldown + 's cooldown')))); });
   }).catch(function () { count.textContent = 'The spells did not load. Reload the page to try again.'; });
   </script>
   <script src="./js/nav.js"></script>

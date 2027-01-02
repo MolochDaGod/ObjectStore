@@ -37,12 +37,14 @@ export function buildLore(root) {
     const [, race, cls, faction] = b.match(/^RACE: (.+?) \| CLASS: (.+?) \| FACTION: (.+)$/m) || [];
     const key = Object.keys(PORTRAIT_CLASS).find((k) => cls.toLowerCase().startsWith(k));
     const file = `${race.toLowerCase()}_${PORTRAIT_CLASS[key]}`;
+    // Check the copies the page shows: heroes/ is in .vercelignore, so it is missing on Vercel.
+    if (!existsSync(join(root, 'docs', 'portraits', `${file}.webp`))) throw new Error(`[build-books] docs/portraits/${file}.webp is missing`);
     return {
       id: field(b, 'ID'),
       name: titleCase(b.split('\n')[0].replace(/\s*\(.*\)\s*$/, '')),
       titles: quoted(field(b, 'TITLE')).map((m) => m[1]),
       race, class: cls, faction,
-      portrait: existsSync(join(root, 'heroes', 'portraits', `${file}.png`)) ? `https://assets.grudge-studio.com/heroes/portraits/${file}.png` : null,
+      portrait: `https://assets.grudge-studio.com/heroes/portraits/${file}.png`,
       backstory: section(b, 'BACKSTORY').split(/\n\n/).map((p) => p.replace(/\n/g, ' ').trim()).filter(Boolean),
       traits: field(b, 'Primary Traits'),
       specialty: field(b, 'Specialty'),
@@ -80,6 +82,7 @@ export function buildSpellBook(root) {
   };
   for (const id of ['STAFF', 'WAND', 'TOME']) {
     const w = src.weaponTypes.find((x) => x.id === id);
+    for (const s of w.starterSlots || []) for (const k of s.skills) add(k, id, 'starter');
     for (const s of w.slots) for (const k of s.skills) add(k, id, s.type);
     for (const m of Object.values(w.couplingModes || {})) for (const s of m.slots) for (const k of s.skills) add(k, id, s.type, m.id);
   }
