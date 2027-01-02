@@ -57,7 +57,7 @@ export function buildLore(root) {
       portrait: `https://info.grudge-studio.com/docs/portraits/${r.id}.webp`,
       backstory: t?.backstory || [r.lore, r.backstory], storyLength: t ? 'full' : 'short',
       traits: t?.traits || null, specialty: t?.specialty || r.strengths.join(', '), weakness: t?.weakness || r.weaknesses.join(', '),
-      weapons: r.weapons, abilities: t?.abilities || r.abilities, philosophy: t?.philosophy || null, quote: r.quote, tagline: r.tagline,
+      weapons: r.weapons, abilities: t?.abilities.length ? t.abilities : r.abilities, philosophy: t?.philosophy || null, quote: r.quote, tagline: r.tagline,
       bonds: r.bonds.filter((x) => nameOf[x.hero]).map((x) => ({ ...x, name: nameOf[x.hero] })), quests: r.quests,
     };
   });
