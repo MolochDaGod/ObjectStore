@@ -71,7 +71,7 @@ export function buildSpellBook(root) {
   const add = (k, weapon, slot, mode) => {
     const uuid = k.grudgeUuid || k.uuid || null;
     if (/^"/.test(k.name)) {
-      tomeSets.push({ uuid, pages: quoted(k.name).map((m) => m[1].trim()), damage: k.damage, cooldown: k.cooldown, icon: k.iconUrl || k.icon });
+      tomeSets.push({ uuid, pages: quoted(k.name).map((m) => m[1].trim()), damage: k.damage, cooldown: k.cooldown, element: k.damageType || null, icon: k.iconUrl || k.icon });
       return;
     }
     spells.push({

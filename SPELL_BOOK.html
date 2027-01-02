@@ -41,11 +41,10 @@
     var hit = spells.filter(function (s) { return (!element || s.element === element) && (!weapon.value || s.weapon === weapon.value) && (!t || (s.name + ' ' + s.description).toLowerCase().indexOf(t) >= 0); });
     list.textContent = '';
     Object.keys(SLOT).forEach(function (k) { var g = hit.filter(function (s) { return s.slot === k; }); if (!g.length) return; var box = el('div', 'spells'); g.forEach(function (s) { put(box, card(s)); }); put(list, el('h2', '', SLOT[k]), box); });
-    // A tome set is a tome with no single element: it shows when no element is picked.
-    var tomes = sets.filter(function (s) { return !element && (!weapon.value || weapon.value === 'TOME') && (!t || s.pages.join(' ').toLowerCase().indexOf(t) >= 0); });
+    var tomes = sets.filter(function (s) { return (!element || s.element === element) && (!weapon.value || weapon.value === 'TOME') && (!t || s.pages.join(' ').toLowerCase().indexOf(t) >= 0); });
     if (tomes.length) {
       var tb = el('div', 'spells');
-      tomes.forEach(function (s) { put(tb, put(el('article', 'spell'), icon(s.icon), put(el('div'), el('strong', '', s.pages[s.pages.length - 2]), el('p', '', s.pages.join(', ')), el('small', '', s.damage + ' damage · ' + s.cooldown + 's cooldown')))); });
+      tomes.forEach(function (s) { put(tb, put(el('article', 'spell ' + s.element), icon(s.icon), put(el('div'), el('strong', '', s.pages[s.pages.length - 2]), el('p', '', s.pages.join(', ')), el('small', '', s.damage + ' damage · ' + s.cooldown + 's cooldown')))); });
       put(list, el('h2', '', 'Tome sets'), el('p', '', 'These tomes carry five pages as one set.'), tb);
     }
     count.textContent = hit.length || tomes.length ? hit.length + ' of ' + spells.length + ' spells' + (tomes.length ? ' and ' + tomes.length + ' of ' + sets.length + ' tome sets' : '') : 'No spell matches. Try another word or element.';
