@@ -10,11 +10,12 @@
   var CDN = (window.GrudgeAsset && window.GrudgeAsset.CDN) || 'https://assets.grudge-studio.com';
   var ICN = CDN + '/icons';
   function assetUrl(u) {
+    if (/^https:\/\//.test(u)) return u; // already a full address
     return (window.GrudgeAsset && window.GrudgeAsset.assetUrl) ? window.GrudgeAsset.assetUrl(u) : (CDN + (String(u).charAt(0) === '/' ? u : '/' + u));
   }
   function iconImg(url, w, h) {
     if (window.GrudgeAsset && window.GrudgeAsset.iconImgHtml) {
-      return window.GrudgeAsset.iconImgHtml(url.replace(CDN + '/', ''), { width: w || 16, height: h || 16, alt: '' });
+      return window.GrudgeAsset.iconImgHtml(url, { width: w || 16, height: h || 16, alt: '' });
     }
     return '<img src="' + assetUrl(url) + '" alt="" width="' + (w || 16) + '" height="' + (h || 16) + '">';
   }
